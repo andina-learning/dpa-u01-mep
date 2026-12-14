@@ -1,13 +1,824 @@
       <header class="ova-screen__head" data-reveal>
+        <!-- Título literal del tema (Word y tabla de «Contenido de la unidad»). Sin lead: la tabla del Word no trae propósito;
+             el propósito es el primer párrafo del tema (C1). -->
         <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
-        <h1 class="ova-screen__title" data-ova-hueco="título del tema, literal del DI"></h1>
-        <p class="ova-screen__lead" data-ova-hueco="propósito del tema, literal de la tabla del DI"></p>
+        <h1 class="ova-screen__title">Persistencia vectorial para IA generativa</h1>
       </header>
 
-      <!-- Una sección vacía y ningún componente: /ova-maquetar elige cada componente desde el DI
-           y agrega las secciones que falten, cada una con su ancla en el menú de ova.config.js -->
+      <p data-reveal>El propósito de este tercer tema es que usted incorpore la <strong>persistencia vectorial</strong> a su repertorio de decisiones de diseño, con el mismo rigor con que trata una tabla relacional o una colección documental. Conviene delimitar el alcance desde el inicio: este es un curso de datos y persistencia, no de construcción de aplicaciones de inteligencia artificial generativa. Trabajaremos la capa de almacenamiento y recuperación ―cómo se representan, se indexan, se filtran, se versionan y se rastrean los vectores― y usaremos la generación aumentada por recuperación únicamente como contexto de aplicación que da sentido a esas decisiones. La ingeniería de agentes, el ajuste de modelos y el diseño de instrucciones quedan fuera de esta asignatura.</p>
+      <!-- ERRORES-ORIGEN P2 (Pregunta, no bloquea): «Retome la última carga pendiente del caso», y ninguna sección anterior presenta
+           el caso; va literal. -->
+      <p data-reveal>Retome la última carga pendiente del caso: la caja municipal necesita que su asistente interno responda consultas del personal de agencias sobre normativa propia ―manual de prevención de lavado de activos, circulares de límites operativos, procedimientos de atención de reclamos―, y necesita que las respuestas citen el documento y la sección de origen, porque un asesor que actúa sobre una instrucción incorrecta genera un riesgo operativo y reputacional concreto. Note que el requisito determinante no es «que responda bien»:</p>
+
+      <!-- Banner · fondo claro (catálogo) · solo la frase que sigue al rótulo; el párrafo siguiente («Ese requisito…») queda fuera,
+           como texto corrido (C2; la pieza es de una sola oración). -->
+      <div class="ova-banner ova-banner--claro" data-reveal>
+        <p class="ova-banner__frase">Es <strong>que se pueda rastrear de dónde salió la respuesta y quién tenía derecho a verla</strong>.</p>
+      </div>
+
+      <p data-reveal>Ese requisito, que parece del ámbito de la inteligencia artificial, es en realidad un requisito de diseño de persistencia, y es el que organiza este tema.</p>
+
+      <!-- Subtema del DI, con su numeral escrito, igual que en el menú (C6). «Embeddings» en cursiva, como en el Word. -->
       <section class="ua-seccion" id="tema{{NUM}}-1" data-reveal>
-        <h2 class="ua-seccion__titulo"><span data-ova-hueco="título de la sección {{NUM}}.1, literal del DI"></span></h2>
+        <h2 class="ua-seccion__titulo">3.1 <em>Embeddings</em>, similitud vectorial e índices para recuperación</h2>
       </section>
 
-      <div data-ova-hueco="contenido de la sección {{NUM}}.1: el componente lo elige /ova-maquetar desde el DI" data-reveal></div>
+      <p data-reveal>Un <strong><em>embedding</em></strong> es una representación numérica densa de un fragmento de contenido ―texto, imagen, audio― en un espacio de muchas dimensiones, producida por un modelo entrenado de modo que la proximidad geométrica en ese espacio se corresponda con la proximidad semántica. Expresado con palabras sencillas: el modelo convierte un párrafo en una lista de varios cientos o miles de números, construida de manera que dos párrafos que dicen cosas parecidas terminen cerca, aunque no compartan ninguna palabra. Esa propiedad es exactamente la que resuelve el problema de la caja municipal: el asesor pregunta «¿cuánto puedo desembolsar sin visto bueno del jefe de agencia?» y el sistema debe recuperar el párrafo que habla de «montos máximos autorizados sin aprobación de la jefatura», donde ninguna palabra coincide.</p>
+      <p data-reveal>En persistencia híbrida y recuperación aumentada, almacenar vectores no sustituye la necesidad de conservar metadatos, identificadores de fuente, versión del <em>embedding</em> y reglas de filtrado. La arquitectura debe permitir reconstruir por qué un fragmento fue recuperado y con qué versión del contenido y del modelo se generó su representación; esto conecta la persistencia vectorial con trazabilidad y mantenimiento incremental. (pgvector, 2026; Milvus, s. f.).</p>
+
+      <!-- Bloque destacado - simple (catálogo; rótulo con raya larga en el Word, C12) · sin icono. Solo el párrafo que sigue al
+           título entra en el recuadro (C2). -->
+      <div class="ova-destacado ova-destacado--sin-icono dpa-destacado--aire" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>Un <em>embedding</em> transforma una representación de entrada en un vector cuyo valor depende del modelo utilizado; por ello, la similitud vectorial no es una propiedad absoluta del dato, sino del espacio de representación y de la métrica elegida.</p>
+        </div>
+      </div>
+
+      <p data-reveal>La calidad de recuperación debe evaluarse con una métrica adecuada y con ejemplos representativos, relacionando <em>recall</em>, precisión de recuperación y latencia antes de adoptar un índice (Malkov y Yashunin, 2020; Johnson et al., 2019).</p>
+      <p data-reveal>El siguiente recurso presenta una arquitectura de búsqueda semántica apoyada en una base de datos vectorial y conecta la recuperación contextual con la generación de consultas fundamentadas. Es un recurso complementario opcional; la generación de consultas SPARQL se presenta como contexto, no como contenido evaluable de esta unidad.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons: el enlace del Word con ?embedplayer=yes, mismo marco que Vimeo (C8).
+           Llamado: «Instrucción:» del Word. «Leyenda:» no se muestra; su valor sí, con su negrilla y su cursiva.
+           Nota de ERRORES-ORIGEN: la leyenda no nombra la licencia (CC BY-SA); va literal.
+           EDITORIAL · el title del iframe sale del título del video en la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:Wikimania_2026_%E2%80%93_Wikidata_MCP_Grounded_SPARQL_Query_Generation.webm?embedplayer=yes" title="Wikimania 2026 – Wikidata MCP Grounded SPARQL Query Generation" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Saade, P. (2026, 22 de julio). <em>Wikimania 2026 – Wikidata MCP Grounded SPARQL Query Generation</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <p data-reveal>El siguiente botón presenta una síntesis del video en español.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006). «Título del botón:» y «Texto de la ventana:» no se muestran. El Word no trae
+           «Título de la ventana:»: la ventana lleva el título del botón (C7). La ventana lleva la síntesis completa: el párrafo
+           etiquetado, «Para reducir este problema…», «La propuesta busca…» y la «Nota:» sobre la propia síntesis; cierra antes de
+           «Para reflexionar», que ya es del tema. Igual que la ventana del video de tema2. De corrido, a confirmar: con C2 al pie
+           de la letra solo entraría el primer párrafo. Sin imagen. -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="sintesis-video-3-1"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Síntesis preliminar en español</button>
+        <div class="ova-modal" id="sintesis-video-3-1"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Síntesis preliminar en español</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>El video presenta una estrategia para ayudar a los modelos de lenguaje a consultar Wikidata con mayor precisión. Aunque un modelo puede generar una consulta SPARQL sintácticamente correcta, eso no garantiza que comprenda adecuadamente el modelo de datos, las entidades y las relaciones específicas de Wikidata.</p>
+            <p>Para reducir este problema, se propone utilizar el Model Context Protocol (MCP) como mecanismo de conexión con la API de Wikidata y su servicio de consultas. El flujo incorpora búsqueda semántica mediante una base de datos vectorial, que ayuda a identificar entidades conceptualmente relacionadas antes de generar la consulta.</p>
+            <p>La propuesta busca que las consultas se apoyen en información recuperada y relaciones verificables, con el propósito de reducir respuestas inventadas o incorrectas y facilitar la trazabilidad de los resultados.</p>
+            <p>Nota: esta es una síntesis preliminar basada en la descripción oficial del recurso, no una traducción completa de la exposición.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <!-- DISEÑO: «Para reflexionar» en negrilla negra y renglón propio, sin rótulo en rojo: subtítulo con viñeta nivel 2 y su
+           párrafo, no la pieza «Para reflexionar» del catálogo (C3, C5). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Para reflexionar</strong></h3>
+      <p data-reveal>¿Qué información debe conservarse junto con una representación vectorial para que la recuperación pueda explicarse, actualizarse y verificarse?</p>
+
+      <!-- «Actividad.» va en negrilla dentro del párrafo: se queda en su párrafo (C4). -->
+      <p data-reveal><strong>Actividad. </strong>Analice cómo la integración de modelos de lenguaje, búsqueda semántica y fuentes de datos estructurados puede mejorar la generación y validación de consultas.</p>
+
+      <!-- Lista numerada básica (catálogo) · numeración del Word -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Consulte el video <em>Wikidata MCP Grounded SPARQL Query Generation</em>.</li>
+        <li>Identifique el problema que surge cuando un modelo de lenguaje genera consultas sin comprender suficientemente el modelo de datos ni las relaciones entre entidades.</li>
+        <li>Explique cómo la conexión con Wikidata mediante MCP y la búsqueda semántica pueden contribuir a mejorar la construcción de consultas SPARQL.</li>
+        <li>Proponga un caso de uso en el que esta estrategia facilite la consulta de información estructurada.</li>
+        <li>Indique cómo comprobaría que la consulta generada es sintácticamente válida, utiliza las entidades y propiedades adecuadas y devuelve resultados pertinentes.</li>
+      </ol>
+
+      <p data-reveal><strong>Producto esperado:</strong> una respuesta argumentada que describa el problema, explique el papel de MCP y la búsqueda semántica, presente un caso de uso y proponga criterios de validación de la consulta.</p>
+
+      <!-- Slide (catálogo) · misma apariencia que los de tema1 y tema2 (C16): texto arriba e imagen completa debajo (ova:extras, al
+           final). «Título:» (rótulo a peso 400, C21; «embedding» sin cursiva, como en el Word), «Instrucción:» (va como llamado),
+           «Slide N» y los «Vincular …» no se muestran. Texto alternativo de cada imagen: su fila de Accesibilidad_imagenes.docx,
+           literal (regla 11). Nota de ERRORES-ORIGEN: dos puntos sobrantes en «de d dimensiones:» (11_fig); la figura va igual. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>De texto a embedding: similitud vectorial, métricas de distancia e índices para recuperación</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>De contenido a embedding</strong></h4>
+              <p>El modelo convierte un fragmento de texto, imagen o audio en una representación numérica densa de muchas dimensiones (p. ej., 768, 1536 o más).</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/11_fig_datosypersistenciaavanzada.webp" alt="Diagrama del paso de un texto a un vector de d dimensiones mediante un modelo de embeddings." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Similitud semántica en el espacio vectorial</strong></h4>
+              <p>La proximidad geométrica en el espacio vectorial se corresponde con la proximidad semántica, aunque los textos no compartan ninguna palabra.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/12_fig_datosypersistenciaavanzada.webp" alt="Espacio vectorial en tres dimensiones donde la consulta queda junto a los documentos más similares." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Recuperación por similitud</strong></h4>
+              <p>Consulta (embedding) → Búsqueda por similitud en el índice vectorial → Base de datos vectorial (índice HNSW, IVF, etc.).</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/13_fig_datosypersistenciaavanzada.webp" alt="Tabla de los cinco documentos más similares a la consulta, ordenados por similitud de 0,92 a 0,45." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <!-- Literal: sin punto final en el Word. -->
+      <p data-reveal>A continuación, se presentan las métricas de distancia más utilizadas</p>
+
+      <!-- Slide (catálogo) · misma apariencia (C16). «Título:», «Instrucción:», «Slide N» y los «Vincular …» no se muestran.
+           Viñetas del Word en cada diapositiva. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Métricas de distancia más utilizadas</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Distancia euclidiana (L2)</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Mide la distancia directa entre vectores.</li>
+                <li>Sensible a la magnitud de los vectores.</li>
+                <li>Común en muchos modelos e índices vectoriales.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/14_fig_datosypersistenciaavanzada.webp" alt="Fórmula de la distancia euclidiana entre dos vectores y su representación en un plano." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Producto interno (similitud de coseno con vectores normalizados)</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Mide qué tan alineados están los vectores.</li>
+                <li>Equivalente a la similitud de coseno cuando los vectores están normalizados a longitud uno.</li>
+                <li>Más barato de calcular.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/15_fig_datosypersistenciaavanzada.webp" alt="Fórmula del producto interno de dos vectores y el ángulo entre ellos en un plano." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Similitud coseno</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Compara la orientación de los vectores.</li>
+                <li>En vectores no nulos, valores mayores indican mayor similitud angular.</li>
+                <li>Se utiliza para recuperar textos semánticamente relacionados.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/16_fig_datosypersistenciaavanzada.webp" alt="Fórmula de la similitud coseno: producto interno dividido entre el producto de las normas." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Distancia coseno</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Convierte la similitud en una medida de distancia.</li>
+                <li>Valores menores indican mayor proximidad.</li>
+                <li>Se utiliza cuando el sistema requiere ordenar resultados por distancia ascendente.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/17_fig_datosypersistenciaavanzada.webp" alt="Fórmula de la distancia coseno: uno menos la similitud coseno." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>A continuación, se presentan los índices vectoriales y una recomendación práctica.</p>
+
+      <!-- Slide (catálogo) · misma apariencia (C16). «Título:», «Instrucción:», «Slide N» y los «Vincular …» no se muestran.
+           Las dos últimas diapositivas llevan foto del diseñador (10_img, 11_img), con el mismo trato que las figuras. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Índices vectoriales y recomendación práctica</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>HNSW (Hierarchical Navigable Small World)</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Alta calidad de búsqueda.</li>
+                <li>Resultados muy rápidos.</li>
+                <li>Adecuado para grandes volúmenes.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/18_fig_datosypersistenciaavanzada.webp" alt="Grafo de nodos conectados que ilustra el índice HNSW." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>IVF (Inverted File)</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Divide el espacio vectorial en clústeres.</li>
+                <li>Reduce el espacio de búsqueda.</li>
+                <li>Buen equilibrio entre rendimiento y precisión.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/19_fig_datosypersistenciaavanzada.webp" alt="Puntos agrupados en tres clústeres de colores que ilustran el índice IVF." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Otros (p. ej., FAISS, ScaNN)</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Diferentes estructuras y estrategias.</li>
+                <li>Se eligen según el tamaño de datos y los requisitos de latencia/precisión.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/10_img_datosypersistenciaavanzada.webp" alt="Nube digital con borde azul y una carpeta amarilla que contiene documentos, relacionada con el almacenamiento, la organización y la gestión de archivos en la nube." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Recomendación práctica</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Verifique qué métrica utiliza el modelo de <em>embeddings</em> y el índice vectorial.</li>
+                <li>Mantenga la misma métrica al crear el índice y ejecutar las consultas.</li>
+                <li>Si utiliza similitud coseno, ordene de mayor a menor; si utiliza distancia coseno, ordene de menor a mayor.</li>
+                <li>Compruebe que los vectores no sean nulos antes de calcular estas métricas.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/11_img_datosypersistenciaavanzada.webp" alt="Código de programación en diferentes colores, relacionada con el concepto de embedding." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <!-- DISEÑO: «Error frecuente» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su
+           párrafo (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Error frecuente</strong></h3>
+      <p data-reveal>Confundir similitud con distancia o utilizar criterios de ordenamiento incompatibles puede producir resultados incorrectamente ordenados sin generar un error visible.</p>
+
+      <!-- Las fórmulas van como las escribe el Word, entre paréntesis y en texto corrido. -->
+      <p data-reveal>Para medir la cercanía entre <em>embeddings</em> se utilizan métricas como la distancia euclidiana, el producto interno y la similitud coseno. La similitud coseno compara la orientación de dos vectores y aumenta cuando estos apuntan en direcciones similares. La distancia coseno puede definirse como (d(x,y)=1-s(x,y)), donde (s(x,y)) es la similitud coseno. Por tanto, al ordenar resultados por similitud se utiliza un orden descendente, mientras que al ordenarlos por distancia se utiliza un orden ascendente. La métrica elegida debe ser compatible con la configuración del índice vectorial y la consulta.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo; rótulo con raya larga en el Word, C12) · «Importante»: el color lo pone el
+           título. EDITORIAL · el icono, el de la entrada del catálogo (el Word no trae nota de icono). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--importante">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Importante</strong></h4>
+            <p>Identifique y versione el modelo que genera documentos y consultas. Si cambia a un espacio incompatible, regenere los vectores que deban coexistir y reconstruya los índices correspondientes. Durante la migración mantenga separadas representaciones incompatibles y registre el estado de actualización. Una versión declarada compatible requiere validación antes de reutilizar vectores.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La búsqueda por similitud puede ser exacta o aproximada. La búsqueda exacta garantiza los k vecinos más cercanos según la métrica definida, mientras que la aproximada reduce el trabajo a cambio de que el resultado pueda diferir del exacto. Por eso, la calidad debe evaluarse juntamente con <em>recall@k</em>, latencia y, cuando corresponda, memoria y costo. Los umbrales de volumen son ilustrativos y deben verificarse con pruebas sobre el corpus real.</p>
+      <p data-reveal>Las dos familias de índices más extendidas responden a estrategias distintas. IVFFlat agrupa vectores en listas y limita la búsqueda a una parte de ellas. HNSW construye una estructura de navegación por capas y permite ajustar parámetros de construcción y búsqueda. HNSW puede ofrecer un buen compromiso entre <em>recall</em>, velocidad y memoria, pero no es universalmente superior: suele requerir más memoria y puede tener mayor costo de construcción. La configuración debe seleccionarse mediante medición sobre los datos propios.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 7, cinco columnas de texto, con Nota y Fuente sin cursiva (C9; ova:extras, al final). En
+           celular se desliza dentro de su caja, con 860 px de ancho mínimo (dpa-tabla--cinco, como la Tabla 5 de tema2; de
+           corrido, a confirmar). C20 no aplica: no hay código en celda. «recall» sin cursiva en las celdas, como en el Word. -->
+      <figure class="ova-apa-tabla dpa-tabla--cinco" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 7</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Comparación de estrategias de indexación vectorial y criterio de uso</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Estrategia</strong></th><th><strong>Exactitud del resultado</strong></th><th><strong>Costo de construcción</strong></th><th><strong>Memoria requerida</strong></th><th><strong>Cuándo elegirla</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Búsqueda exacta (sin índice)</td><td>Recall igual a 1 por definición.</td><td>Nulo: no hay índice que construir.</td><td>Solo el almacenamiento de los vectores.</td><td>Hasta unas decenas de miles de vectores, o como referencia para medir el recall de las demás.</td></tr>
+            <tr><td>IVFFlat</td><td>Aproximada; el recall depende del número de listas exploradas.</td><td>Moderado, pero exige entrenamiento previo con datos representativos.</td><td>Menor que HNSW.</td><td>Cargas con escritura muy intensiva y tolerancia a menor recall, o memoria limitada.</td></tr>
+            <tr><td>HNSW</td><td>Aproximada; mejor relación velocidad–recall en la mayoría de los escenarios.</td><td>Alto; se reduce con construcción paralela.</td><td>Alta: el grafo debe residir en memoria para rendir.</td><td>Opción por defecto en cargas de lectura intensiva con requisitos de latencia estrictos.</td></tr>
+            <tr><td>HNSW sobre vectores de media precisión</td><td>Aproximada, con pérdida de recall usualmente marginal.</td><td>Similar a HNSW, sobre vectores de la mitad de tamaño.</td><td>Aproximadamente la mitad que HNSW.</td><td>Colecciones grandes o de alta dimensionalidad donde el índice no cabe en memoria.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Los valores son cualitativos y dependen del conjunto de datos, de la dimensionalidad y de la configuración; deben verificarse empíricamente sobre los datos propios antes de adoptar una decisión.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Malkov y Yashunin (2020), Johnson et al. (2019) y pgvector (2026).</p>
+      </figure>
+
+      <p data-reveal>La cuantización puede reducir memoria y costo, pero introduce posibles cambios en <em>recall</em>, latencia y precisión. No es correcto afirmar que cuantizar casi siempre sea mejor que añadir <em>hardware</em>: la elección debe resolverse mediante <em>benchmark</em> sobre el conjunto de evaluación y los criterios de aceptación.</p>
+      <p data-reveal>El <strong>fragmentado del contenido</strong> ―el <em>chunking</em>― es la decisión de persistencia previa a todo lo anterior, y la que más determina la calidad final. Desde la perspectiva de esta asignatura, fragmentar es definir la <strong>unidad de recuperación</strong>: aquello que el sistema devolverá y sobre lo cual podrá citar una fuente.</p>
+      <p data-reveal>Tres criterios orientan la decisión.</p>
+
+      <!-- DESVIACIÓN DEL DI: el Word rotula «Tarjetas con foto»; con textos al pie de 22 a 44 palabras va «Tarjetas con foto y descripción» (C23; de corrido, a confirmar, 2026-12-13) -->
+      <!-- Tarjetas con foto y descripción (catálogo): foto arriba, nombre y texto debajo. «Tema:» (rótulo a peso 400, C21),
+           «Tarjeta N ·» y «Texto al pie:» no se muestran. Fotos del diseñador (12_img, 13_img, 14_img); texto alternativo literal
+           de Accesibilidad_imagenes.docx (regla 11). Sin llamado: no es interactivo.
+           TEXTO ALTERNO DETENIDO · ERRORES-ORIGEN F3 (Detiene): la fila de 13_img describe otra imagen («Documento normativo
+           abierto con artículos y numerales señalados con separadores de colores.»; la foto muestra dos personas a una mesa y una
+           mano que señala unas hojas con un bolígrafo). La foto sí se pone, con la marca fija y data-ova-alt-pendiente, hasta que
+           diseño gráfico corrija la fila o cambie la foto.
+           Nota de ERRORES-ORIGEN: las filas de 12_img («con un párrafo completo resaltado») y 14_img («con fragmentos de texto
+           que se repiten en los bordes») describen un detalle que la foto no tiene; van literales. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tres criterios para fragmentar el contenido</h3>
+      <div class="ova-tarjetas ova-tarjetas--foto" data-reveal>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/12_img_datosypersistenciaavanzada.webp" alt="Persona lee un documento impreso con un párrafo completo resaltado." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Unidad autosuficiente</strong></h4>
+            <p>La unidad debe ser semánticamente autosuficiente: un fragmento que corta una definición por la mitad recuperará mal siempre, sin importar el índice.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/13_img_datosypersistenciaavanzada.webp" alt="Texto alternativo pendiente del archivo de accesibilidad" data-ova-alt-pendiente />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Estructura del documento</strong></h4>
+            <p>En documentos normativos conviene respetar la estructura del documento ―artículo, numeral, sección― antes que un tamaño fijo en caracteres, porque esa estructura es precisamente la referencia que el usuario necesita citar.</p>
+          </div>
+        </div>
+        <div class="ova-tarjeta">
+          <img src="assets/img/curso/14_img_datosypersistenciaavanzada.webp" alt="Hojas de papel superpuestas parcialmente sobre una mesa, con fragmentos de texto que se repiten en los bordes." />
+          <div class="ova-tarjeta__cuerpo">
+            <h4><strong>Solapamiento controlado</strong></h4>
+            <p>El solapamiento entre fragmentos consecutivos reduce el riesgo de cortar una idea, pero aumenta la duplicación y puede hacer que los k resultados sean k variantes del mismo párrafo; una práctica razonable es un solapamiento pequeño más una deduplicación por documento en la recuperación.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEÑO: este «Para tener en cuenta» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y
+           su párrafo (C3). El de 3.2 sí trae rótulo y va en su bloque destacado. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Para tener en cuenta</strong></h3>
+      <p data-reveal>Conserve documento, versión, referencia, modelo de <em>embeddings</em> y hash del texto. Defina una restricción única para la identidad del fragmento y utilice una operación de actualización o inserción controlada al reprocesarlo. Registre qué fragmentos se sustituyen o eliminan; los metadatos permiten rastrear el proceso, y el mecanismo de escritura evita duplicaciones.</p>
+      <p data-reveal>Evalúe dos aspectos por separado. Para <em>recall</em> ANN@k, compare los vecinos obtenidos por el índice aproximado con los k vecinos de una búsqueda exacta usando el mismo corpus, métrica y filtros. Para relevancia semántica, utilice consultas y fragmentos pertinentes validados por personas del dominio. Registre latencia p95, volumen y método de evaluación; en ejercicios didácticos pueden usarse consultas simuladas expresamente identificadas.</p>
+
+      <!-- Bloque de código (catálogo) · sin título: el Word no trae «Título:». «Lenguaje:» no se muestra como etiqueta. El código, tal
+           como lo da el Word: sin sangría (C11).
+           ERRORES-ORIGEN F5 (Corregir, no bloquea): en las dos líneas «ORDER BY embedding … :consulta» el Word trae, en lugar del
+           operador, un símbolo de la fuente Wingdings (autocorrección del operador de distancia) que no se lee como texto; van como las da el Word,
+           sin el operador. El bloque de 3.2 sí lo escribe bien.
+           Nota de ERRORES-ORIGEN: los comentarios hablan de «Paso 2» y «Paso 3 y 4», pasos que el texto no enumera; «busqueda»,
+           «indice», «transaccion» y «sesion» sin tilde, literales. -->
+      <figure class="ova-codigo" data-reveal>
+        <figcaption>SQL</figcaption>
+        <pre><code>-- Paso 2: referencia exacta (deshabilitando el índice en la transacción)
+-- :consulta es un parámetro vectorial enlazado por la aplicación.
+BEGIN;
+SET LOCAL enable_indexscan = off;
+SELECT fragmento_id
+FROM fragmento
+ORDER BY embedding  :consulta
+LIMIT 10;
+COMMIT;
+-- Verifique con EXPLAIN que se utiliza el recorrido exacto esperado.
+-- Paso 3 y 4: barrido del esfuerzo de busqueda sobre el indice HNSW
+BEGIN;
+SET LOCAL hnsw.ef_search = 40; -- repetir con 60, 100, 200
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT fragmento_id
+FROM fragmento
+ORDER BY embedding  :consulta
+LIMIT 10;
+COMMIT;
+-- Nota: use SET LOCAL dentro de una transaccion. Un SET de sesion persiste
+-- en la conexión y, con un pool de conexiones, afecta a otras consultas.</code></pre>
+      </figure>
+
+      <!-- DISEÑO: «Error frecuente» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su
+           párrafo (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Error frecuente</strong></h3>
+      <p data-reveal>El error más extendido en esta capa es <strong>medir la latencia sin medir el <em>recall</em></strong>. Ocurre porque la latencia es visible ―todo el mundo nota que el sistema responde rápido― mientras que el <em>recall</em> es invisible: un índice mal configurado devuelve resultados, y los devuelve rápido; simplemente no son los correctos. La consecuencia es un sistema que parece funcionar y que produce respuestas plausibles pero erróneas, precisamente el tipo de falla más difícil de detectar y más costosa en un contexto normativo. Se detecta comparando contra una búsqueda exacta sobre el conjunto de evaluación; se previene incorporando el <em>recall@k</em> como métrica obligatoria en cualquier cambio de índice, de parámetros, de modelo de <em>embeddings</em> o de estrategia de fragmentado, y fijando un umbral mínimo antes de desplegar.</p>
+      <p data-reveal>Con la recuperación medida, queda pendiente el problema que define si el sistema es utilizable en una organización real: el vector, por sí solo, no permite filtrar, autorizar ni citar. De eso trata el siguiente subtema.</p>
+
+      <!-- Subtema del DI, con su numeral escrito, igual que en el menú (C6). -->
+      <section class="ua-seccion" id="tema{{NUM}}-2" data-reveal>
+        <h2 class="ua-seccion__titulo">3.2 Persistencia híbrida: datos estructurados, metadatos y representaciones vectoriales</h2>
+      </section>
+
+      <p data-reveal>La afirmación central de este subtema es que <strong>un vector casi nunca debe almacenarse solo</strong>. Un sistema de recuperación útil necesita, además del vector, al menos cuatro elementos: el texto del fragmento (para poder mostrarlo y citarlo), la referencia a la fuente de verdad (documento, versión, sección), los metadatos de control (organización o inquilino, nivel de sensibilidad, vigencia, permisos requeridos, versión del modelo) y los campos estructurados por los que se filtrará. A esta combinación la llamamos <strong>persistencia híbrida</strong>: los datos estructurados y los vectoriales conviven y se consultan juntos, porque separarlos obliga a resolver en la aplicación ―mal y de forma insegura― lo que la base puede resolver correctamente.</p>
+
+      <!-- Slide (catálogo) · misma apariencia (C16). «Título:», «Instrucción:», «Slide N» y los «Vincular …» no se muestran.
+           Las dos últimas diapositivas llevan foto del diseñador (15_img, 16_img). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Persistencia híbrida: integración de datos estructurados, metadatos y representaciones vectoriales</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Elementos que se almacenan juntos</strong></h4>
+              <ul class="ova-vinetas">
+                <li><strong>Texto del fragmento:</strong> para mostrar al usuario y citarlo.</li>
+                <li><strong>Referencia a la fuente:</strong> documento, versión, sección y URL.</li>
+                <li><strong>Metadatos de control:</strong> organización, nivel de sensibilidad, vigencia, permisos requeridos, etc.</li>
+                <li><strong>Campos estructurados:</strong> tipo de documento, área, fecha, estado, etc.</li>
+                <li><strong>Vector (embedding):</strong> representación numérica densa del texto.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/20_fig_datosypersistenciaavanzada.webp" alt="Cinco elementos que se almacenan juntos: texto, referencia a la fuente, metadatos de control, campos estructurados y vector." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Persistencia híbrida en una sola base</strong></h4>
+              <p>Los datos estructurados, los metadatos y el vector conviven y se consultan juntos.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/21_fig_datosypersistenciaavanzada.webp" alt="Registro de persistencia híbrida con sus campos: id, texto, fuente, metadatos, campos estructurados y vector." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Búsqueda combinada: similitud + filtros</strong></h4>
+              <p><strong>Consulta del asesor de agencia:</strong> ¿Cuánto puedo desembolsar sin visto bueno del jefe de agencia?</p>
+              <p><strong>Representación de la consulta:</strong> Texto de la consulta → Modelo de embeddings → Vector de la consulta.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/22_fig_datosypersistenciaavanzada.webp" alt="Búsqueda combinada: la consulta se vectoriza, se filtra por metadatos y se obtienen resultados por similitud." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Caso de la caja municipal</strong></h4>
+              <p><strong>Sin filtros adecuados (recuperación incorrecta):</strong> Circular – Gerencia de Riesgos (v1 – 2022 – Sección 1.3), Circular – Operaciones (v1 – 2021 – Sección 2.1) y Manual – Operaciones (v2 – 2023 – Sección 2.1). Estado: Derogada.</p>
+              <p><strong>Con filtros y persistencia híbrida (recuperación correcta):</strong> Circular – Operaciones (v3 – 2024 – Sección 2.1). Estado: Vigente.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/15_img_datosypersistenciaavanzada.webp" alt="Persona escribiendo código de programación en un computador portátil, con líneas de código en diferentes colores, relacionada con el procesamiento de información y la recuperación de datos." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Consecuencias de separar los vectores (mala práctica)</strong></h4>
+              <p><strong>Riesgos de separar almacenes sin controles:</strong></p>
+              <ul class="ova-vinetas">
+                <li><strong>Pérdida de trazabilidad o vigencia:</strong> el vector puede no reflejar la versión actual del documento.</li>
+                <li><strong>Sincronización no definida:</strong> los vectores pueden quedar desactualizados.</li>
+                <li><strong>Entrega de contenido no autorizado:</strong> se pueden recuperar fragmentos que el usuario no tiene permiso para ver.</li>
+                <li><strong>Filtros incompletos:</strong> se dificulta aplicar filtros sobre metadatos y campos estructurados.</li>
+                <li><strong>Mayor complejidad operativa:</strong> se requieren mecanismos adicionales para mantener la consistencia.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/16_img_datosypersistenciaavanzada.webp" alt="Persona utilizando un computador portátil con paneles digitales de documentos superpuestos, relacionada con la gestión de información en un almacén vectorial y una base de datos documental separados, sin controles de acceso y sincronización." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>El caso de la caja municipal lo ilustra con nitidez. Un asesor de agencia no debe recuperar fragmentos de circulares dirigidas exclusivamente a la gerencia de riesgos; una consulta sobre límites operativos debe considerar únicamente la versión vigente de la circular, no las derogadas; y la respuesta debe indicar documento, versión y sección.</p>
+      <p data-reveal>Ninguno de esos tres requisitos es semántico: los tres son de filtrado y autorización sobre metadatos. Si los vectores viven en un almacén separado sin esos campos, la aplicación deberá recuperar primero y filtrar después, con dos consecuencias graves: puede devolver menos resultados de los solicitados ―o ninguno― y, sobre todo, habrá leído material que el usuario no tenía derecho a ver, lo que en términos de control de acceso ya constituye una exposición.</p>
+
+      <!-- Bloque de código (catálogo) · sin título: el Word no trae «Título:». «Lenguaje:» no se muestra como etiqueta. El código, tal
+           como lo da el Word: sin sangría (C11); «Recuperacion», «autorizacion» y «version» sin tilde, literales. Aquí el operador
+           de distancia sí viene escrito. -->
+      <figure class="ova-codigo" data-reveal>
+        <figcaption>SQL</figcaption>
+        <pre><code>CREATE TABLE fragmento (
+fragmento_id uuid PRIMARY KEY DEFAULT uuidv7(),
+documento_id uuid NOT NULL REFERENCES documento(documento_id),
+version_doc int NOT NULL,
+referencia text NOT NULL, -- "Circular 014-2026, numeral 5.2"
+texto text NOT NULL,
+hash_texto bytea NOT NULL, -- idempotencia de la ingesta
+unidad_org text NOT NULL, -- control de acceso
+sensibilidad text NOT NULL
+CHECK (sensibilidad IN ('PUBLICO','INTERNO','RESTRINGIDO')),
+vigente_desde date NOT NULL,
+vigente_hasta date, -- NULL = sin fecha final; comprobar también vigente_desde
+modelo_emb text NOT NULL, -- identificador y version del modelo
+embedding vector(1024) NOT NULL,
+UNIQUE (documento_id, version_doc, referencia, modelo_emb)
+);
+CREATE INDEX fragmento_emb_hnsw
+ON fragmento USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX fragmento_filtro
+ON fragmento (unidad_org, sensibilidad, vigente_hasta);
+-- Recuperacion con filtro y autorizacion en la misma consulta
+SELECT referencia, texto, embedding &lt;=&gt; :consulta AS distancia
+FROM fragmento
+WHERE unidad_org = ANY(:unidades_autorizadas)
+AND sensibilidad &lt;= :nivel_maximo_usuario
+AND vigente_hasta IS NULL
+AND modelo_emb = :modelo_vigente
+ORDER BY embedding &lt;=&gt; :consulta
+LIMIT 10;</code></pre>
+      </figure>
+
+      <p data-reveal>Aplicar un filtro antes de buscar no determina por sí solo si la búsqueda es exacta o aproximada. En un índice ANN, filtrar candidatos puede reducir los resultados; el recorrido iterativo amplía la exploración hasta encontrar suficientes coincidencias o alcanzar sus límites. En pgvector 0.8.0 o posterior, evalúe esta opción con los filtros, <em>recall</em> y latencia del caso. Si hay menos de k registros autorizados y vigentes, no se pueden obtener k resultados válidos.</p>
+
+      <!-- DISEÑO: «Importante» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su párrafo
+           (C3). El de 3.1 sí trae rótulo y va en su bloque destacado. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Importante</strong></h3>
+      <p data-reveal>Aplique la autorización dentro del límite de confianza y antes de entregar contenido a la aplicación o a registros y cachés accesibles. El filtrado interno de candidatos ANN no equivale por sí mismo a una exposición. En PostgreSQL, configure y pruebe políticas RLS con el rol real de la aplicación, considerando las excepciones de propietarios y roles privilegiados. Evalúe particiones o separación de colecciones cuando el aislamiento requerido lo justifique.</p>
+
+      <p data-reveal>Un segundo refinamiento habitual es la <strong>búsqueda híbrida</strong>, que combina la recuperación por similitud con la búsqueda léxica clásica. Ambas fallan en escenarios distintos y complementarios: la búsqueda vectorial no acierta con identificadores exactos, códigos de norma, números de circular o nombres propios poco frecuentes, mientras que la léxica no acierta cuando el usuario formula la pregunta con otras palabras.</p>
+      <p data-reveal>La combinación más usada por su simplicidad y robustez es la fusión de rangos recíprocos, que combina las dos listas de resultados usando la posición de cada elemento en lugar de sus puntajes ―evitando así el problema de normalizar escalas incomparables―. En PostgreSQL esta combinación se implementa dentro del mismo motor usando tsvector con índice GIN junto al índice vectorial, lo que constituye uno de los argumentos más sólidos a favor de resolver la persistencia vectorial en la base relacional.</p>
+      <p data-reveal>Eso conduce a la decisión arquitectónica del subtema: <strong>pgvector o una base de datos vectorial especializada</strong>. No existe una respuesta universal, y desconfíe de quien la ofrezca; existen criterios.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 8, tres columnas, con Nota y Fuente sin cursiva (C9; ova:extras, al final). -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 8</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Criterios para decidir entre extensión vectorial en PostgreSQL y motor vectorial especializado</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Criterio</strong></th><th><strong>Favorece pgvector sobre PostgreSQL</strong></th><th><strong>Favorece un motor vectorial especializado</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Volumen de vectores</td><td>Hasta algunos millones, y decenas de millones con cuantización y ajuste cuidadoso.</td><td>Cientos de millones o miles de millones de vectores.</td></tr>
+            <tr><td>Relación con los datos de negocio</td><td>Los fragmentos se filtran, autorizan y unen con tablas existentes en la misma consulta transaccional.</td><td>El corpus es independiente de los datos transaccionales y se sincroniza por lotes.</td></tr>
+            <tr><td>Consistencia entre el dato y su vector</td><td>La misma transacción actualiza el registro y su representación vectorial.</td><td>Se acepta desfase entre la fuente y el índice.</td></tr>
+            <tr><td>Costo operativo</td><td>No agrega un motor al inventario: mismos respaldos, monitoreo y controles de acceso.</td><td>Justificable cuando el volumen o el rendimiento exigido no se alcanzan de otro modo.</td></tr>
+            <tr><td>Funciones especializadas</td><td>Cubre las necesidades más frecuentes: HNSW, IVFFlat, cuantización, filtrado iterativo, búsqueda híbrida.</td><td>Reordenamiento avanzado, esquemas de cuantización sofisticados, escalamiento horizontal nativo del índice.</td></tr>
+            <tr><td>Competencias del equipo</td><td>Aprovecha el conocimiento existente de PostgreSQL.</td><td>Requiere formación y operación específicas.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Los umbrales de volumen son orientativos y dependen de la dimensionalidad, del <em>hardware</em> y del <em>recall</em> exigido; deben verificarse con una prueba sobre los datos propios.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de pgvector (2026) y Milvus (s. f.).</p>
+      </figure>
+
+      <p data-reveal>La selección entre una extensión vectorial sobre PostgreSQL y un motor especializado debe partir de criterios y evidencia. No existe un umbral universal de millones de fragmentos a partir del cual deba cambiarse de tecnología. Cuando el corpus comparte datos de negocio con el modelo relacional, pgvector puede simplificar operación e integración; un motor especializado debe considerarse cuando mediciones sobre la carga real muestran que los requisitos no se alcanzan de manera sostenible con la alternativa actual.</p>
+      <!-- Nota de ERRORES-ORIGEN: la cita «[ANPD], 2025» no tiene referencia en el Word; va literal. -->
+      <p data-reveal>Queda un aspecto que corresponde anticipar aquí, aunque se desarrolla en la unidad 3: la relación entre la persistencia vectorial y la protección de datos personales. En Perú, el tratamiento de datos personales se encuentra regulado por la Ley N.º 29733, Ley de Protección de Datos Personales, y por su Reglamento, aprobado mediante el Decreto Supremo N.º 016-2024-JUS, vigente desde el 31 de marzo de 2025 (Ministerio de Justicia y Derechos Humanos [MINJUSDH], 2024; Autoridad Nacional de Protección de Datos Personales [ANPD], 2025). En los sistemas que procesan información personal, los <em>embeddings</em>, los fragmentos de contenido y sus metadatos deben incluirse en el análisis de protección correspondiente, considerando su finalidad, procedencia, acceso, conservación y eventual supresión. Por ello, el diseño debe permitir rastrear la relación entre cada representación vectorial y su fuente, así como aplicar las reglas de acceso y eliminación que correspondan.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta»: amarillo de alerta, con el icono de la entrada
+           (el Word no trae nota de icono), como en tema1. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Antes de incorporar datos personales a un corpus vectorial, resuelva por diseño tres preguntas: <strong>qué</strong> se vectoriza (aplicando minimización, excluyendo del fragmento los identificadores directos que no aportan a la recuperación), <strong>por cuánto tiempo</strong> se conserva (con una política de retención aplicable a fragmentos y no solo a documentos), y <strong>cómo se suprime</strong> (con la trazabilidad fragmento → documento → titular que permita eliminar de manera selectiva). Diseñar esto desde el inicio cuesta unas horas; incorporarlo después de tener cincuenta millones de fragmentos cuesta un proyecto. Los mecanismos de control, las obligaciones del responsable y el régimen de sanciones se desarrollan en la unidad 3.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Con la persistencia híbrida resuelta, el último paso es comprender cómo esta capa sostiene un sistema de recuperación aumentada completo y qué responsabilidades le corresponden.</p>
+
+      <!-- Subtema del DI, con su numeral escrito, igual que en el menú (C6). -->
+      <section class="ua-seccion" id="tema{{NUM}}-3" data-reveal>
+        <h2 class="ua-seccion__titulo">3.3 Persistencia vectorial como soporte para sistemas de recuperación aumentada</h2>
+      </section>
+
+      <p data-reveal>La generación aumentada por recuperación fue formulada por Lewis et al. (2020) como la combinación de un modelo generativo con una <strong>memoria no paramétrica</strong>: en lugar de depender solo del conocimiento incorporado en los parámetros del modelo, el sistema recupera documentos relevantes de un índice externo y los usa como contexto para generar la respuesta. Para esta asignatura, la parte que importa es la memoria: el índice, su contenido, su actualización, sus permisos y su trazabilidad. La calidad de la generación es, en gran medida, una consecuencia de la calidad de esa capa, y no al revés.</p>
+      <p data-reveal>Ante una respuesta incorrecta, examine el contenido almacenado, los filtros, los fragmentos recuperados y el contexto entregado al modelo. Una versión derogada puede indicar un problema de vigencia; contenido de otra área, uno de autorización; repeticiones, fragmentado o deduplicación. Confirme el origen observado antes de atribuirlo a una capa. La calidad de persistencia es necesaria y debe evaluarse junto con recuperación y generación.</p>
+
+      <!-- Slide (catálogo) · misma apariencia (C16). «Título:», «Instrucción:», «Slide N» y los «Vincular …» no se muestran.
+           Las dos últimas diapositivas llevan foto del diseñador (17_img, 18_img). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Persistencia vectorial como soporte para sistemas de recuperación aumentada (RAG)</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Generación aumentada por recuperación (RAG)</strong></h4>
+              <p>Un modelo generativo combina su capacidad de razonamiento con una memoria no paramétrica basada en un índice vectorial de documentos.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/23_fig_datosypersistenciaavanzada.webp" alt="Flujo RAG: consulta, índice vectorial, documentos relevantes, modelo generativo y respuesta con citas." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Componentes de la memoria no paramétrica</strong></h4>
+              <p>Los datos estructurados, los metadatos y el vector conviven en una sola base y se consultan juntos.</p>
+              <ul class="ova-vinetas">
+                <li><strong>Índice vectorial:</strong> estructura que permite la búsqueda por similitud (p. ej., HNSW, IVF, etc.).</li>
+                <li><strong>Contenido:</strong> fragmentos de texto, con su contexto para mostrar y citar.</li>
+                <li><strong>Metadatos:</strong> organización, área, vigencia, nivel de sensibilidad, permisos, versión del documento, etc.</li>
+                <li><strong>Permisos y control de acceso:</strong> filtros de autorización en la recuperación.</li>
+                <li><strong>Trazabilidad:</strong> documento, versión, sección, historial de actualizaciones.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/17_img_datosypersistenciaavanzada.webp" alt="Persona utilizando un computador portátil con códigos de programación y datos digitales superpuestos, relacionada con la gestión y el procesamiento de información en bases de datos que funcionan como memoria no paramétrica en sistemas de inteligencia artificial." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Flujo de una consulta RAG</strong></h4>
+              <ul class="ova-vinetas">
+                <li><strong>Consulta del usuario:</strong> pregunta en lenguaje natural.</li>
+                <li><strong>Búsqueda en el índice vectorial:</strong> recupera fragmentos con filtros (p. ej., por área, vigencia, permisos).</li>
+                <li><strong>Documentos relevantes:</strong> fragmentos y metadatos que se entregan al modelo.</li>
+                <li><strong>Modelo generativo:</strong> usa el contexto recuperado para generar la respuesta.</li>
+                <li><strong>Respuesta con citas:</strong> incluye referencia a la fuente (documento, versión, sección).</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/18_img_datosypersistenciaavanzada.webp" alt="Computador portátil con íconos de búsqueda, documentos, comunicación y servicios en la nube, conectados mediante flechas de colores, relacionada con el flujo de consultas y recuperación de información en sistemas RAG de inteligencia artificial." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>A continuación, se presentan fallas frecuentes del asistente y la hipótesis de diagnóstico de cada una.</p>
+
+      <!-- DISEÑO: las cinco fallas vienen sin rótulo de componente, cada una con su numeral escrito y su título en negrilla:
+           texto corrido con jerarquía, sin pieza nueva (C15). Título como subtítulo nivel 3 sin viñeta (para no confundirlo con
+           los avisos de C3); el «N.» va fuera de la negrilla, como en el Word (dpa-falla__num, ova:extras). «Síntoma
+           observado:», «Hipótesis por verificar:» y «Evidencia que se debe revisar:» en su párrafo, con su negrilla; viñetas
+           del Word. De corrido, a confirmar. -->
+
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><span class="dpa-falla__num">1.</span> <strong>Respuesta basada en norma derogada</strong></h4>
+      <p data-reveal><strong>Síntoma observado:</strong> la respuesta cita o se basa en una norma sin vigencia.</p>
+      <p data-reveal><strong>Hipótesis por verificar:</strong> el índice o la fuente contiene una versión de la norma sin vigencia.</p>
+      <p data-reveal><strong>Evidencia que se debe revisar:</strong></p>
+      <ul class="ova-vinetas" data-reveal>
+        <li>Fecha y versión de la norma.</li>
+        <li>Fuente oficial del documento.</li>
+        <li>Fragmentos recuperados.</li>
+        <li>Metadatos de vigencia.</li>
+      </ul>
+
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><span class="dpa-falla__num">2.</span> <strong>Respuesta de otra área o contenido no autorizado</strong></h4>
+      <p data-reveal><strong>Síntoma observado:</strong> la respuesta incluye información de otra área o a la que el usuario no tiene acceso.</p>
+      <p data-reveal><strong>Hipótesis por verificar:</strong> el filtro de autorización está ausente, es incorrecto o no se aplicó.</p>
+      <p data-reveal><strong>Evidencia que se debe revisar:</strong></p>
+      <ul class="ova-vinetas" data-reveal>
+        <li>Permisos del usuario.</li>
+        <li>Filtros de recuperación configurados.</li>
+        <li>Contexto enviado al modelo.</li>
+        <li>Metadatos de área y nivel de sensibilidad.</li>
+      </ul>
+
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><span class="dpa-falla__num">3.</span> <strong>Repetición o respuesta fragmentada</strong></h4>
+      <p data-reveal><strong>Síntoma observado:</strong> la respuesta repite información o está incompleta en su presentación, con fragmentos desordenados.</p>
+      <p data-reveal><strong>Hipótesis por verificar:</strong> problemas de fragmentación, solapamiento, deduplicación o ensamblado del contexto.</p>
+      <p data-reveal><strong>Evidencia que se debe revisar:</strong></p>
+      <ul class="ova-vinetas" data-reveal>
+        <li>IDs y límites de los fragmentos.</li>
+        <li>Fragmentos duplicados o solapados.</li>
+        <li>Orden en el contexto entregado.</li>
+        <li>Configuración de chunking y ensamblado.</li>
+      </ul>
+
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><span class="dpa-falla__num">4.</span> <strong>No encuentra información que sí existe</strong></h4>
+      <p data-reveal><strong>Síntoma observado:</strong> el asistente indica que no hay información, aunque el contenido existe en la fuente.</p>
+      <p data-reveal><strong>Hipótesis por verificar:</strong> la consulta, los filtros, la indexación o la recuperación no seleccionan el contenido esperado.</p>
+      <p data-reveal><strong>Evidencia que se debe revisar:</strong></p>
+      <ul class="ova-vinetas" data-reveal>
+        <li>Consulta utilizada.</li>
+        <li>Metadatos del documento.</li>
+        <li>Filtros aplicados.</li>
+        <li>Resultados del índice (Top-k).</li>
+        <li>Registros de recuperación.</li>
+      </ul>
+
+      <h4 class="ova-subtitulo ova-subtitulo--3" data-reveal><span class="dpa-falla__num">5.</span> <strong>No puede citar la fuente o cita incorrecta</strong></h4>
+      <p data-reveal><strong>Síntoma observado:</strong> la respuesta no incluye la fuente o la cita no corresponde al contenido recuperado.</p>
+      <p data-reveal><strong>Hipótesis por verificar:</strong> el vínculo entre fragmento y fuente es incompleto, la referencia es errónea o se generó una cita sin respaldo.</p>
+      <p data-reveal><strong>Evidencia que se debe revisar:</strong></p>
+      <ul class="ova-vinetas" data-reveal>
+        <li>Identificador de la fuente.</li>
+        <li>Documento, versión y sección.</li>
+        <li>Fragmento citado.</li>
+        <li>Correspondencia entre el fragmento y la respuesta generada.</li>
+      </ul>
+
+      <p class="dpa-fallas__cierre" data-reveal>Revisar la cadena completa desde la fuente hasta la respuesta. No atribuir el fallo a una capa sin evidencia.</p>
+      <p data-reveal>La calidad depende de la fuente, vigencia, recuperación, contexto y generación. El flujo de datos que sostiene el sistema tiene seis etapas y conviene tratar cada frontera como un contrato explícito.</p>
+
+      <!-- Imagen con puntos interactivos (hotspots) (catálogo) · 01_inf del diseñador. Cada punto va sobre su número dibujado, corrido un poco
+           a la izquierda para no tapar la primera letra del rótulo (revisión del diagramador, de corrido; antes, centrado en el
+           número: left 13.8, 23.6, 36.5, 49.4, 63.3 y 75.1 %);
+           «Punto N», «Elemento:» y «Texto emergente:» no se muestran. «Título:» (rótulo a peso 400, C21). Llamado: «Instrucción:»
+           del Word. Texto alternativo literal de Accesibilidad_imagenes.docx (regla 11).
+           ERRORES-ORIGEN F8 (Corregir, no bloquea): la infografía numera 1, 2, 3, 4, 4, 6 («Vectorización» e «Indexación» llevan
+           las dos el 4). Se pone igual; sobre el segundo «4» (Indexación) va el punto 5 del Word.
+           01_inf_referencia-puntos-calientes.png (guía del diseñador, con las marcas «+») no entra al curso. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Seis etapas del flujo de datos</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Pase el cursor sobre cada punto para conocer su contenido.</p>
+      <div class="ova-hotspots ova-hotspots--figura" data-reveal>
+        <div class="ova-hotspots__img">
+          <img src="assets/img/curso/01_inf_datosypersistenciaavanzada.webp" alt="Infografía interactiva de las seis etapas del flujo de datos de la recuperación aumentada: ingesta, normalización, fragmentado, vectorización, indexación y recuperación." />
+          <div class="ova-hotspot" style="left:12.7%; top:26.5%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">1</div><div class="ova-hotspot__tooltip"><strong>Ingesta</strong> Fuente de verdad, versión y metadatos.</div></div>
+          <div class="ova-hotspot" style="left:22.3%; top:85.4%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">2</div><div class="ova-hotspot__tooltip"><strong>Normalización</strong> Extracción y preservación de estructura.</div></div>
+          <div class="ova-hotspot" style="left:35.2%; top:26.5%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">3</div><div class="ova-hotspot__tooltip"><strong>Fragmentado</strong> Unidades de recuperación con referencia estructural.</div></div>
+          <div class="ova-hotspot" style="left:48%; top:85.4%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">4</div><div class="ova-hotspot__tooltip"><strong>Vectorización</strong> <em>Embeddings</em> con modelo y versión registrados.</div></div>
+          <div class="ova-hotspot" style="left:62.4%; top:26.5%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">5</div><div class="ova-hotspot__tooltip"><strong>Indexación</strong> Almacenamiento de fragmento, metadatos y vector mediante el mecanismo de consistencia elegido.</div></div>
+          <div class="ova-hotspot" style="left:73.8%; top:85.4%;"><div class="ova-hotspot__pulse"></div><div class="ova-hotspot__dot">6</div><div class="ova-hotspot__tooltip"><strong>Recuperación</strong> Autorización y vigencia antes de entregar resultados.</div></div>
+        </div>
+      </div>
+
+      <p data-reveal>La generación de <em>embeddings</em> puede ser un proceso externo y costoso; no debe asumirse que siempre ocurre en la misma transacción que la fuente de verdad. Si existe consistencia eventual, debe definirse propagación, versionado y control de obsolescencia.</p>
+      <p data-reveal>Una actualización por lotes es insuficiente cuando su desfase supera la tolerancia declarada para la carga. Seleccione actualización síncrona, eventos o lotes según vigencia requerida, costo y recuperación ante fallas; verifique que el mecanismo elegido cumple el límite.</p>
+
+      <!-- DISEÑO: «Criterio de aceptación» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su
+           párrafo (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Criterio de aceptación</strong></h3>
+      <p data-reveal>Una capa de persistencia para recuperación aumentada se considera aceptable cuando:</p>
+
+      <!-- Lista numerada básica (catálogo) · numeración del Word -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Cada fragmento almacenado conserva la referencia verificable a su documento, versión y sección de origen.</li>
+        <li>Toda consulta aplica los filtros de vigencia y autorización <strong>antes</strong> de entregar resultados, y ello está demostrado con una prueba que intenta recuperar contenido no autorizado y falla.</li>
+        <li>El <em>recall@k</em> medido sobre el conjunto de evaluación supera el umbral acordado con el negocio, con la latencia p95 dentro del objetivo y sobre un volumen representativo.</li>
+        <li>Existe un procedimiento probado de actualización incremental ante cambios en un documento, y un procedimiento probado de supresión selectiva por documento o por titular.</li>
+        <li>Los vectores registran el identificador y la versión del modelo que los generó.</li>
+        <li>Las consultas de recuperación quedan registradas con sus parámetros y resultados, con una política de retención definida para ese registro.</li>
+      </ol>
+
+      <p data-reveal>Para consolidar lo trabajado, enfrente ahora una situación de decisión completa, con restricciones distintas de las del caso que se ha seguido.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Póngase a prueba». Después del caso va «Determine y justifique:» y la Lista
+           numerada básica (catálogo) que el Word rotula a continuación, dentro del recuadro; el párrafo que sigue («Redacte su
+           respuesta…») queda fuera (C17). Numeración del Word.
+           EDITORIAL · el icono, por la Nota para el agente del Word («destornillador»). -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado dpa-prueba">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>Una dirección regional de salud del sur del país desea implementar un asistente de consultas sobre protocolos clínicos y directivas administrativas para 1 200 profesionales distribuidos en 48 establecimientos. El corpus tiene 9 000 documentos, con un crecimiento de unos 60 documentos mensuales y actualizaciones frecuentes de versiones vigentes. Restricciones: los establecimientos tienen conectividad intermitente; los protocolos de salud mental y de atención de violencia son de acceso restringido a personal autorizado; y una parte de los documentos incluye casos clínicos con datos de pacientes.</p>
+            <p>Determine y justifique:</p>
+            <ol class="ova-numerada ova-numerada--basica">
+              <li>La estrategia de fragmentado y los metadatos mínimos por fragmento.</li>
+              <li>Si resolvería la persistencia vectorial en PostgreSQL con pgvector o en un motor especializado, con los criterios que sustentan la decisión.</li>
+              <li>Cómo aplicaría el filtro de autorización garantizando que no se recupere contenido restringido.</li>
+              <li>Cómo mantendría la vigencia de los protocolos actualizados sin reprocesar todo el corpus.</li>
+              <li>Qué mediría para aceptar el sistema en producción, con valores objetivo concretos.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Redacte su respuesta como un registro de decisión de arquitectura de una página. Compárela después con los criterios de aceptación enunciados en este tema: cada criterio no cubierto es un riesgo que alguien asumirá sin saberlo.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006). «Título del botón:» y «Texto de la ventana:» no se muestran. El Word no trae
+           «Título de la ventana:»: la ventana lleva el título del botón (C7). Sin imagen. -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="orientacion-3-3"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Orientación para contrastar su respuesta</button>
+        <div class="ova-modal" id="orientacion-3-3"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Orientación para contrastar su respuesta</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Preserve referencias, versiones, permisos, vigencia y modelo por fragmento; justifique la elección del motor con la carga prevista. Describa actualización incremental y recuperación ante conectividad intermitente. Para metas no suministradas, declare supuestos de diseño y cómo verificarlos, sin presentarlos como reglas institucionales. Compruebe recuperación pertinente, <em>recall</em> ANN, latencia, vigencia y pruebas positivas y negativas de autorización. Puede usar hasta dos páginas si una página no permite justificar las decisiones.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>Observe, para cerrar, cómo cambia la respuesta cuando cambian las restricciones. Si el corpus creciera a cincuenta millones de fragmentos, la decisión sobre el motor se inclinaría hacia una solución especializada o hacia cuantización agresiva con reordenamiento. Si la normativa exigiera que los datos no salieran de la institución, quedarían descartadas las alternativas gestionadas en la nube y habría que asumir el costo de operación local. Si las consultas fueran mayoritariamente por código de directiva y no por significado, la búsqueda léxica resolvería el problema a una fracción del costo, y la persistencia vectorial sería una complicación innecesaria. Esa capacidad de reconsiderar la decisión cuando cambia una restricción ―y de declarar qué restricción la hizo cambiar― es precisamente lo que distingue a un profesional con formación de maestría de quien aplica una receta.</p>
+      <p data-reveal>Con este tema cierra la unidad 1. Usted cuenta ahora con los elementos para caracterizar datos y cargas, modelar con rigor en el ámbito relacional, evaluar familias NoSQL con criterios explícitos, incorporar persistencia vectorial con trazabilidad y registrar cada decisión con sus <em>trade-offs</em>. La unidad 2 someterá ese diseño a la prueba de la escala: qué ocurre cuando los datos no caben en un nodo, cómo se distribuyen mediante particionado y <em>sharding</em>, cómo se replican sin sacrificar las garantías que usted decidió conservar, y cómo se diagnostica y optimiza el rendimiento bajo cargas de trabajo distintas.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Relacionar (catálogo). «Título:» (rótulo a peso 400, C21) e «Instrucción:» (va como llamado) no se muestran. La raya «—» que
+           separa cada par en el Word no se muestra; la segunda columna va en otro orden para que el ejercicio no quede resuelto.
+           Sin «Acierto:» ni «Error:»: las frases son las del componente. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Estrategias de búsqueda vectorial y cuándo elegirlas</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en un elemento y después en el que le corresponde. La letra de la izquierda aparecerá en la tarjeta que usted una. Para cambiar una unión, vuelva a hacer clic en uno de los dos elementos.</p>
+      <div class="ova-empar" data-reveal>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="A">Búsqueda exacta (sin índice)</button>
+          <button class="ova-empar__item" data-ova-match="B">IVFFlat</button>
+          <button class="ova-empar__item" data-ova-match="C">HNSW</button>
+          <button class="ova-empar__item" data-ova-match="D">HNSW de media precisión</button>
+        </div>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="C">Opción por defecto en cargas de lectura intensiva con requisitos de latencia estrictos.</button>
+          <button class="ova-empar__item" data-ova-match="A">Hasta unas decenas de miles de vectores, o como referencia para medir el recall de las demás.</button>
+          <button class="ova-empar__item" data-ova-match="D">Colecciones grandes o de alta dimensionalidad donde el índice no cabe en memoria.</button>
+          <button class="ova-empar__item" data-ova-match="B">Cargas con escritura muy intensiva y tolerancia a menor recall, o memoria limitada.</button>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/dpa-u01-mep · tema3). No toca el motor ni la piel. Las reglas comunes son copia de
+     tema1.html y tema2.html (C16, C19, C21, C9, C17). */
+
+  /* Slide con imagen debajo (C16; candidata a KIT): texto arriba e imagen completa debajo, en rectángulo de esquinas
+     redondeadas, centrada en el espacio que sobra, hasta su ancho real (800 px). */
+  .ova-carrusel--slide .ova-carrusel__slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; align-content: stretch; gap: 20px; }
+  .ova-carrusel--slide .dpa-slide__imagen { justify-self: center; align-self: center; width: 100%; max-width: 800px; margin: 0; }
+  .ova-carrusel--slide .dpa-slide__imagen img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  /* Rótulo cuyo valor de «Título:» no va en negrilla en el Word (C21) */
+  .ova-rotulo.dpa-rotulo--normal { font-weight: 400; }
+  /* Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23) hasta KIT-022 #9 */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* «Bloque destacado - simple» en celular. PARCHE hasta que se corrija motor/catalogo/catalogo.css (C19). */
+  @media (max-width: 720px) { .ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); } }
+  /* «Póngase a prueba»: la lista dentro del recuadro, separada de su párrafo (C17) */
+  .ova-destacado p + .ova-numerada { margin-top: 12px; }
+  /* Las cinco fallas de 3.3: el numeral escrito va sin negrilla, como en el Word; el título, en negrilla (regla 9) */
+  .ova-subtitulo .dpa-falla__num { font-weight: 400; }
+  /* Revisión del diagramador (de corrido, 2026-12-13). Para deshacer cada una, se borra su línea (y su clase).
+     Las cinco fallas: cada una se separa 40 px de la anterior y su título queda a 12 px de su texto (antes: 28 y 24); el
+     título a 700, el peso del subtítulo nivel 3 (antes: el <strong> lo subía a 800); el párrafo que cierra el bloque, a 40 px
+     de la última lista (antes: 10). */
+  .ova-subtitulo--3:has(.dpa-falla__num) { margin-top: 40px; margin-bottom: 12px; }
+  .ova-subtitulo--3:has(.dpa-falla__num) strong { font-weight: 700; }
+  .ova-vinetas + .dpa-fallas__cierre { margin-top: 40px; }
+  /* «Idea clave» a 40 px del párrafo anterior, como las demás piezas (antes: 16) */
+  p + .ova-destacado--sin-icono.dpa-destacado--aire { margin-top: 40px; }
+  /* «Póngase a prueba»: «Determine y justifique:» separado del caso (antes: sin espacio) */
+  .ova-destacado.dpa-prueba p + p { margin-top: 12px; }
+  /* Tabla 7 (cinco columnas de texto, sin código): en celular no baja de 860 px y se desliza dentro de su caja, como la Tabla 5
+     de tema2. De corrido, a confirmar. */
+  @media (max-width: 720px) { .dpa-tabla--cinco .ova-tabla table { min-width: 860px; } }
+</style>
