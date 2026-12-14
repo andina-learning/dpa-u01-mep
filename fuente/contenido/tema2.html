@@ -537,6 +537,11 @@
            párrafos (C3). -->
       <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Contraejemplo</strong></h3>
       <p data-reveal>Una empresa de transporte interprovincial decidió migrar su sistema de reservas de PostgreSQL a MongoDB con el argumento de que «el esquema es muy rígido y cada convenio corporativo exige campos nuevos». La migración se ejecutó trasladando las tablas a colecciones con la misma estructura normalizada: una colección de reservas, otra de pasajeros, otra de asientos y otra de tarifas.</p>
+      <!-- Ilustración del agente (guion en insumos/ILUSTRACIONES.md). EDITORIAL · pie y texto alternativo. -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-colecciones-con-forma-de-tabla.svg" alt="Cuatro tablas de PostgreSQL pasan a MongoDB como cuatro colecciones, reservas, pasajeros, asientos y tarifas, con la misma cuadrícula de tabla por dentro; una línea amarilla rotulada $lookup une las cuatro." />
+        <figcaption>Las cuatro tablas pasaron a MongoDB como cuatro colecciones con la misma forma, y cada consulta de detalle tiene que combinarlas con $lookup.</figcaption>
+      </figure>
       <p data-reveal>El resultado fue previsible para quien conozca el modelo: cada consulta de detalle de reserva requiere combinar cuatro colecciones mediante $lookup, operación que no aprovecha índices del mismo modo que una unión relacional; la validación de disponibilidad de asiento, que antes era una restricción UNIQUE en la base, quedó en el código y produjo asientos duplicados en la venta simultánea; y la flexibilidad buscada ―campos por convenio― se habría resuelto con una columna jsonb sin migrar nada. El error no fue elegir MongoDB: fue no caracterizar la carga y trasladar un modelo relacional a un motor cuyo principio de diseño es el opuesto. Contraste esta situación con el caso de las farmacias: allí cada motor recibió la carga que corresponde a su modelo de agregado; aquí se cambió el motor sin cambiar el modelo, y se perdieron las garantías del anterior sin ganar las ventajas del nuevo.</p>
       <p data-reveal>Ese contraste deja ver un patrón: los problemas rara vez provienen del motor elegido, sino de mantener el modelo mental del motor anterior. Existe, además, una variante más silenciosa del mismo patrón, que aparece cuando un almacén auxiliar empieza a acumular responsabilidades que nadie decidió asignarle.</p>
 
@@ -665,4 +670,7 @@
   /* Tabla 5 (cinco columnas de texto, sin código): en celular no baja de 860 px y se desliza dentro de su caja; con los 620 px
      del kit cada columna quedaba en unos 124 px. De corrido, a confirmar. */
   @media (max-width: 720px) { .dpa-tabla--cinco .ova-tabla table { min-width: 860px; } }
+  /* Lupa de la ilustración colgada de la esquina en el celular, como en gov-u01-irp, gov-u02-ddd y pae-u01-fpta: dentro del
+     dibujo, a 390 px, tapaba parte de la ilustración (captura del 2026-12-14). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
 </style>

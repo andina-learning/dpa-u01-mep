@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img"
+     aria-label="Tres listas de fichas numeradas por posición. A la izquierda, «búsqueda vectorial»: dos fichas y un hueco punteado donde iría la ficha marcada con un numeral; debajo dice «no acierta con identificadores exactos». A la derecha, «búsqueda léxica clásica»: dos fichas, la primera con el numeral, y un hueco punteado donde iría la ficha marcada con un globo de diálogo; debajo dice «no acierta cuando el usuario formula la pregunta con otras palabras». Una flecha sale de cada lista hacia el centro, donde un panel amarillo rotulado «fusión de rangos recíprocos» reúne las tres fichas en posiciones 1, 2 y 3; debajo dice «usando la posición de cada elemento».">
+  <!-- Ilustración de marca · Universidad Andina Virtual · dpa-u01-mep · tema 3 (cuerpo · 3.2, después del párrafo
+       «Un segundo refinamiento habitual es la búsqueda híbrida…» y antes de «La combinación más usada…»)
+       Concepto (DI): «Ambas fallan en escenarios distintos y complementarios: la búsqueda vectorial no acierta con
+       identificadores exactos […], mientras que la léxica no acierta cuando el usuario formula la pregunta con otras
+       palabras.» y «la fusión de rangos recíprocos, que combina las dos listas de resultados usando la posición de
+       cada elemento en lugar de sus puntajes».
+       Tres listas de fichas numeradas por posición. A cada lista lateral le falta una ficha (contorno punteado = el
+       código de la familia para «lo que no está»): a la vectorial, la del identificador (numeral); a la léxica, la
+       dicha con otras palabras (globo). La del centro las trae todas. No se dibuja la fórmula ni ningún puntaje.
+       Único amarillo: el panel de la lista fusionada.
+       Rótulos literales del DI. Guion en insumos/ILUSTRACIONES-tema3.md. -->
+  <defs>
+    <linearGradient id="ilu-busqueda-hibrida-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <filter id="ilu-busqueda-hibrida-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="440" rx="18" fill="url(#ilu-busqueda-hibrida-fondo)"/>
+
+  <!-- ══ Búsqueda vectorial: no acierta con identificadores exactos ══ -->
+  <g filter="url(#ilu-busqueda-hibrida-sombra)">
+    <g><rect x="95" y="112" width="250" height="54" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <circle cx="125" cy="139" r="15" fill="#00417B"/>
+    <text x="125" y="145" font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+    <g fill="#3A93D0"><rect x="153" y="128" width="112" height="8" rx="4"/><rect x="153" y="143" width="86" height="8" rx="4"/></g>
+    <path d="M294 127H324Q328 127 328 131V143Q328 147 324 147H308L300 154V147H294Q290 147 290 143V131Q290 127 294 127Z" fill="#FFFFFF" stroke="#00417B" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="#00417B"><circle cx="300" cy="137" r="2.2"/><circle cx="309" cy="137" r="2.2"/><circle cx="318" cy="137" r="2.2"/></g>
+    </g>
+    <g><rect x="95" y="180" width="250" height="54" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <circle cx="125" cy="207" r="15" fill="#00417B"/>
+    <text x="125" y="213" font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+    <g fill="#3A93D0"><rect x="153" y="196" width="170" height="8" rx="4"/><rect x="153" y="211" width="144" height="8" rx="4"/></g>
+    </g>
+  </g>
+  <g opacity=".5"><rect x="95" y="248" width="250" height="54" rx="10" fill="#F5F8FB" stroke="#132B41" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+    <g fill="#132B41" opacity=".3"><rect x="153" y="264" width="112" height="8" rx="4"/><rect x="153" y="279" width="86" height="8" rx="4"/></g>
+    <g fill="none" stroke="#132B41" stroke-width="3.5" stroke-linecap="round" opacity=".6"><path d="M304 262L300 288M317 262L313 288M296 270H322M294 280H320"/></g>
+    </g>
+
+  <!-- ══ Búsqueda léxica clásica: no acierta cuando la pregunta viene con otras palabras ══ -->
+  <g filter="url(#ilu-busqueda-hibrida-sombra)">
+    <g><rect x="855" y="112" width="250" height="54" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <circle cx="885" cy="139" r="15" fill="#00417B"/>
+    <text x="885" y="145" font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+    <g fill="#3A93D0"><rect x="913" y="128" width="112" height="8" rx="4"/><rect x="913" y="143" width="86" height="8" rx="4"/></g>
+    <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round"><path d="M1064 126L1060 152M1077 126L1073 152M1056 134H1082M1054 144H1080"/></g>
+    </g>
+    <g><rect x="855" y="180" width="250" height="54" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <circle cx="885" cy="207" r="15" fill="#00417B"/>
+    <text x="885" y="213" font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+    <g fill="#3A93D0"><rect x="913" y="196" width="170" height="8" rx="4"/><rect x="913" y="211" width="144" height="8" rx="4"/></g>
+    </g>
+  </g>
+  <g opacity=".5"><rect x="855" y="248" width="250" height="54" rx="10" fill="#F5F8FB" stroke="#132B41" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+    <g fill="#132B41" opacity=".3"><rect x="913" y="264" width="112" height="8" rx="4"/><rect x="913" y="279" width="86" height="8" rx="4"/></g>
+    <path d="M1054 263H1084Q1088 263 1088 267V279Q1088 283 1084 283H1068L1060 290V283H1054Q1050 283 1050 279V267Q1050 263 1054 263Z" fill="#F5F8FB" stroke="#132B41" stroke-width="3" stroke-linejoin="round" opacity=".6"/>
+    <g fill="#132B41" opacity=".6"><circle cx="1060" cy="273" r="2.2"/><circle cx="1069" cy="273" r="2.2"/><circle cx="1078" cy="273" r="2.2"/></g>
+    </g>
+
+  <!-- ══ La lista fusionada, por posición ══ -->
+  <!-- ÚNICO AMARILLO: la lista que resulta de combinar las dos -->
+  <rect x="457" y="92" width="286" height="230" rx="16" fill="#F0B443"/>
+  <g filter="url(#ilu-busqueda-hibrida-sombra)">
+    <g><rect x="475" y="112" width="250" height="54" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <circle cx="505" cy="139" r="15" fill="#00417B"/>
+    <text x="505" y="145" font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">1</text>
+    <g fill="#3A93D0"><rect x="533" y="128" width="170" height="8" rx="4"/><rect x="533" y="143" width="144" height="8" rx="4"/></g>
+    </g>
+    <g><rect x="475" y="180" width="250" height="54" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <circle cx="505" cy="207" r="15" fill="#00417B"/>
+    <text x="505" y="213" font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">2</text>
+    <g fill="#3A93D0"><rect x="533" y="196" width="112" height="8" rx="4"/><rect x="533" y="211" width="86" height="8" rx="4"/></g>
+    <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round"><path d="M684 194L680 220M697 194L693 220M676 202H702M674 212H700"/></g>
+    </g>
+    <g><rect x="475" y="248" width="250" height="54" rx="10" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+    <circle cx="505" cy="275" r="15" fill="#00417B"/>
+    <text x="505" y="281" font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
+    <g fill="#3A93D0"><rect x="533" y="264" width="112" height="8" rx="4"/><rect x="533" y="279" width="86" height="8" rx="4"/></g>
+    <path d="M674 263H704Q708 263 708 267V279Q708 283 704 283H688L680 290V283H674Q670 283 670 279V267Q670 263 674 263Z" fill="#FFFFFF" stroke="#00417B" stroke-width="3" stroke-linejoin="round"/>
+    <g fill="#00417B"><circle cx="680" cy="273" r="2.2"/><circle cx="689" cy="273" r="2.2"/><circle cx="698" cy="273" r="2.2"/></g>
+    </g>
+  </g>
+
+  <!-- las dos listas entran a la del centro -->
+  <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M367 207H435"/><path d="M425 198l10 9l-10 9"/>
+    <path d="M833 207H765"/><path d="M775 198l-10 9l10 9"/>
+  </g>
+
+  <!-- Los rótulos: las palabras del DI -->
+  <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41" text-anchor="middle">
+    <text x="220" y="62">búsqueda vectorial</text>
+    <text x="600" y="62">fusión de rangos recíprocos</text>
+    <text x="980" y="62">búsqueda léxica clásica</text>
+    <text x="220" y="350">no acierta con</text>
+    <text x="220" y="372">identificadores exactos</text>
+    <text x="600" y="350">usando la posición</text>
+    <text x="600" y="372">de cada elemento</text>
+    <text x="980" y="350">no acierta cuando el usuario formula</text>
+    <text x="980" y="372">la pregunta con otras palabras</text>
+  </g>
+</svg>

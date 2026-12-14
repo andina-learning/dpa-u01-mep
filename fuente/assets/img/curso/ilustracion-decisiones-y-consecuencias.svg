@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" role="img"
+     aria-label="Cuatro columnas. Arriba, cuatro decisiones sobre los datos: un esquema de tablas, rotulado «un esquema diseñado sin considerar los patrones de consulta»; un índice en forma de árbol con una rama punteada, «un índice insuficiente o innecesario»; unos documentos en desorden, «una colección documental sin criterios de gobierno»; y una nube de puntos, «un índice vectorial si su configuración no se ajusta al problema». Una franja amarilla con cuatro flechas lleva de cada una a su consecuencia, abajo: barras que crecen, «operaciones costosas»; un medidor con la aguja baja, «afectar el rendimiento»; una cadena que se corta, «dificultar la calidad y trazabilidad de la información»; y una consulta unida a los puntos lejanos, «resultados poco pertinentes».">
+  <!-- Ilustración de marca · Universidad Andina Virtual · dpa-u01-mep · introducción (entre el segundo y el tercer párrafo)
+       Concepto (DI, Introducción, párrafo 2): «Un esquema diseñado sin considerar los patrones de consulta puede generar
+       operaciones costosas; un índice insuficiente o innecesario puede afectar el rendimiento; una colección documental
+       sin criterios de gobierno puede dificultar la calidad y trazabilidad de la información; y un índice vectorial puede
+       recuperar resultados poco pertinentes si su configuración no se ajusta al problema.»
+       Cuatro decisiones arriba, cada una con su consecuencia abajo. Único amarillo: la franja con las cuatro flechas
+       (el «puede generar / puede afectar / puede dificultar / puede recuperar» que une cada decisión con su consecuencia).
+       Rótulos: las palabras literales del DI. Queda fuera la segunda oración del párrafo («A lo largo de esta unidad
+       aprenderá a identificar y evaluar estos escenarios mediante evidencia…»): es otra idea.
+       Guion en insumos/ILUSTRACIONES-introduccion.md. -->
+  <defs>
+    <linearGradient id="ilu-decisiones-consecuencias-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <clipPath id="ilu-decisiones-consecuencias-corte"><rect width="1200" height="460" rx="18"/></clipPath>
+    <filter id="ilu-decisiones-consecuencias-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#ilu-decisiones-consecuencias-corte)">
+    <rect width="1200" height="460" fill="url(#ilu-decisiones-consecuencias-fondo)"/>
+    <circle cx="300" cy="120" r="230" fill="#FFFFFF" opacity=".45"/>
+
+    <!-- ══ Arriba: las cuatro decisiones, cada una en su tarjeta ══ -->
+    <g fill="#FFFFFF" filter="url(#ilu-decisiones-consecuencias-sombra)">
+      <rect x="60"  y="32" width="252" height="134" rx="14"/>
+      <rect x="336" y="32" width="252" height="134" rx="14"/>
+      <rect x="612" y="32" width="252" height="134" rx="14"/>
+      <rect x="888" y="32" width="252" height="134" rx="14"/>
+    </g>
+
+    <!-- 1 · un esquema: tres tablas relacionadas -->
+    <g>
+      <path d="M144 96H158M158 96V118H158M214 118H228V96" fill="none" stroke="#1C4578" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g>
+        <rect x="88" y="62" width="56" height="62" rx="6" fill="#E8EDF5"/>
+        <path d="M88 76V68Q88 62 94 62H138Q144 62 144 68V76Z" fill="#00417B"/>
+        <path d="M96 88H136M96 100H136M96 112H124" stroke="#3A93D0" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g>
+        <rect x="158" y="84" width="56" height="62" rx="6" fill="#E8EDF5"/>
+        <path d="M158 98V90Q158 84 164 84H208Q214 84 214 90V98Z" fill="#00417B"/>
+        <path d="M166 110H206M166 122H206M166 134H194" stroke="#3A93D0" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g>
+        <rect x="228" y="62" width="56" height="62" rx="6" fill="#E8EDF5"/>
+        <path d="M228 76V68Q228 62 234 62H278Q284 62 284 68V76Z" fill="#00417B"/>
+        <path d="M236 88H276M236 100H276M236 112H264" stroke="#3A93D0" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 2 · un índice: un árbol; una de sus ramas, punteada (insuficiente o innecesario) -->
+    <g>
+      <path d="M462 80V98M400 114V98H462M462 98V114" fill="none" stroke="#1C4578" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M462 98H524V114" fill="none" stroke="#3A93D0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+      <rect x="436" y="56" width="52" height="24" rx="6" fill="#00417B"/>
+      <rect x="374" y="114" width="52" height="24" rx="6" fill="#3A93D0"/>
+      <rect x="436" y="114" width="52" height="24" rx="6" fill="#3A93D0"/>
+      <rect x="499.500" y="115.500" width="49" height="21" rx="5" fill="none" stroke="#3A93D0" stroke-width="3" stroke-dasharray="6 5"/>
+    </g>
+
+    <!-- 3 · una colección documental: documentos en desorden (sin criterios de gobierno) -->
+    <g stroke-linecap="round">
+      <g transform="rotate(-16 688 102)">
+        <rect x="664" y="68" width="48" height="66" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="3"/>
+        <path d="M674 84H702M674 96H702M674 108H692" stroke="#3A93D0" stroke-width="3"/>
+      </g>
+      <g transform="rotate(22 792 104)">
+        <rect x="768" y="70" width="48" height="66" rx="6" fill="#E8EDF5" stroke="#3A93D0" stroke-width="3"/>
+        <path d="M778 86H806M778 98H806M778 110H796" stroke="#3A93D0" stroke-width="3"/>
+      </g>
+      <g transform="rotate(5 740 98)">
+        <rect x="716" y="64" width="48" height="66" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+        <path d="M726 80H754M726 92H754M726 104H744" stroke="#00417B" stroke-width="3"/>
+      </g>
+    </g>
+
+    <!-- 4 · un índice vectorial: puntos en un espacio y la consulta -->
+    <g>
+      <path d="M926 58V140H1104" fill="none" stroke="#132B41" stroke-width="2" opacity=".18" stroke-linecap="round"/>
+      <g fill="#3A93D0">
+        <circle cx="958" cy="82" r="6"/><circle cx="978" cy="70" r="6"/><circle cx="984" cy="94" r="6"/><circle cx="962" cy="106" r="6"/>
+        <circle cx="1062" cy="112" r="6"/><circle cx="1084" cy="98" r="6"/><circle cx="1076" cy="124" r="6"/><circle cx="1046" cy="126" r="6"/>
+        <circle cx="1040" cy="70" r="6"/><circle cx="1012" cy="120" r="6"/>
+      </g>
+      <circle cx="1006" cy="84" r="14" fill="none" stroke="#00417B" stroke-width="3"/>
+      <circle cx="1006" cy="84" r="6.500" fill="#00417B"/>
+    </g>
+
+    <!-- ══ ÚNICO AMARILLO: de cada decisión a su consecuencia ══ -->
+    <path d="M60 258H1140V268H1030L1014 288L998 268H754L738 288L722 268H478L462 288L446 268H202L186 288L170 268H60Z"
+          fill="#F0B443" stroke="#F0B443" stroke-width="4" stroke-linejoin="round"/>
+
+    <!-- ══ Abajo: las cuatro consecuencias ══ -->
+    <g fill="#FFFFFF" opacity=".7">
+      <rect x="96"  y="300" width="180" height="70" rx="12"/>
+      <rect x="372" y="300" width="180" height="70" rx="12"/>
+      <rect x="648" y="300" width="180" height="70" rx="12"/>
+      <rect x="924" y="300" width="180" height="70" rx="12"/>
+    </g>
+
+    <!-- 1 · operaciones costosas: barras que crecen -->
+    <g>
+      <rect x="143" y="346" width="16" height="12" rx="3" fill="#3A93D0"/>
+      <rect x="167" y="336" width="16" height="22" rx="3" fill="#3A93D0"/>
+      <rect x="191" y="324" width="16" height="34" rx="3" fill="#1C4578"/>
+      <rect x="215" y="310" width="16" height="48" rx="3" fill="#00417B"/>
+    </g>
+
+    <!-- 2 · afectar el rendimiento: el medidor con la aguja abajo -->
+    <g>
+      <path d="M430 356A32 32 0 0 1 494 356" fill="none" stroke="#3A93D0" stroke-width="6" stroke-linecap="round"/>
+      <path d="M441 337L445 341M462 328V334M483 337L479 341" stroke="#3A93D0" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+      <line x1="462" y1="356" x2="441" y2="350" stroke="#132B41" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="462" cy="356" r="5" fill="#132B41"/>
+    </g>
+
+    <!-- 3 · dificultar la calidad y trazabilidad: la cadena que se corta -->
+    <g>
+      <line x1="684" y1="335" x2="720" y2="335" stroke="#00417B" stroke-width="4" stroke-linecap="round"/>
+      <line x1="734" y1="335" x2="756" y2="335" stroke="#3A93D0" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+      <line x1="768" y1="335" x2="792" y2="335" stroke="#3A93D0" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 8"/>
+      <circle cx="684" cy="335" r="9" fill="#00417B"/>
+      <circle cx="720" cy="335" r="9" fill="#00417B"/>
+      <circle cx="762" cy="335" r="7.500" fill="#FFFFFF" stroke="#3A93D0" stroke-width="3" stroke-dasharray="5 4"/>
+      <circle cx="798" cy="335" r="7.500" fill="#FFFFFF" stroke="#3A93D0" stroke-width="3" stroke-dasharray="5 4"/>
+    </g>
+
+    <!-- 4 · resultados poco pertinentes: la consulta unida a los puntos lejanos -->
+    <g>
+      <path d="M962 335L1064 318M962 335L1072 352" stroke="#1C4578" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="984" cy="320" r="5.500" fill="#3A93D0" opacity=".45"/>
+      <circle cx="988" cy="350" r="5.500" fill="#3A93D0" opacity=".45"/>
+      <circle cx="962" cy="335" r="12" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/>
+      <circle cx="962" cy="335" r="5.500" fill="#00417B"/>
+      <circle cx="1066" cy="318" r="7" fill="#3A93D0" stroke="#1C4578" stroke-width="3"/>
+      <circle cx="1074" cy="352" r="7" fill="#3A93D0" stroke="#1C4578" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- Los rótulos: las palabras del DI -->
+  <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41" text-anchor="middle">
+    <text x="186" y="196">un esquema diseñado</text>
+    <text x="186" y="218">sin considerar los</text>
+    <text x="186" y="240">patrones de consulta</text>
+    <text x="462" y="196">un índice insuficiente</text>
+    <text x="462" y="218">o innecesario</text>
+    <text x="738" y="196">una colección documental</text>
+    <text x="738" y="218">sin criterios de gobierno</text>
+    <text x="1014" y="196">un índice vectorial</text>
+    <text x="1014" y="218">si su configuración</text>
+    <text x="1014" y="240">no se ajusta al problema</text>
+
+    <text x="186" y="398">operaciones costosas</text>
+    <text x="462" y="398">afectar el rendimiento</text>
+    <text x="738" y="398">dificultar la calidad</text>
+    <text x="738" y="420">y trazabilidad</text>
+    <text x="738" y="442">de la información</text>
+    <text x="1014" y="398">resultados</text>
+    <text x="1014" y="420">poco pertinentes</text>
+  </g>
+</svg>

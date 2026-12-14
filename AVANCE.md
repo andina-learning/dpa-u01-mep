@@ -23,7 +23,3 @@ Esta entrega es un avance: lo que sigue está detenido y llega en una entrega si
 - `ERRORES-ORIGEN-2026-12-13.md`: F6 (Corregir) · pendiente
 - `ERRORES-ORIGEN-2026-12-13.md`: P1 (Pregunta) · pendiente
 - `ERRORES-ORIGEN-2026-12-13.md`: P2 (Pregunta) · pendiente
-
-## Auditoría
-
-- `ESTADO.md`: Auditoría completa: pendiente (corre /ova-auditar andina/dpa-u01-mep)

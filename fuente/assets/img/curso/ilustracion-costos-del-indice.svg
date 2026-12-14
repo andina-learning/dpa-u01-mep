@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 440" width="1200" height="440" role="img"
+     aria-label="Tres tarjetas en fila; en las tres aparece el mismo índice, un arbolito amarillo de un nodo y tres hojas. En la primera, rotulada «espacio en disco y en memoria caché», el índice está guardado dentro de un disco y dentro de un chip de memoria. En la segunda, rotulada «trabajo adicional en cada INSERT, UPDATE y DELETE que toque sus columnas», cada una de las tres operaciones llega a la tabla y, además, al índice. En la tercera, rotulada «carga de mantenimiento en el proceso de limpieza automática», el índice está dentro de un ciclo de dos flechas junto a una escoba.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · dpa-u01-mep · tema 1 (cuerpo · 1.2, segundo «Importante»)
+       Concepto (DI): «Todo índice tiene tres costos permanentes que se pagan, aunque nadie lo use: espacio en disco y en
+       memoria caché, trabajo adicional en cada INSERT, UPDATE y DELETE que toque sus columnas, y carga de mantenimiento
+       en el proceso de limpieza automática.»
+       Único amarillo: el índice, el mismo en las tres tarjetas (lo que ocupa, lo que hay que escribir de más, lo que hay
+       que mantener).
+       Rótulos literales del DI. Queda fuera el caso de la caja municipal y pg_stat_user_indexes (otras ideas del párrafo).
+       Guion en insumos/ILUSTRACIONES-tema1.md. -->
+  <defs>
+    <linearGradient id="ilu-costos-del-indice-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <filter id="ilu-costos-del-indice-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+    <marker id="ilu-costos-del-indice-punta" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.4" markerHeight="4.4" orient="auto">
+      <path d="M2 1 L10 6 L2 11" fill="none" stroke="#3A93D0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <!-- ══ ÚNICO AMARILLO: el índice (un nodo y tres hojas), 64 × 46 ══ -->
+    <g id="ilu-costos-del-indice-indice">
+      <path d="M32 14 V23 M10 32 V23 H54 V32" fill="none" stroke="#F0B443" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="18" y="0" width="28" height="15" rx="4" fill="#F0B443"/>
+      <rect x="0" y="31" width="20" height="15" rx="4" fill="#F0B443"/>
+      <rect x="22" y="31" width="20" height="15" rx="4" fill="#F0B443"/>
+      <rect x="44" y="31" width="20" height="15" rx="4" fill="#F0B443"/>
+    </g>
+    <!-- la tabla, 46 × 40 -->
+    <g id="ilu-costos-del-indice-tabla">
+      <rect x="0" y="0" width="46" height="40" rx="6" fill="#FFFFFF" stroke="#00417B" stroke-width="4"/>
+      <path d="M0 13 V6 a6 6 0 0 1 6 -6 H40 a6 6 0 0 1 6 6 V13 Z" fill="#00417B"/>
+      <path d="M2 26 H44 M23 13 V38" stroke="#00417B" stroke-width="2.5" opacity=".45"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="440" rx="18" fill="url(#ilu-costos-del-indice-fondo)"/>
+
+  <!-- Los tres costos -->
+  <g filter="url(#ilu-costos-del-indice-sombra)" fill="#FFFFFF">
+    <rect x="90"  y="56" width="300" height="260" rx="16"/>
+    <rect x="450" y="56" width="300" height="260" rx="16"/>
+    <rect x="810" y="56" width="300" height="260" rx="16"/>
+  </g>
+
+  <!-- ══ 1 · Espacio en disco y en memoria caché ══ -->
+  <!-- el disco -->
+  <g>
+    <path d="M112 118 V250 a52 15 0 0 0 104 0 V118" fill="#FFFFFF" stroke="#00417B" stroke-width="5" stroke-linejoin="round"/>
+    <ellipse cx="164" cy="118" rx="52" ry="15" fill="#E8EDF5" stroke="#00417B" stroke-width="5"/>
+    <path d="M112 150 a52 15 0 0 0 104 0" fill="none" stroke="#3A93D0" stroke-width="3.5" opacity=".7"/>
+    <use xlink:href="#ilu-costos-del-indice-indice" href="#ilu-costos-del-indice-indice" x="132" y="184"/>
+  </g>
+  <!-- la memoria caché -->
+  <g>
+    <g stroke="#3A93D0" stroke-width="5" stroke-linecap="round">
+      <path d="M278 118 V130 M300 118 V130 M322 118 V130 M344 118 V130"/>
+      <path d="M278 242 V254 M300 242 V254 M322 242 V254 M344 242 V254"/>
+      <path d="M243 153 H255 M243 175 H255 M243 197 H255 M243 219 H255"/>
+      <path d="M367 153 H379 M367 175 H379 M367 197 H379 M367 219 H379"/>
+    </g>
+    <rect x="255" y="130" width="112" height="112" rx="12" fill="#FFFFFF" stroke="#00417B" stroke-width="5"/>
+    <use xlink:href="#ilu-costos-del-indice-indice" href="#ilu-costos-del-indice-indice" x="279" y="163"/>
+  </g>
+
+  <!-- ══ 2 · Trabajo adicional en cada INSERT, UPDATE y DELETE ══ -->
+  <g transform="translate(-5 0)">
+  <g>
+    <rect x="470" y="93"  width="100" height="38" rx="19" fill="#00417B"/>
+    <rect x="470" y="167" width="100" height="38" rx="19" fill="#00417B"/>
+    <rect x="470" y="241" width="100" height="38" rx="19" fill="#00417B"/>
+  </g>
+  <g font-family="Manrope, system-ui, sans-serif" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" letter-spacing=".5">
+    <text x="520" y="117">INSERT</text>
+    <text x="520" y="191">UPDATE</text>
+    <text x="520" y="265">DELETE</text>
+  </g>
+  <g fill="none" stroke="#3A93D0" stroke-width="5" stroke-linecap="round" marker-end="url(#ilu-costos-del-indice-punta)">
+    <path d="M580 112 H598"/><path d="M580 186 H598"/><path d="M580 260 H598"/>
+  </g>
+  <use xlink:href="#ilu-costos-del-indice-tabla" href="#ilu-costos-del-indice-tabla" x="610" y="92"/>
+  <use xlink:href="#ilu-costos-del-indice-tabla" href="#ilu-costos-del-indice-tabla" x="610" y="166"/>
+  <use xlink:href="#ilu-costos-del-indice-tabla" href="#ilu-costos-del-indice-tabla" x="610" y="240"/>
+  <g stroke="#132B41" stroke-width="4" stroke-linecap="round" opacity=".55">
+    <path d="M664 112 H678 M671 105 V119"/>
+    <path d="M664 186 H678 M671 179 V193"/>
+    <path d="M664 260 H678 M671 253 V267"/>
+  </g>
+  <g transform="translate(688 93.6) scale(.8)"><use xlink:href="#ilu-costos-del-indice-indice" href="#ilu-costos-del-indice-indice"/></g>
+  <g transform="translate(688 167.6) scale(.8)"><use xlink:href="#ilu-costos-del-indice-indice" href="#ilu-costos-del-indice-indice"/></g>
+  <g transform="translate(688 241.6) scale(.8)"><use xlink:href="#ilu-costos-del-indice-indice" href="#ilu-costos-del-indice-indice"/></g>
+  </g>
+
+  <!-- ══ 3 · Carga de mantenimiento en el proceso de limpieza automática ══ -->
+  <!-- el ciclo (el proceso automático) -->
+  <g fill="none" stroke="#3A93D0" stroke-width="5" stroke-linecap="round" marker-end="url(#ilu-costos-del-indice-punta)">
+    <path d="M873.55 154.53 A92 92 0 0 1 1046.45 154.53"/>
+    <path d="M1046.45 217.47 A92 92 0 0 1 873.55 217.47"/>
+  </g>
+  <g transform="translate(893 158) scale(1.1)"><use xlink:href="#ilu-costos-del-indice-indice" href="#ilu-costos-del-indice-indice"/></g>
+  <!-- la limpieza -->
+  <g transform="translate(998 200) rotate(22)">
+    <path d="M0 -58 V0" stroke="#132B41" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-15 10 H15 L22 40 H-22 Z" fill="#3A93D0" stroke="#00417B" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="-17" y="0" width="34" height="11" rx="4" fill="#00417B"/>
+    <path d="M-8 20 L-10 36 M0 20 V36 M8 20 L10 36" stroke="#00417B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  </g>
+
+  <!-- Los rótulos: las palabras del párrafo -->
+  <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41" text-anchor="middle">
+    <text x="240" y="354">espacio en disco</text>
+    <text x="240" y="376">y en memoria caché</text>
+    <text x="600" y="354">trabajo adicional en cada</text>
+    <text x="600" y="376">INSERT, UPDATE y DELETE</text>
+    <text x="600" y="398">que toque sus columnas</text>
+    <text x="960" y="354">carga de mantenimiento</text>
+    <text x="960" y="376">en el proceso de</text>
+    <text x="960" y="398">limpieza automática</text>
+  </g>
+</svg>

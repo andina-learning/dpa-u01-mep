@@ -531,6 +531,11 @@ registrado_en timestamptz NOT NULL DEFAULT now()
       <!-- DISEÑO: «Importante» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su párrafo (K2, C5). -->
       <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Importante</strong></h3>
       <p data-reveal>Todo índice tiene <strong>tres costos permanentes</strong> que se pagan, aunque nadie lo use: espacio en disco y en memoria caché, trabajo adicional en cada INSERT, UPDATE y DELETE que toque sus columnas, y carga de mantenimiento en el proceso de limpieza automática. Ese es exactamente el mecanismo por el cual, en el caso de la caja municipal, un índice agregado «para acelerar el estado de cuenta» degradó el cierre nocturno: el proceso masivo de inserción debía mantener una estructura adicional en cada fila. Antes de crear un índice, verifique cuál consulta lo usará; después de crearlo, verifique que efectivamente lo usa. La vista pg_stat_user_indexes permite identificar índices con cero exploraciones, que requieren revisión: compruebe el periodo observado, los reinicios de estadísticas, las consultas infrecuentes y su relación con restricciones. Elimine un índice solo después de justificar que no es necesario para la integridad ni para la carga relevante.</p>
+      <!-- Ilustración del agente (guion en insumos/ILUSTRACIONES.md). EDITORIAL · pie y texto alternativo. -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-costos-del-indice.svg" alt="Tres tarjetas con el mismo índice, dibujado como un arbolito amarillo. En la primera está guardado dentro de un disco y dentro de un chip de memoria. En la segunda, cada operación, INSERT, UPDATE y DELETE, llega a la tabla y además al índice. En la tercera, el índice está dentro de un ciclo de flechas junto a una escoba." />
+        <figcaption>Lo que un índice cuesta, aunque nadie lo use: el espacio que ocupa, el trabajo adicional en cada escritura que toque sus columnas y su mantenimiento en la limpieza automática.</figcaption>
+      </figure>
 
       <!-- Nota de ERRORES-ORIGEN (agregado al planear, 2026-12-13): dice «el nodo más indentado se ejecuta primero» y el plan del
            bloque de código que sigue no trae sangría en el Word; va literal. -->
@@ -725,4 +730,7 @@ Buffers: shared hit=1204 read=486331</code></pre>
   @media (max-width: 720px) { .ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); } }
   /* «Póngase a prueba»: la lista dentro del recuadro, separada de su párrafo (C2) */
   .ova-destacado p + .ova-numerada { margin-top: 12px; }
+  /* Lupa de la ilustración colgada de la esquina en el celular, como en gov-u01-irp, gov-u02-ddd y pae-u01-fpta: dentro del
+     dibujo, a 390 px, tapaba parte de la ilustración (captura del 2026-12-14). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
 </style>

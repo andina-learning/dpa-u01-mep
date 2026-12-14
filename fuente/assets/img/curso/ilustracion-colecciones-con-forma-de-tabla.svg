@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" width="1200" height="390" role="img"
+     aria-label="A la izquierda, bajo el rótulo «PostgreSQL», cuatro tablas iguales en fila. Una flecha lleva a la derecha, bajo el rótulo «MongoDB», donde hay cuatro colecciones de documentos, «reservas», «pasajeros», «asientos» y «tarifas», cada una con la misma cuadrícula de tabla por dentro. Una línea amarilla rotulada «$lookup» une por arriba las cuatro colecciones.">
+  <!-- Ilustración de marca · Universidad Andina Virtual · dpa-u01-mep · tema 2 (cuerpo · 2.2, «Contraejemplo»: después del
+       párrafo «Una empresa de transporte interprovincial decidió migrar…» y antes de «El resultado fue previsible…»)
+       Concepto (DI): «La migración se ejecutó trasladando las tablas a colecciones con la misma estructura normalizada:
+       una colección de reservas, otra de pasajeros, otra de asientos y otra de tarifas». Consecuencia dibujada: «cada
+       consulta de detalle de reserva requiere combinar cuatro colecciones mediante $lookup».
+       Las cuatro colecciones llevan por dentro la misma cuadrícula que las tablas: «se cambió el motor sin cambiar el modelo».
+       Las filas y columnas de cada cuadrícula no se cuentan: el DI no da los campos; son iguales en las ocho, por dibujo.
+       Único amarillo: la línea que une las cuatro colecciones ($lookup).
+       Rótulos literales del DI: «PostgreSQL», «MongoDB», «tablas», «reservas», «pasajeros», «asientos», «tarifas», «$lookup».
+       Guion en insumos/ILUSTRACIONES-tema2.md. -->
+  <defs>
+    <linearGradient id="ilu-colecciones-con-forma-de-tabla-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%"   stop-color="#E6F3FA"/>
+      <stop offset="55%"  stop-color="#E8EDF5"/>
+      <stop offset="100%" stop-color="#F5F8FB"/>
+    </linearGradient>
+    <filter id="ilu-colecciones-con-forma-de-tabla-sombra" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#132B41" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="390" rx="18" fill="url(#ilu-colecciones-con-forma-de-tabla-fondo)"/>
+
+  <!-- ══ Las tablas, en PostgreSQL ══ -->
+  <g filter="url(#ilu-colecciones-con-forma-de-tabla-sombra)">
+    <g><rect x="70" y="168" width="96" height="130" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/><path d="M70 194V176Q70 168 78 168H158Q166 168 166 176V194Z" fill="#00417B"/><g fill="#3A93D0"><rect x="80" y="206" width="22" height="8" rx="4"/><rect x="107" y="206" width="22" height="8" rx="4"/><rect x="134" y="206" width="22" height="8" rx="4"/><rect x="80" y="228" width="22" height="8" rx="4"/><rect x="107" y="228" width="22" height="8" rx="4"/><rect x="134" y="228" width="22" height="8" rx="4"/><rect x="80" y="250" width="22" height="8" rx="4"/><rect x="107" y="250" width="22" height="8" rx="4"/><rect x="134" y="250" width="22" height="8" rx="4"/><rect x="80" y="272" width="22" height="8" rx="4"/><rect x="107" y="272" width="22" height="8" rx="4"/><rect x="134" y="272" width="22" height="8" rx="4"/></g></g>
+    <g><rect x="180" y="168" width="96" height="130" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/><path d="M180 194V176Q180 168 188 168H268Q276 168 276 176V194Z" fill="#00417B"/><g fill="#3A93D0"><rect x="190" y="206" width="22" height="8" rx="4"/><rect x="217" y="206" width="22" height="8" rx="4"/><rect x="244" y="206" width="22" height="8" rx="4"/><rect x="190" y="228" width="22" height="8" rx="4"/><rect x="217" y="228" width="22" height="8" rx="4"/><rect x="244" y="228" width="22" height="8" rx="4"/><rect x="190" y="250" width="22" height="8" rx="4"/><rect x="217" y="250" width="22" height="8" rx="4"/><rect x="244" y="250" width="22" height="8" rx="4"/><rect x="190" y="272" width="22" height="8" rx="4"/><rect x="217" y="272" width="22" height="8" rx="4"/><rect x="244" y="272" width="22" height="8" rx="4"/></g></g>
+    <g><rect x="290" y="168" width="96" height="130" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/><path d="M290 194V176Q290 168 298 168H378Q386 168 386 176V194Z" fill="#00417B"/><g fill="#3A93D0"><rect x="300" y="206" width="22" height="8" rx="4"/><rect x="327" y="206" width="22" height="8" rx="4"/><rect x="354" y="206" width="22" height="8" rx="4"/><rect x="300" y="228" width="22" height="8" rx="4"/><rect x="327" y="228" width="22" height="8" rx="4"/><rect x="354" y="228" width="22" height="8" rx="4"/><rect x="300" y="250" width="22" height="8" rx="4"/><rect x="327" y="250" width="22" height="8" rx="4"/><rect x="354" y="250" width="22" height="8" rx="4"/><rect x="300" y="272" width="22" height="8" rx="4"/><rect x="327" y="272" width="22" height="8" rx="4"/><rect x="354" y="272" width="22" height="8" rx="4"/></g></g>
+    <g><rect x="400" y="168" width="96" height="130" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/><path d="M400 194V176Q400 168 408 168H488Q496 168 496 176V194Z" fill="#00417B"/><g fill="#3A93D0"><rect x="410" y="206" width="22" height="8" rx="4"/><rect x="437" y="206" width="22" height="8" rx="4"/><rect x="464" y="206" width="22" height="8" rx="4"/><rect x="410" y="228" width="22" height="8" rx="4"/><rect x="437" y="228" width="22" height="8" rx="4"/><rect x="464" y="228" width="22" height="8" rx="4"/><rect x="410" y="250" width="22" height="8" rx="4"/><rect x="437" y="250" width="22" height="8" rx="4"/><rect x="464" y="250" width="22" height="8" rx="4"/><rect x="410" y="272" width="22" height="8" rx="4"/><rect x="437" y="272" width="22" height="8" rx="4"/><rect x="464" y="272" width="22" height="8" rx="4"/></g></g>
+  </g>
+
+  <!-- El traslado -->
+  <g fill="none" stroke="#00417B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M514 233.0H572"/>
+    <path d="M562 224.0l10 9l-10 9"/>
+  </g>
+
+  <!-- ══ Las colecciones, en MongoDB: la misma cuadrícula por dentro ══ -->
+  <!-- ÚNICO AMARILLO: el $lookup que combina las cuatro -->
+  <path d="M638.0 162V140Q638.0 128 650.0 128H1052.0Q1064.0 128 1064.0 140V162M780.0 128V162M922.0 128V162" fill="none" stroke="#F0B443" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <g filter="url(#ilu-colecciones-con-forma-de-tabla-sombra)">
+    <g><rect x="604" y="182" width="96" height="130" rx="8" fill="#F5F8FB" stroke="#00417B" stroke-width="2.5"/><rect x="597" y="175" width="96" height="130" rx="8" fill="#F5F8FB" stroke="#00417B" stroke-width="2.5"/><rect x="590" y="168" width="96" height="130" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/><path d="M590 194V176Q590 168 598 168H678Q686 168 686 176V194Z" fill="#00417B"/><g fill="#3A93D0"><rect x="600" y="206" width="22" height="8" rx="4"/><rect x="627" y="206" width="22" height="8" rx="4"/><rect x="654" y="206" width="22" height="8" rx="4"/><rect x="600" y="228" width="22" height="8" rx="4"/><rect x="627" y="228" width="22" height="8" rx="4"/><rect x="654" y="228" width="22" height="8" rx="4"/><rect x="600" y="250" width="22" height="8" rx="4"/><rect x="627" y="250" width="22" height="8" rx="4"/><rect x="654" y="250" width="22" height="8" rx="4"/><rect x="600" y="272" width="22" height="8" rx="4"/><rect x="627" y="272" width="22" height="8" rx="4"/><rect x="654" y="272" width="22" height="8" rx="4"/></g><g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M633.0 174q-4 0 -4 3v2q0 2 -3 2q3 0 3 2v2q0 3 4 3"/><path d="M643.0 174q4 0 4 3v2q0 2 3 2q-3 0 -3 2v2q0 3 -4 3"/></g></g>
+    <g><rect x="746" y="182" width="96" height="130" rx="8" fill="#F5F8FB" stroke="#00417B" stroke-width="2.5"/><rect x="739" y="175" width="96" height="130" rx="8" fill="#F5F8FB" stroke="#00417B" stroke-width="2.5"/><rect x="732" y="168" width="96" height="130" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/><path d="M732 194V176Q732 168 740 168H820Q828 168 828 176V194Z" fill="#00417B"/><g fill="#3A93D0"><rect x="742" y="206" width="22" height="8" rx="4"/><rect x="769" y="206" width="22" height="8" rx="4"/><rect x="796" y="206" width="22" height="8" rx="4"/><rect x="742" y="228" width="22" height="8" rx="4"/><rect x="769" y="228" width="22" height="8" rx="4"/><rect x="796" y="228" width="22" height="8" rx="4"/><rect x="742" y="250" width="22" height="8" rx="4"/><rect x="769" y="250" width="22" height="8" rx="4"/><rect x="796" y="250" width="22" height="8" rx="4"/><rect x="742" y="272" width="22" height="8" rx="4"/><rect x="769" y="272" width="22" height="8" rx="4"/><rect x="796" y="272" width="22" height="8" rx="4"/></g><g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M775.0 174q-4 0 -4 3v2q0 2 -3 2q3 0 3 2v2q0 3 4 3"/><path d="M785.0 174q4 0 4 3v2q0 2 3 2q-3 0 -3 2v2q0 3 -4 3"/></g></g>
+    <g><rect x="888" y="182" width="96" height="130" rx="8" fill="#F5F8FB" stroke="#00417B" stroke-width="2.5"/><rect x="881" y="175" width="96" height="130" rx="8" fill="#F5F8FB" stroke="#00417B" stroke-width="2.5"/><rect x="874" y="168" width="96" height="130" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/><path d="M874 194V176Q874 168 882 168H962Q970 168 970 176V194Z" fill="#00417B"/><g fill="#3A93D0"><rect x="884" y="206" width="22" height="8" rx="4"/><rect x="911" y="206" width="22" height="8" rx="4"/><rect x="938" y="206" width="22" height="8" rx="4"/><rect x="884" y="228" width="22" height="8" rx="4"/><rect x="911" y="228" width="22" height="8" rx="4"/><rect x="938" y="228" width="22" height="8" rx="4"/><rect x="884" y="250" width="22" height="8" rx="4"/><rect x="911" y="250" width="22" height="8" rx="4"/><rect x="938" y="250" width="22" height="8" rx="4"/><rect x="884" y="272" width="22" height="8" rx="4"/><rect x="911" y="272" width="22" height="8" rx="4"/><rect x="938" y="272" width="22" height="8" rx="4"/></g><g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M917.0 174q-4 0 -4 3v2q0 2 -3 2q3 0 3 2v2q0 3 4 3"/><path d="M927.0 174q4 0 4 3v2q0 2 3 2q-3 0 -3 2v2q0 3 -4 3"/></g></g>
+    <g><rect x="1030" y="182" width="96" height="130" rx="8" fill="#F5F8FB" stroke="#00417B" stroke-width="2.5"/><rect x="1023" y="175" width="96" height="130" rx="8" fill="#F5F8FB" stroke="#00417B" stroke-width="2.5"/><rect x="1016" y="168" width="96" height="130" rx="8" fill="#FFFFFF" stroke="#00417B" stroke-width="3"/><path d="M1016 194V176Q1016 168 1024 168H1104Q1112 168 1112 176V194Z" fill="#00417B"/><g fill="#3A93D0"><rect x="1026" y="206" width="22" height="8" rx="4"/><rect x="1053" y="206" width="22" height="8" rx="4"/><rect x="1080" y="206" width="22" height="8" rx="4"/><rect x="1026" y="228" width="22" height="8" rx="4"/><rect x="1053" y="228" width="22" height="8" rx="4"/><rect x="1080" y="228" width="22" height="8" rx="4"/><rect x="1026" y="250" width="22" height="8" rx="4"/><rect x="1053" y="250" width="22" height="8" rx="4"/><rect x="1080" y="250" width="22" height="8" rx="4"/><rect x="1026" y="272" width="22" height="8" rx="4"/><rect x="1053" y="272" width="22" height="8" rx="4"/><rect x="1080" y="272" width="22" height="8" rx="4"/></g><g fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1059.0 174q-4 0 -4 3v2q0 2 -3 2q3 0 3 2v2q0 3 4 3"/><path d="M1069.0 174q4 0 4 3v2q0 2 3 2q-3 0 -3 2v2q0 3 -4 3"/></g></g>
+  </g>
+
+  <!-- Los rótulos: las palabras del DI -->
+  <g font-family="Manrope, system-ui, sans-serif" font-size="17" font-weight="600" fill="#132B41" text-anchor="middle">
+    <text x="283.0" y="50">PostgreSQL</text>
+    <text x="851.0" y="50">MongoDB</text>
+    <text x="851.0" y="112">$lookup</text>
+    <text x="283.0" y="346">tablas</text>
+    <text x="643.0" y="346">reservas</text>
+    <text x="785.0" y="346">pasajeros</text>
+    <text x="927.0" y="346">asientos</text>
+    <text x="1069.0" y="346">tarifas</text>
+  </g>
+</svg>

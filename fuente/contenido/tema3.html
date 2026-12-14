@@ -515,6 +515,11 @@ LIMIT 10;</code></pre>
       <p data-reveal>Aplique la autorización dentro del límite de confianza y antes de entregar contenido a la aplicación o a registros y cachés accesibles. El filtrado interno de candidatos ANN no equivale por sí mismo a una exposición. En PostgreSQL, configure y pruebe políticas RLS con el rol real de la aplicación, considerando las excepciones de propietarios y roles privilegiados. Evalúe particiones o separación de colecciones cuando el aislamiento requerido lo justifique.</p>
 
       <p data-reveal>Un segundo refinamiento habitual es la <strong>búsqueda híbrida</strong>, que combina la recuperación por similitud con la búsqueda léxica clásica. Ambas fallan en escenarios distintos y complementarios: la búsqueda vectorial no acierta con identificadores exactos, códigos de norma, números de circular o nombres propios poco frecuentes, mientras que la léxica no acierta cuando el usuario formula la pregunta con otras palabras.</p>
+      <!-- Ilustración del agente (guion en insumos/ILUSTRACIONES.md). EDITORIAL · pie y texto alternativo. -->
+      <figure class="ova-ilustracion" data-reveal>
+        <img src="assets/img/curso/ilustracion-busqueda-hibrida.svg" alt="Tres listas de resultados numeradas. A la de la búsqueda vectorial le falta la ficha del identificador exacto; a la de la búsqueda léxica clásica, la ficha dicha con otras palabras. En el centro, la fusión de rangos recíprocos reúne las tres fichas en posiciones 1, 2 y 3." />
+        <figcaption>A cada búsqueda se le escapa un resultado que la otra sí encuentra; la lista fusionada los reúne por posición.</figcaption>
+      </figure>
       <p data-reveal>La combinación más usada por su simplicidad y robustez es la fusión de rangos recíprocos, que combina las dos listas de resultados usando la posición de cada elemento en lugar de sus puntajes ―evitando así el problema de normalizar escalas incomparables―. En PostgreSQL esta combinación se implementa dentro del mismo motor usando tsvector con índice GIN junto al índice vectorial, lo que constituye uno de los argumentos más sólidos a favor de resolver la persistencia vectorial en la base relacional.</p>
       <p data-reveal>Eso conduce a la decisión arquitectónica del subtema: <strong>pgvector o una base de datos vectorial especializada</strong>. No existe una respuesta universal, y desconfíe de quien la ofrezca; existen criterios.</p>
 
@@ -821,4 +826,7 @@ LIMIT 10;</code></pre>
   /* Tabla 7 (cinco columnas de texto, sin código): en celular no baja de 860 px y se desliza dentro de su caja, como la Tabla 5
      de tema2. De corrido, a confirmar. */
   @media (max-width: 720px) { .dpa-tabla--cinco .ova-tabla table { min-width: 860px; } }
+  /* Lupa de la ilustración colgada de la esquina en el celular, como en gov-u01-irp, gov-u02-ddd y pae-u01-fpta: dentro del
+     dibujo, a 390 px, tapaba parte de la ilustración (captura del 2026-12-14). Candidata a la piel de Andina por REQ. */
+  @media (max-width: 720px) { .ova-ilustracion .ova-ampliar { top: -12px; right: -6px; } }
 </style>
