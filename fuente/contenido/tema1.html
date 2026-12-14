@@ -1,0 +1,728 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Título literal del tema (Word y tabla de «Contenido de la unidad»). Sin lead: la tabla del Word no trae propósito;
+             el propósito es el primer párrafo del tema (arquitecto, 2026-12-13). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Diseño avanzado de esquemas relacionales</h1>
+      </header>
+
+      <p data-reveal>El propósito de este primer tema es que usted recupere y eleve su dominio del modelo relacional hasta el punto en que pueda <strong>sostener una decisión de diseño ante un problema de rendimiento real</strong>. No se trata de repasar la normalización como ejercicio académico, sino de usarla como instrumento de diagnóstico: cuando un sistema presenta datos inconsistentes, escrituras lentas o consultas que se degradan con el volumen, la causa está casi siempre en el modelo, en los índices o en la distancia entre lo que el esquema permite y lo que las consultas realmente piden. Este tema alimenta directamente el resultado de aprendizaje de la unidad, porque sin una base relacional sólida no es posible argumentar cuándo conviene salir de ella hacia otros modelos de persistencia.</p>
+      <!-- ERRORES-ORIGEN P2 (Pregunta, no bloquea): «Retome el caso de la billetera de la caja municipal», y ninguna sección anterior
+           presenta el caso; va literal. -->
+      <p data-reveal>Retome el caso de la billetera de la caja municipal. El equipo tiene un estado de cuenta que responde en más de dos segundos en el percentil 95 y un cierre nocturno que se degradó tras agregar un índice. Antes de leer, formule su hipótesis: ¿es un problema de modelo, de índice, de consulta o de configuración? La respuesta correcta, en casos como este, rara vez es única, y el valor profesional está en saber <strong>en qué orden</strong> descartar cada hipótesis. Ese orden es lo que construiremos aquí.</p>
+
+      <!-- Subtema del DI, con su numeral escrito, igual que en el menú (arquitecto, C3, 2026-12-13). -->
+      <section class="ua-seccion" id="tema{{NUM}}-1" data-reveal>
+        <h2 class="ua-seccion__titulo">1.1 Modelado relacional y normalización según las características del dominio</h2>
+      </section>
+
+      <p data-reveal>El modelo relacional, formulado por Codd (1970), organiza los datos en relaciones ―tablas― compuestas por atributos con dominios definidos y separa deliberadamente la representación lógica de la representación física. Esta separación permite describir los datos y las reglas que los gobiernan sin confundirlas con la forma específica en que el motor los almacena o recupera. En un sistema de <em>software</em> complejo, resulta especialmente adecuado cuando existen relaciones estructuradas, reglas de integridad referencial, necesidades transaccionales y requisitos de consistencia. La decisión profesional no consiste en asumir que es universalmente superior, sino en determinar qué requisitos del dominio justifican su uso y qué evidencia justificaría utilizar otro modelo.</p>
+      <p data-reveal>Un índice es una estructura de acceso que intercambia espacio y costo de mantenimiento por menor trabajo de búsqueda. Su conveniencia depende de selectividad, cardinalidad, orden de las columnas, predicados, frecuencia de consulta y costo de las escrituras. Por ello, crear índices sin revisar el plan de ejecución puede aumentar el costo de INSERT, UPDATE o DELETE sin resolver la consulta que originó el problema (PostgreSQL Global Development Group, 2026b, 2026c).</p>
+      <p data-reveal>La normalización no debe entenderse como una regla para «llevar todas las tablas al máximo de formas normales». La decisión profesional consiste en identificar dependencias funcionales, anomalías que se desean evitar y patrones de lectura/escritura que justifican mantener o introducir redundancia controlada.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · sin icono. -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>En consecuencia, el nivel de normalización debe poder defenderse con el dominio, las operaciones críticas y una evidencia de comportamiento, no solo con la forma sintáctica del esquema (Codd, 1970; Silberschatz et al., 2020).</p>
+        </div>
+      </div>
+
+      <p data-reveal>El siguiente recurso presenta un cierre y una recapitulación sobre bases de datos MySQL. Puede utilizarse como apoyo para observar aspectos de la organización de los datos y la consulta de información; sin embargo, no debe asumirse que demuestra el procedimiento completo de normalización ni todas las formas normales.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons: el enlace del Word con ?embedplayer=yes, mismo marco que Vimeo (como gov-u03-aca).
+           Llamado: «Instrucción:» del Word. «Leyenda:» no se muestra; su valor sí, con su negrilla y su cursiva.
+           Nota de ERRORES-ORIGEN: la leyenda no nombra la licencia (CC BY-SA); va literal.
+           EDITORIAL · el title del iframe sale del título del video en la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:MEC_-_MySQL_books_database_conclusion_and_recap.webm?embedplayer=yes" title="MEC - MySQL books database conclusion and recap" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Sescott10. (2019, 24 de mayo). <em>MEC - MySQL books database conclusion and recap</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <!-- «Para reflexionar» y «Cierre de aprendizaje» no traen rótulo de componente: párrafos con su negrilla inicial, como el Word
+           (arquitecto, 2026-12-13). -->
+      <p data-reveal><strong>Para reflexionar.</strong> ¿Qué decisión de organización o consulta puede identificarse en el recurso y cómo se relaciona con las dependencias entre los datos estudiadas en este apartado?</p>
+      <p data-reveal><strong>Cierre de aprendizaje.</strong> Observe el recurso e identifique una decisión de organización de datos o consulta que pueda reconocer. Explique cómo se relaciona con las dependencias entre los datos estudiadas en este apartado. Si el video no permite identificar el procedimiento de normalización, utilice la tabla de formas normales presentada en la unidad para completar el análisis, sin atribuir al recurso una demostración que no contiene.</p>
+
+      <!-- Slide (catálogo). «Título:» (su valor sin negrilla en el Word: rótulo a peso 400, como pae-u02-eaa y pae-u03-maa),
+           «Instrucción:» (va como llamado), «Slide N» y los «Vincular …» no se muestran.
+           C1 (arquitecto, 2026-12-13): texto arriba e imagen completa debajo, en rectángulo de esquinas redondeadas, centrada,
+           hasta su ancho real (ova:extras, al final). Texto alternativo de cada imagen: su fila de Accesibilidad_imagenes.docx,
+           literal (regla 11).
+           ERRORES-ORIGEN F7 (Corregir, no bloquea): 01_fig dice «nuc» donde va «ruc»; la figura va igual. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Modelado relacional y normalización según las características del dominio</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Modelo relacional (Codd, 1970)</strong></h4>
+              <p>Organiza los datos en relaciones (tablas) compuestas por atributos con dominios definidos y separa deliberadamente la representación lógica de la representación física.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/01_fig_datosypersistenciaavanzada.webp" alt="Tabla COMERCIO con tres registros: identificador, RUC y razón social de Andina SAC, Los Andes SRL y Cusco Market." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Separación lógica - física</strong></h4>
+              <!-- Viñetas del Word; la línea suelta que sigue a cada una va dentro de su ítem, debajo. -->
+              <ul class="ova-vinetas">
+                <li><strong>Representación lógica:</strong> relaciones (tablas), atributos y dominios, reglas de integridad.<br />Es independiente del motor.</li>
+                <li><strong>Representación física:</strong> almacenamiento, índices, particiones y parámetros del motor.<br />Depende de la tecnología.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/02_img_datosypersistenciaavanzada.webp" alt="Mujer frente a un computador de escritorio cuya pantalla contiene una ilustración sobre alojamiento web (website hosting), con servidores, almacenamiento en la nube, conexión inalámbrica y elementos relacionados con servicios digitales." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>¿Cuándo es especialmente adecuado?</strong></h4>
+              <ul class="ova-vinetas">
+                <li><strong>Relaciones estructuradas:</strong> entidades bien definidas y relaciones claras.</li>
+                <li><strong>Integridad referencial:</strong> requiere mantener reglas de consistencia entre entidades.</li>
+                <li><strong>Necesidades transaccionales:</strong> operaciones que deben cumplir propiedades ACID.</li>
+                <li><strong>Requisitos de consistencia:</strong> el dominio exige reglas de integridad explícitas.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/03_img_datosypersistenciaavanzada.webp" alt="Persona trabajando en un computador de escritorio cuya pantalla contiene un diagrama de infraestructura de redes, con servidores, almacenamiento en la nube, dispositivos conectados, seguridad informática y acceso a internet." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Decisión profesional</strong></h4>
+              <p>No se trata de asumir que el modelo relacional es universalmente superior, sino de determinar qué requisitos del dominio justifican su uso y qué evidencia justificaría utilizar otro modelo en una parte específica del sistema.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/04_img_datosypersistenciaavanzada.webp" alt="Persona utilizando un computador portátil con una interfaz digital de automatización de procesos, que incluye símbolos de configuración, verificación, análisis de datos, gestión de tareas y seguridad informática." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>El diseño avanzado comienza antes del DDL, en tres niveles que conviene no confundir.</p>
+
+      <!-- Slide (catálogo) · misma apariencia que el anterior (C1). «Título:», «Instrucción:», «Slide N» y los «Vincular …» no se muestran.
+           ERRORES-ORIGEN F7 (Corregir, no bloquea): 03_fig trae «cuenta_id (FK) o» y un campo «causa»; 04_fig, el signo «mayor que» separado del «igual» en su CHECK;
+           las dos figuras van igual. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tres niveles de modelado</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Modelo conceptual</strong></h4>
+              <p>Representa el dominio en un lenguaje comprensible para las personas interesadas.</p>
+            </div>
+            <!-- HUECO · detenida: ERRORES-ORIGEN F2 (Detiene, Bloquea Sí). 02_fig_datosypersistenciaavanzada.png dice «Quenta» y trae
+                 las cardinalidades «1 / 1» y «N / N»: no se pone ni se copia a fuente/ hasta que diseño gráfico la corrija. En su
+                 sitio va «Figura pendiente» (catálogo) como hueco; al llegar la figura, esta caja se cambia por la figura
+                 (dpa-slide__imagen, como las demás) con el texto alternativo de su fila de Accesibilidad_imagenes.docx. -->
+            <div class="ova-pendiente dpa-slide__imagen" data-ova-hueco="figura 02_fig_datosypersistenciaavanzada.png · detenida: ERRORES-ORIGEN F2">
+              <div class="ova-pendiente__marco"><iconify-icon icon="mdi:image-outline"></iconify-icon></div>
+              <span class="ova-pendiente__tag">Figura pendiente</span>
+              <p class="ova-pendiente__desc">02_fig_datosypersistenciaavanzada.png · pendiente de corrección de diseño gráfico.</p>
+            </div>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Modelo lógico</strong></h4>
+              <p>Traduce el dominio a relaciones, atributos, claves y restricciones.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/03_fig_datosypersistenciaavanzada.webp" alt="Modelo lógico con las relaciones CUENTA, COMERCIO y MOVIMIENTO, sus claves primarias y foráneas y la restricción UNIQUE." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Modelo físico</strong></h4>
+              <p>Concreta tipos de datos, índices, particiones y parámetros para un motor específico.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/04_fig_datosypersistenciaavanzada.webp" alt="Tabla MOVIMIENTO en PostgreSQL con ocho columnas, su tipo de dato y su restricción: claves, CHECK, DEFAULT y NOT NULL." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Problemas frecuentes de origen conceptual</strong></h4>
+              <ul class="ova-vinetas">
+                <li>Entidades fusionadas por comodidad.</li>
+                <li>Cardinalidades asumidas sin verificar con el negocio.</li>
+                <li>Atributos que en realidad representan entidades independientes.</li>
+                <li>Reglas del dominio no identificadas explícitamente.</li>
+              </ul>
+            </div>
+            <!-- Texto alternativo con su doble espacio, literal (Nota de ERRORES-ORIGEN). -->
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/05_img_datosypersistenciaavanzada.webp" alt="Alerta de sistema con error y pantallas que contienen códigos, datos y elementos relacionados con un  problema." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>Muchos problemas que se manifiestan como lentitud son, en realidad, errores de nivel conceptual que nadie revisó: entidades que se fusionaron por comodidad, relaciones cuya cardinalidad se asumió sin verificar con el negocio, o atributos que en realidad eran entidades.</p>
+      <p data-reveal>La normalización organiza las relaciones de acuerdo con las dependencias entre sus atributos para reducir redundancias y prevenir anomalías de inserción, actualización y eliminación. La normalización no garantiza por sí sola que una base de datos sea consistente: la integridad se obtiene mediante la combinación de un modelo correcto, claves, restricciones, reglas de negocio y, cuando corresponde, transacciones.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 1 con Nota y Fuente, sin cursiva (ova:extras, al final) -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 1</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Formas normales, dependencia que corrigen y señal de incumplimiento en el diseño</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Forma normal</strong></th><th><strong>Condición que exige</strong></th><th><strong>Señal práctica de incumplimiento</strong></th><th><strong>Consecuencia si se ignora</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1FN</td><td>Cada atributo contiene un valor atómico del dominio; no hay grupos repetitivos ni listas dentro de una celda.</td><td>Columnas como telefonos con valores separados por comas, o columnas producto_1, producto_2, producto_3.</td><td>Consultas con manipulación de cadenas, imposibilidad de indexar y de imponer integridad referencial.</td></tr>
+            <tr><td>2FN</td><td>Estando en 1FN, todo atributo no clave depende de la clave primaria completa, no de una parte de ella.</td><td>En una tabla con clave compuesta, un atributo que solo depende de una de las columnas de la clave.</td><td>Duplicación sistemática del mismo hecho y anomalías de actualización.</td></tr>
+            <tr><td>3FN</td><td>Estando en 2FN, ningún atributo no clave depende de otro atributo no clave (no hay dependencias transitivas).</td><td>La tabla de movimientos guarda el rubro del comercio y la comisión del rubro.</td><td>Un cambio de comisión obliga a reescribir filas históricas que no debían cambiar.</td></tr>
+            <tr><td>BCNF</td><td>Todo determinante de una dependencia funcional es superclave.</td><td>Casos con claves candidatas solapadas, típicos en tablas de asignación (docente–curso–horario).</td><td>Inconsistencias que la 3FN no detecta, con redundancia residual difícil de rastrear.</td></tr>
+            <tr><td>4FN</td><td>No existen dependencias multivaluadas independientes en una misma relación.</td><td>Una tabla que cruza, a la vez, los canales habilitados y los idiomas soportados por un comercio.</td><td>Producto cartesiano espurio de filas y conteos erróneos en reportes.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Las formas normales son acumulativas: alcanzar 3FN supone cumplir 2FN y 1FN. En sistemas transaccionales, 3FN o BCNF es el objetivo razonable; 4FN y 5FN se aplican a casos específicos y poco frecuentes.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Codd (1970) y Silberschatz et al. (2020).</p>
+      </figure>
+
+      <p data-reveal>Considere una tabla que almacene, en una sola fila, el movimiento, el comercio donde se realizó, la razón social del comercio, su rubro y la comisión vigente del rubro.</p>
+
+      <!-- Pestañas (catálogo) · píldoras. «Título:» (rótulo a peso 400), «Instrucción:» (va como llamado) y «Pestaña N» no se muestran.
+           EDITORIAL · el icono de cada píldora. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tres anomalías en una sola tabla</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--pildoras" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><iconify-icon icon="mdi:pencil-outline"></iconify-icon> <strong>Actualización</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:delete-outline"></iconify-icon> <strong>Eliminación</strong></button>
+          <button class="ova-tabs__btn"><iconify-icon icon="mdi:plus-circle-outline"></iconify-icon> <strong>Inserción</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><p>Si el comercio cambia de razón social, usted debe actualizar todas las filas de movimientos históricos de ese comercio: es una anomalía de actualización, y en un libro contable es además un problema de integridad histórica.</p></div>
+          <div class="ova-tabs__panel"><p>Si el último comercio de un rubro cierra y se eliminan sus movimientos, desaparece la comisión de ese rubro: anomalía de eliminación.</p></div>
+          <div class="ova-tabs__panel"><p>Si se crea un rubro nuevo antes de tener comercios, no hay dónde registrarlo: anomalía de inserción.</p></div>
+        </div>
+      </div>
+
+      <p data-reveal>Las tres desaparecen al separar las entidades y establecer las claves foráneas correspondientes.</p>
+
+      <!-- Banner · fondo claro (catálogo) -->
+      <div class="ova-banner ova-banner--claro" data-reveal>
+        <p class="ova-banner__frase">La normalización no busca «tener más tablas» ni «tener menos tablas»: busca que <strong>cada hecho se registre una sola vez</strong>.</p>
+      </div>
+
+      <p data-reveal>Esta distinción es importante porque en la práctica profesional circula una versión empobrecida del concepto, según la cual normalizar es sinónimo de fragmentar y desnormalizar es sinónimo de acelerar. Ninguna de las dos afirmaciones resiste el análisis. Un esquema en 3FN bien indexado suele responder mejor que un esquema desnormalizado sin índices, porque las tablas resultantes son más estrechas, caben más filas por página y el motor lee menos bloques para obtener lo que necesita.</p>
+
+      <!-- DISEÑO: «Importante» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su párrafo
+           (K2; arquitecto, C5, 2026-12-13). «1) … 2) … y (3)» literal del Word. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Importante</strong></h3>
+      <p data-reveal>La desnormalización es una <strong>deuda técnica declarada</strong>, no un atajo. Si decide duplicar un dato para evitar una unión costosa, asume tres obligaciones simultáneas: 1) definir el mecanismo que mantiene la copia sincronizada ―vista materializada con refresco programado, columna generada, disparador, o captura de cambios―; 2) definir qué ocurre cuando ese mecanismo falla, es decir, cuál es la fuente de verdad y cómo se reconcilia; y (3) registrar la decisión y su motivo, para que quien mantenga el sistema en dos años no «corrija» la duplicación sin conocer el costo que evitaba. Una desnormalización sin estos tres elementos no es una optimización: es un defecto latente.</p>
+
+      <p data-reveal>La elección de claves merece un tratamiento específico porque concentra errores caros y difíciles de revertir. Una clave natural pertenece al dominio y una clave subrogada es un identificador generado para el modelo. Ninguna estrategia es universalmente obligatoria: la selección depende de estabilidad, exposición, interoperabilidad, reglas del dominio y comportamiento de las relaciones. Cuando se utilice un identificador interno, el documento del dominio puede conservarse como atributo con restricción UNIQUE si la regla de negocio exige unicidad.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta»: amarillo de alerta, con el icono de la entrada. -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:alert-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al modelar identificadores, trate los documentos de identidad como <strong>atributos con restricción de unicidad</strong>, no como claves primarias. Declare la clave primaria como subrogada y agregue una restricción UNIQUE sobre el documento, junto con su tipo (DNI, CE, RUC, pasaporte). Esta decisión le permitirá más adelante, en la unidad 3, aislar la información personal en un esquema separado con controles de acceso propios sin reescribir el modelo completo. Es también la forma más sencilla de sostener el principio de minimización que exige la normativa peruana de protección de datos personales.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>En cuanto al tipo de la clave subrogada, UUIDv4 es aleatorio y UUIDv7 incorpora información temporal que permite una ordenación aproximada por tiempo. PostgreSQL 18 incorpora la función nativa uuidv7(). Esto no convierte UUIDv7 en la opción universalmente correcta: su conveniencia depende de generación distribuida, interoperabilidad, volumen de escritura y comportamiento de los índices. Cuando el rendimiento sea determinante, la elección debe validarse con una prueba representativa.</p>
+      <p data-reveal>Los tipos de datos deben representar correctamente la semántica del dominio. En un contexto financiero, numeric con precisión y escala definidas es apropiado para importes exactos; los tipos de punto flotante pueden introducir diferencias de redondeo porque determinados decimales no tienen representación binaria exacta. Para fechas y horas, la selección debe partir del significado: date para fechas, timestamp without time zone para determinadas horas locales y timestamptz para instantes que deben interpretarse entre zonas horarias.</p>
+      <p data-reveal>El siguiente código es un extracto del diseño físico para PostgreSQL 18. Presupone la creación de las tablas referenciadas, como rubro y cuenta, con sus claves primarias. Se utiliza para analizar claves, restricciones y relaciones; no constituye un <em>script</em> de instalación completo.</p>
+
+      <!-- Bloque de código (catálogo) · «Lenguaje:» y «Título:» no se muestran como etiqueta; el valor del título no va en negrilla en
+           el Word (rótulo a peso 400). El código, tal como lo da el Word: sin sangría (no se recompone). -->
+      <h4 class="ova-rotulo dpa-rotulo--normal" data-reveal>Modelo lógico mínimo, con integridad declarativa en la base de datos</h4>
+      <figure class="ova-codigo" data-reveal>
+        <figcaption>SQL</figcaption>
+        <pre><code>CREATE TABLE comercio (
+comercio_id uuid PRIMARY KEY DEFAULT uuidv7(), -- subrogada (PG 18)
+ruc char(11) NOT NULL UNIQUE, -- clave natural: no es PK
+razon_social text NOT NULL,
+rubro_id int NOT NULL REFERENCES rubro(rubro_id),
+estado text NOT NULL CHECK (estado IN ('ACTIVO','SUSPENDIDO')),
+creado_en timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE movimiento (
+movimiento_id uuid PRIMARY KEY DEFAULT uuidv7(),
+cuenta_id uuid NOT NULL REFERENCES cuenta(cuenta_id),
+comercio_id uuid REFERENCES comercio(comercio_id),
+monto numeric(14,2) NOT NULL CHECK (monto &lt;&gt; 0), -- nunca float
+moneda char(3) NOT NULL DEFAULT 'PEN',
+tipo text NOT NULL CHECK (tipo IN ('CARGO','ABONO','REVERSA')),
+ocurrido_en timestamptz NOT NULL,
+registrado_en timestamptz NOT NULL DEFAULT now()
+);</code></pre>
+      </figure>
+
+      <p data-reveal>Una decisión de fondo que atraviesa este ejemplo es dónde vive la integridad. Las restricciones declarativas ofrecen una garantía que se aplica independientemente del cliente que escriba los datos. Cuando una regla pueda expresarse declarativamente y deba cumplirse para todos los escritores, conviene evaluar seriamente su implementación en la base de datos. Cualquier excepción debe documentarse y acompañarse de un control compensatorio verificable.</p>
+      <p data-reveal>El dominio financiero introduce además un requisito de inmutabilidad y temporalidad que conviene modelar explícitamente. Cuando un atributo cambia en el tiempo conservando su historia, debe modelarse su período de vigencia. PostgreSQL 18 incorpora restricciones temporales como WITHOUT OVERLAPS y PERIOD para determinados casos; antes de utilizarlas debe comprobarse que expresan exactamente la regla del dominio.</p>
+      <p data-reveal>Para dimensionar por qué estas decisiones dejaron de ser teóricas en el contexto peruano, conviene observar la evolución de la carga transaccional del sistema de pagos nacional.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Dato con evidencia», con su fuente en renglón aparte.
+           EDITORIAL · el icono, por la Nota para el agente del Word («gráfico de barras»). -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:chart-bar"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Dato con evidencia</strong></h4>
+            <p>Según el Reporte del Sistema Nacional de Pagos y del Sector Fintech del Banco Central de Reserva del Perú, en el primer semestre de 2025 el BCRP reportó 591 pagos digitales por adulto con datos anualizados al primer semestre de 2025, equivalentes a aproximadamente 1,6 pagos diarios. El indicador describe el contexto nacional; la carga de una base particular debe estimarse con sus propias operaciones y picos. El dato permite dimensionar el cambio de escala: un modelo de datos que resolvía bien un volumen de decenas de operaciones anuales por usuario enfrenta hoy, en el mismo país y con los mismos equipos, dos órdenes de magnitud más de escrituras sobre las mismas tablas.</p>
+            <p class="ova-destacado__fuente"><strong>Fuente:</strong> Reporte del Sistema Nacional de Pagos y del Sector FINTECH en Perú, septiembre de 2025, BCRP.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>La desnormalización puede ser legítima cuando existe una consulta o carga concreta cuyo costo está demostrado y la redundancia se puede mantener de forma controlada. Las columnas generadas, vistas materializadas, disparadores y mecanismos de captura de cambios tienen costos y garantías diferentes. Una desnormalización se acepta cuando la evidencia muestra que resuelve un problema concreto y su costo de mantenimiento es asumible.</p>
+      <p data-reveal>Con estos elementos, es posible enunciar un procedimiento de diseño reproducible.</p>
+
+      <!-- Lista numerada con icono (catálogo) · numeración del Word (1 a 5).
+           EDITORIAL · los iconos, por la Nota para el agente del Word (dominio, consulta, candado, balanza, regla de medir). -->
+      <ol class="ova-numerada ova-numerada--icono" data-reveal>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">01</span><iconify-icon class="ova-numerada__icono" icon="mdi:sitemap-outline"></iconify-icon></div>
+          <p>Primero, modele a partir del dominio y de las reglas del negocio.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">02</span><iconify-icon class="ova-numerada__icono" icon="mdi:database-search-outline"></iconify-icon></div>
+          <p>Segundo, escriba las consultas frecuentes y críticas antes de cerrar el esquema.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">03</span><iconify-icon class="ova-numerada__icono" icon="mdi:lock-outline"></iconify-icon></div>
+          <p>Tercero, verifique las reglas que puedan expresarse mediante restricciones.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">04</span><iconify-icon class="ova-numerada__icono" icon="mdi:scale-balance"></iconify-icon></div>
+          <p>Cuarto, identifique qué consultas seguirían siendo costosas y evalúe solo entonces una desnormalización con mecanismo de mantenimiento.</p>
+        </li>
+        <li class="ova-numerada__item">
+          <div class="ova-numerada__marca" aria-hidden="true"><span class="ova-numerada__num">05</span><iconify-icon class="ova-numerada__icono" icon="mdi:ruler"></iconify-icon></div>
+          <p>Quinto, mida el resultado y documente fuente de verdad, consecuencias y condición de revisión.</p>
+        </li>
+      </ol>
+
+      <p data-reveal><strong>Error frecuente.</strong> En proyectos con requisitos cambiantes aparece con frecuencia la <strong>tabla genérica de atributos</strong>, conocida como modelo entidad-atributo-valor: una tabla con las columnas entidad, atributo y valor en la que se guarda «todo lo que pueda surgir».</p>
+
+      <!-- Acordeón (catálogo). «Título:» (rótulo a peso 400), «Instrucción:» (va como llamado) e «Ítem N» no se muestran. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Error frecuente: la tabla genérica de atributos</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Despliegue cada sección para conocer su contenido.</p>
+      <div class="ova-acordeon" data-reveal>
+        <div class="ova-acordeon__item is-open">
+          <button class="ova-acordeon__head"><span><strong>Por qué ocurre</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Porque parece dar flexibilidad sin migraciones.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Consecuencia</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Es severa: se pierde el tipado (todo es texto), se pierde la integridad referencial, el planificador no puede estimar cardinalidades y cada consulta de negocio exige múltiples autouniones.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Cómo se detecta</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Al observar consultas con muchas uniones sobre la misma tabla o con conversiones de tipo en el WHERE.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Cómo se previene</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Modelando explícitamente los atributos estables y reservando un campo jsonb ―indexable con GIN y validable con CHECK― solo para los atributos genuinamente variables por rubro o por cliente.</p></div></div>
+        </div>
+        <div class="ova-acordeon__item">
+          <button class="ova-acordeon__head"><span><strong>Un segundo error de esta familia</strong></span><iconify-icon class="ova-acordeon__chev" icon="mdi:chevron-down"></iconify-icon></button>
+          <div class="ova-acordeon__body"><div class="ova-acordeon__body-inner"><p>Menos visible pero igual de costoso, es almacenar importes en tipos de punto flotante: se detecta cuando la conciliación arroja diferencias de centavos que «aparecen y desaparecen», y se previene con numeric desde el primer día.</p></div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Cerrar un modelo relacional exige saber cuándo está terminado. No basta con que «funcione» en el entorno de desarrollo; debe cumplir condiciones verificables por otra persona.</p>
+      <p data-reveal><strong>Criterio de aceptación.</strong> Un modelo relacional se considera aceptable cuando:</p>
+
+      <!-- Lista numerada básica (catálogo) · numeración del Word -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Toda tabla tiene clave primaria declarada y ninguna clave primaria es un dato personal.</li>
+        <li>Toda relación entre entidades está expresada con clave foránea, con la acción de borrado y actualización definida de forma explícita.</li>
+        <li>No existe ningún hecho del dominio almacenado en más de un lugar sin un mecanismo declarado de sincronización.</li>
+        <li>Cada regla de negocio invariable tiene una restricción (NOT NULL, CHECK, UNIQUE, EXCLUDE) que la hace imposible de violar desde cualquier cliente.</li>
+        <li>Los tipos de datos corresponden al dominio ―numeric para importes, timestamptz para instantes, dominios o referencias para valores cerrados―.</li>
+        <li>Las consultas críticas identificadas se pueden escribir sin recurrir a manipulación de cadenas ni a conversiones de tipo sobre columnas filtradas.</li>
+      </ol>
+
+      <p data-reveal>Con el modelo resuelto, el rendimiento pasa a depender de cómo el motor encuentra las filas. Ese es el objeto del siguiente subtema, y es también donde se resuelve la segunda mitad del problema del caso: el estado de cuenta lento y el índice que degradó el cierre nocturno.</p>
+
+      <!-- Subtema del DI, con su numeral escrito, igual que en el menú (C3). -->
+      <section class="ua-seccion" id="tema{{NUM}}-2" data-reveal>
+        <h2 class="ua-seccion__titulo">1.2 Índices, planes de ejecución y optimización de consultas</h2>
+      </section>
+
+      <p data-reveal>En el siguiente video se explica cómo el motor relacional elige el plan de ejecución de una consulta, qué estructuras de acceso ofrece PostgreSQL y cómo decidir el orden de las columnas en un índice compuesto.</p>
+
+      <!-- Video (catálogo) · Vimeo, enlace del Word. Llamado: «Instrucción:» del Word. «Leyenda:» no se muestra; su valor sí.
+           EDITORIAL · el title del iframe sale de la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://player.vimeo.com/video/1254521349" title="El plan de ejecución y las estructuras de acceso en PostgreSQL" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          El plan de ejecución y las estructuras de acceso en PostgreSQL.
+        </figcaption>
+      </figure>
+
+      <!-- Literal: dice «figura» y lo que sigue es un Slide. -->
+      <p data-reveal>La siguiente figura resume el proceso de selección del plan de ejecución y las principales estructuras de acceso en PostgreSQL.</p>
+
+      <!-- Slide (catálogo) · misma apariencia que los dos de 1.1 (C1). «Título:», «Instrucción:», «Slide N» y los «Vincular …» no se muestran.
+           ERRORES-ORIGEN F7 (Corregir, no bloquea): 05_fig dice «FROM movimientos m»; va igual. Nota de ERRORES-ORIGEN: el «mayor o igual» con
+           espacio en 05_fig y 06_fig; el texto alternativo de 06_img («Bases de datos representados», sin punto final) va literal. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Proceso de selección del plan de ejecución</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Consulta SQL</strong></h4>
+              <p>El optimizador recibe la consulta.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/05_fig_datosypersistenciaavanzada.webp" alt="Consulta SQL que filtra los movimientos de una cuenta por fecha y por tipo CARGO." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Estadísticas de los datos</strong></h4>
+              <p>Se analizan las estadísticas de la tabla y los índices.</p>
+              <ul class="ova-vinetas">
+                <li>Número de filas.</li>
+                <li>Valores más frecuentes.</li>
+                <li>Cardinalidad de valores distintos.</li>
+                <li>Correlación física.</li>
+                <li>Estadísticas actualizadas (ANALYZE).</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/06_img_datosypersistenciaavanzada.webp" alt="Bases de datos representados como estructuras cilíndricas con luces azules y rosadas, códigos informáticos y conexiones tecnológicas, relacionados con el almacenamiento, procesamiento y gestión de datos" />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Optimización</strong></h4>
+              <p>El optimizador estima el costo de varias alternativas de ejecución y compara planes.</p>
+              <ul class="ova-vinetas">
+                <li>Uso de índices disponibles.</li>
+                <li>Costo de lectura de bloques.</li>
+                <li>Selectividad de los filtros.</li>
+                <li>Ordenamiento y operaciones de unión.</li>
+              </ul>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/07_img_datosypersistenciaavanzada.webp" alt="Persona escribiendo en un computador portátil con gráficos y paneles digitales superpuestos, que incluyen estadísticas, tendencias, mapas e indicadores relacionados con el análisis y la visualización de datos." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Plan elegido</strong></h4>
+              <p>Se ejecuta el plan con menor costo estimado.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/06_fig_datosypersistenciaavanzada.webp" alt="Plan de ejecución de ejemplo: Index Scan sobre idx_mov_cuenta_fecha con condición de índice y filtro por tipo." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal><strong>Plan subóptimo.</strong> Si las estadísticas están desactualizadas o no capturan bien la correlación entre columnas, el optimizador puede elegir un plan subóptimo aunque exista un índice adecuado.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 2, cinco columnas (en celular se desliza). Sin Nota ni Fuente: el Word no las trae.
+           Viñetas de celda como lista; el ejemplo, en code con su salto de línea.
+           Nota de ERRORES-ORIGEN: «gin (datos_jsonb_path_ops)» con guion bajo donde va un espacio; va literal.
+           dpa-tabla--ancha (ova:extras, al final): ancho mínimo 1080 px y código sin partir; se desliza dentro de su caja. -->
+      <figure class="ova-apa-tabla dpa-tabla--ancha" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 2</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Principales estructuras de acceso en PostgreSQL</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Estructura</strong></th><th><strong>¿Para qué se usa?</strong></th><th><strong>Características principales</strong></th><th><strong>Ejemplo</strong></th><th><strong>Cuándo conviene</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B-tree</td>
+              <td>Propósito general para igualdad, rangos y orden.</td>
+              <td><ul><li>Soporta =, &lt;, &lt;=, &gt;, &gt;= y ORDER BY.</li> <li>Muy utilizado.</li> <li>Fuente de otros índices (UNIQUE, PK).</li></ul></td>
+              <td><code>CREATE INDEX idx_mov_cuenta_fecha<br />ON movimiento (cuenta_id, ocurrido_en);</code></td>
+              <td><ul><li>Consultas con igualdad o rango.</li> <li>Ordenamiento.</li> <li>Claves primarias y restricciones UNIQUE.</li></ul></td>
+            </tr>
+            <tr>
+              <td>Hash</td>
+              <td>Optimizado para igualdad exacta.</td>
+              <td><ul><li>Alta eficiencia en consultas de igualdad.</li> <li>No soporta rangos ni orden.</li> <li>Útil en tablas grandes en escenarios específicos.</li></ul></td>
+              <td><code>CREATE INDEX idx_comercio_ruc_hash<br />ON comercio USING hash (ruc);</code></td>
+              <td><ul><li>Consultas de igualdad frecuente.</li> <li>Cuando no se requieren rangos ni orden.</li></ul></td>
+            </tr>
+            <tr>
+              <td>GIN</td>
+              <td>Eficiente para datos compuestos como JSONB, arrays y tsvector (búsqueda de texto).</td>
+              <td><ul><li>Indexa elementos contenidos.</li> <li>Soporta operadores como @&gt;, ?, &amp;&amp;.</li> <li>Muy utilizado en JSONB y búsqueda de texto completo.</li></ul></td>
+              <td><code>CREATE INDEX idx_doc_datos_gin<br />ON documento USING gin (datos_jsonb_path_ops);</code></td>
+              <td><ul><li>Consultas que buscan elementos dentro de JSONB o arrays.</li> <li>Búsqueda de texto completo con tsvector.</li></ul></td>
+            </tr>
+            <tr>
+              <td>GiST</td>
+              <td>Soporta tipos y operadores especializados.</td>
+              <td><ul><li>Estructura flexible.</li> <li>Soporta rangos, geometrías y otros tipos.</li> <li>Permite operadores definidos por extensiones.</li></ul></td>
+              <td><code>CREATE INDEX idx_ubicacion_gist<br />ON comercio USING gist (ubicacion);</code></td>
+              <td><ul><li>Datos espaciales (PostGIS).</li> <li>Tipos personalizados.</li> <li>Cuando se requieren operadores no soportados por B-tree.</li></ul></td>
+            </tr>
+            <tr>
+              <td>SP-GiST</td>
+              <td>Optimizado para datos con distribución jerárquica o no balanceada.</td>
+              <td><ul><li>Divide el espacio de manera no balanceada.</li> <li>Útil en estructuras como IPs, textos con prefijo, árboles de sufijos.</li></ul></td>
+              <td><code>CREATE INDEX idx_ip_spgist<br />ON acceso USING spgist (direccion_ip inet_ops);</code></td>
+              <td><ul><li>Datos con estructura jerárquica.</li> <li>Distribuciones no balanceadas.</li> <li>Direcciones IP, prefijos, entre otros.</li></ul></td>
+            </tr>
+            <tr>
+              <td>BRIN</td>
+              <td>Resume rangos de bloques de datos.</td>
+              <td><ul><li>Muy eficiente en tablas muy grandes.</li> <li>Indexa resúmenes por rangos de bloques.</li> <li>Bajo costo de mantenimiento.</li></ul></td>
+              <td><code>CREATE INDEX idx_mov_fecha_brin<br />ON movimiento USING brin (ocurrido_en);</code></td>
+              <td><ul><li>Tablas de gran tamaño.</li> <li>Columnas con correlación física (ordenadas).</li> <li>Útil cuando la correlación física permite descartar rangos de bloques; las filas candidatas se verifican para obtener resultados exactos.</li></ul></td>
+            </tr>
+          </tbody>
+        </table></div>
+      </figure>
+
+      <p data-reveal>La siguiente tabla compara las estructuras de índice en PostgreSQL y el criterio para seleccionar cada una.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 3 con Nota y Fuente, sin cursiva (ova:extras, al final) -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 3</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Estructuras de índice en PostgreSQL y criterio de selección</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Tipo de índice</strong></th><th><strong>Consulta que resuelve bien</strong></th><th><strong>Caso representativo en el sistema del caso</strong></th><th><strong>Límite o costo principal</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>B-tree</td><td>Igualdad, rangos, ordenamiento y prefijos de índices compuestos.</td><td>Movimientos de una cuenta en un rango de fechas, ordenados por fecha.</td><td>Crece con la cardinalidad; penaliza escrituras y requiere mantenimiento.</td></tr>
+            <tr><td>Hash</td><td>Igualdad exacta sobre valores largos.</td><td>Búsqueda por identificador externo de transacción.</td><td>No sirve para rangos ni para orden; uso limitado frente a B-tree.</td></tr>
+            <tr><td>GIN</td><td>Pertenencia dentro de documentos jsonb, arreglos y texto completo.</td><td>Atributos variables por rubro del comercio almacenados en jsonb.</td><td>Construcción y actualización costosas; mayor tamaño en escritura intensiva.</td></tr>
+            <tr><td>GiST / SP-GiST</td><td>Rangos, geometría, vecindad y restricciones de exclusión.</td><td>Vigencias sin solapamiento de comisiones por rubro; búsquedas geográficas de agencias.</td><td>Rendimiento sensible a la distribución de los datos.</td></tr>
+            <tr><td>BRIN</td><td>Rangos sobre columnas correlacionadas con el orden físico de la tabla.</td><td>Consultas analíticas por periodo sobre el histórico de movimientos.</td><td>Inútil si los datos no están físicamente ordenados; recall por bloque, no por fila.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La elección depende del operador que aparece en la consulta, no del tipo de dato. Un mismo campo puede requerir índices distintos según se filtre por igualdad, por rango o por contenido.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de PostgreSQL Global Development Group (2026b).</p>
+      </figure>
+
+      <!-- DISEÑO: «Importante» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su párrafo (K2, C5). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Importante</strong></h3>
+      <p data-reveal>Todo índice tiene <strong>tres costos permanentes</strong> que se pagan, aunque nadie lo use: espacio en disco y en memoria caché, trabajo adicional en cada INSERT, UPDATE y DELETE que toque sus columnas, y carga de mantenimiento en el proceso de limpieza automática. Ese es exactamente el mecanismo por el cual, en el caso de la caja municipal, un índice agregado «para acelerar el estado de cuenta» degradó el cierre nocturno: el proceso masivo de inserción debía mantener una estructura adicional en cada fila. Antes de crear un índice, verifique cuál consulta lo usará; después de crearlo, verifique que efectivamente lo usa. La vista pg_stat_user_indexes permite identificar índices con cero exploraciones, que requieren revisión: compruebe el periodo observado, los reinicios de estadísticas, las consultas infrecuentes y su relación con restricciones. Elimine un índice solo después de justificar que no es necesario para la integridad ni para la carga relevante.</p>
+
+      <!-- Nota de ERRORES-ORIGEN (agregado al planear, 2026-12-13): dice «el nodo más indentado se ejecuta primero» y el plan del
+           bloque de código que sigue no trae sangría en el Word; va literal. -->
+      <p data-reveal>La herramienta que convierte la discusión en evidencia es EXPLAIN. Su forma simple muestra el plan estimado; la forma EXPLAIN (ANALYZE, BUFFERS) ejecuta realmente la consulta e informa el tiempo transcurrido, las filas obtenidas y los bloques leídos desde caché y desde disco. La lectura del plan se hace de adentro hacia afuera: el nodo más indentado se ejecuta primero y entrega sus filas al nodo superior.</p>
+
+      <!-- Bloque de código (catálogo) · sin título: el Word no trae «Título:». «Lenguaje:» no se muestra como etiqueta.
+           El código, tal como lo da el Word: sin sangría (no se recompone; Nota de ERRORES-ORIGEN). -->
+      <figure class="ova-codigo" data-reveal>
+        <figcaption>SQL</figcaption>
+        <pre><code>EXPLAIN (ANALYZE, BUFFERS)
+SELECT m.ocurrido_en, m.monto, c.razon_social
+FROM movimiento m
+LEFT JOIN comercio c ON c.comercio_id = m.comercio_id
+WHERE m.cuenta_id = '018f...'::uuid
+AND m.ocurrido_en &gt;= now() - interval '30 days'
+ORDER BY m.ocurrido_en DESC
+LIMIT 50;
+-- Plan observado (extracto):
+Limit (cost=... rows=50) (actual time=1842.114..1842.203 rows=50 loops=1)
+-&gt; Sort (actual time=1842.110..1842.160 rows=50 loops=1)
+Sort Key: m.ocurrido_en DESC
+Sort Method: external merge Disk: 84216kB
+-&gt; Hash Left Join (actual time=612.004..1703.551 rows=41207 loops=1)
+-&gt; Seq Scan on movimiento m (actual time=0.031..1201.442
+rows=41207 loops=1)
+Filter: ((cuenta_id = '018f...') AND (ocurrido_en &gt;= ...))
+Rows Removed by Filter: 38412193
+Buffers: shared hit=1204 read=486331</code></pre>
+      </figure>
+
+      <p data-reveal>El plan muestra un recorrido que descarta muchas filas y un ordenamiento con derrame a disco. Deben revisarse índices, selectividad y estadísticas antes de atribuir una causa. El índice (cuenta_id, ocurrido_en DESC) es una hipótesis pertinente para la consulta; su aceptación exige comparar planes, latencia y efecto en escritura con datos representativos.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 4 con Nota y Fuente, sin cursiva (ova:extras, al final) -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 4</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Señales del plan de ejecución, hipótesis asociada y acción recomendada</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Señal en el plan</strong></th><th><strong>Qué está ocurriendo</strong></th><th><strong>Primera acción a evaluar</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Seq Scan con Rows Removed by Filter muy alto</td><td>No existe índice utilizable para el predicado, o el existente no cubre la combinación de columnas filtradas.</td><td>Crear o reordenar un índice compuesto según la regla igualdad → rango → orden.</td></tr>
+            <tr><td>Diferencia grande entre rows estimado y rows real</td><td>Estadísticas desactualizadas o correlación entre columnas no capturada por el modelo estadístico.</td><td>Ejecutar ANALYZE; evaluar estadísticas extendidas sobre el grupo de columnas correlacionadas.</td></tr>
+            <tr><td>Sort con Sort Method: external merge</td><td>El ordenamiento excede la memoria de trabajo disponible y se derrama a disco.</td><td>Evitar el ordenamiento con un índice que ya entregue el orden; solo después, revisar work_mem.</td></tr>
+            <tr><td>Nested Loop con número de loops muy elevado</td><td>Se subestimó la cardinalidad del lado externo de la unión.</td><td>Revisar estadísticas y predicados; verificar que exista índice en la columna de unión del lado interno.</td></tr>
+            <tr><td>Buffers con read mucho mayor que hit</td><td>La consulta lee desde disco porque el conjunto de trabajo no está en caché o se leen bloques innecesarios.</td><td>Reducir el volumen leído (índice más selectivo, índice de cobertura, índice parcial) antes de ampliar memoria.</td></tr>
+            <tr><td>Bitmap Heap Scan con Recheck Cond y muchas filas</td><td>El índice devuelve demasiados candidatos y el motor debe reverificar en la tabla.</td><td>Aumentar la selectividad del índice o replantear el predicado.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La tabla ordena las señales por frecuencia observada en sistemas transaccionales; ninguna acción debe aplicarse sin volver a medir con la carga real.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de PostgreSQL Global Development Group (2026c).</p>
+      </figure>
+
+      <p data-reveal>Con estas herramientas puede formalizarse un procedimiento de optimización que resiste la presión de un incidente en producción, donde la tentación de «probar cosas» es máxima.</p>
+
+      <!-- Listado de pasos vertical (catálogo) · los siete pasos en la misma pieza (arquitecto, C4). «Título:» (rótulo a peso 400) y
+           «Paso N» no se muestran: el número lo pone la pieza. Sin llamado: no es interactivo.
+           Nota de ERRORES-ORIGEN: el Paso 4 repite su título como texto; va literal, con sus negrillas en «una» y «un». -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Procedimiento de optimización ante una consulta lenta</h3>
+      <div class="ova-stepper ova-stepper--lista" data-reveal>
+        <div class="ova-step"><div class="ova-step__num"><span>01</span></div><div class="ova-step__card"><h3><strong>Identifique la consulta por su tiempo total acumulado</strong></h3><p>No por su tiempo medio; la extensión pg_stat_statements ordena las consultas por impacto real, y con frecuencia la culpable no es la consulta lenta que todos miran, sino una consulta rápida que se ejecuta cien mil veces por minuto.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>02</span></div><div class="ova-step__card"><h3><strong>Reproduzca la consulta con volumen representativo</strong></h3><p>En un entorno con volumen y distribución representativos; una consulta sobre diez mil filas de prueba no revela nada sobre su comportamiento con cuarenta millones.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>03</span></div><div class="ova-step__card"><h3><strong>Obtenga el plan</strong></h3><p>Con EXPLAIN (ANALYZE, BUFFERS) y registre el tiempo, los bloques leídos y la diferencia entre filas estimadas y reales.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>04</span></div><div class="ova-step__card"><h3><strong>Formule una hipótesis y realice un cambio</strong></h3><p>Formule <strong>una</strong> hipótesis y realice <strong>un</strong> cambio.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>05</span></div><div class="ova-step__card"><h3><strong>Vuelva a medir</strong></h3><p>En las mismas condiciones.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>06</span></div><div class="ova-step__card"><h3><strong>Verifique el efecto sobre la escritura</strong></h3><p>Verifique el efecto colateral sobre la escritura, midiendo el proceso de carga o cierre.</p></div></div>
+        <div class="ova-step"><div class="ova-step__num"><span>07</span></div><div class="ova-step__card"><h3><strong>Registre el resultado</strong></h3><p>Consulta, plan anterior, cambio, plan posterior, métrica antes y después, porque ese registro es lo que convierte una corrección individual en conocimiento del equipo.</p></div></div>
+      </div>
+
+      <!-- DISEÑO: este «Para tener en cuenta» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su
+           párrafo (K2, C5). El de 1.1 sí trae rótulo y va en su bloque destacado. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Para tener en cuenta</strong></h3>
+      <p data-reveal>Para comparar un cambio, registre el estado de caché y mantenga condiciones equivalentes de datos, <em>hardware</em> y concurrencia. Distinga pruebas con caché fría y caliente. Las pocas ejecuciones de EXPLAIN ayudan a analizar el plan; para informar p95 o p99, obtenga una muestra suficiente de operaciones de una carga representativa y documente su tamaño, duración y método de cálculo. No atribuya al índice una mejora causada únicamente por calentamiento.</p>
+
+      <p data-reveal>Con la medición bajo control, conviene anticipar el desvío más habitual del proceso: la tendencia a resolver cada consulta lenta con un índice nuevo, sin revisar el efecto acumulado sobre el conjunto.</p>
+      <p data-reveal><strong>Error frecuente.</strong> Crear índices sin relacionarlos con consultas puede aumentar espacio y costo de escritura sin beneficio. Revise usos, restricciones, predicados y definiciones antes de considerarlos redundantes. Un índice sobre (a) no es automáticamente reemplazable por otro sobre (a,b); compare unicidad, tamaño y comportamiento con la carga relevante.</p>
+      <p data-reveal>Antes de continuar, conviene que contraste su propio criterio con una situación acotada y realista, similar a las que enfrentará en el reto de la unidad.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo) · «Póngase a prueba». La Lista numerada básica (catálogo) que el Word rotula a
+           continuación va dentro del recuadro, después de «Determine:» (arquitecto, C2, 2026-12-13). Numeración del Word.
+           EDITORIAL · el icono, por la Nota para el agente del Word («destornillador»). -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>En el sistema de la caja municipal, la consulta que lista los movimientos pendientes de conciliación de un comercio (WHERE comercio_id = ? AND estado = 'PENDIENTE' ORDER BY ocurrido_en) tarda 900 ms y su plan muestra un Bitmap Heap Scan que combina dos índices de una sola columna ―uno sobre comercio_id y otro sobre estado― con 12 000 filas reverificadas para devolver 40. Los movimientos pendientes representan el 0,4 % de la tabla. Determine:</p>
+            <ol class="ova-numerada ova-numerada--basica">
+              <li>Qué índice propondría y con qué orden de columnas.</li>
+              <li>Si lo declararía parcial y por qué.</li>
+              <li>Qué dos métricas usaría para demostrar la mejora.</li>
+              <li>Qué verificaría en el proceso de cierre nocturno antes de declarar la optimización exitosa.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Escriba su respuesta antes de avanzar y consérvela: le servirá como punto de comparación al desarrollar el reto de la unidad.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006). «Título del botón:» y «Texto de la ventana:» no se muestran. El Word no trae
+           «Título de la ventana:»: la ventana lleva el título del botón (guía de la entrada). Sin imagen. -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="orientacion-1-2"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Orientación para contrastar su respuesta</button>
+        <div class="ova-modal" id="orientacion-1-2"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Orientación para contrastar su respuesta</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>Una alternativa a evaluar es un índice parcial sobre (comercio_id, ocurrido_en) con WHERE estado = 'PENDIENTE'. Justifique si el predicado de la consulta permite utilizarlo. Compare latencia p95 y bloques leídos; mida también la duración del cierre nocturno y el costo de las escrituras. La propuesta no se considera validada hasta disponer de esas mediciones.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <p data-reveal>La optimización, como el modelado, necesita una condición de cierre verificable. De lo contrario se convierte en una actividad sin fin en la que siempre es posible «mejorar un poco más», normalmente a costa de complejidad que alguien deberá mantener.</p>
+
+      <!-- DISEÑO: «Criterio de aceptación» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su
+           párrafo (K2, C5). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Criterio de aceptación</strong></h3>
+      <p data-reveal>La optimización se acepta cuando cumple la latencia objetivo en una carga representativa, conserva resultados e integridad y mantiene el costo de escritura dentro del límite declarado. Registre planes y métricas comparables antes y después, investigue estimaciones discrepantes y justifique los índices añadidos. La presencia de Seq Scan o Sort no invalida por sí misma un plan.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · sin icono. El recuadro cierra en el párrafo etiquetado; el siguiente queda fuera
+           (arquitecto, C6, 2026-12-13). -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Volviendo al reto de la unidad</strong></h4>
+          <p>Llegados a este punto, el problema del caso tiene una respuesta parcial: el estado de cuenta se resuelve con modelado e indexación correctos dentro del motor relacional, sin cambiar de tecnología. Pero quedan cargas que este tema no resuelve bien.</p>
+        </div>
+      </div>
+
+      <p data-reveal>El catálogo de comercios con atributos que varían por rubro tensiona el esquema fijo; las sesiones y los límites de uso exigen latencias de milisegundos con un patrón de acceso por clave; la red de relaciones entre cuentas requiere recorridos de profundidad variable que en SQL exigen consultas recursivas costosas; y la búsqueda por significado sobre documentos normativos no se resuelve con índices de texto exacto. Cada una de esas cargas sugiere una familia distinta de persistencia, y a examinarlas ―y sobre todo a decidir entre ellas― se dedica el siguiente tema.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Relacionar (catálogo). «Título:» (rótulo a peso 400) e «Instrucción:» (va como llamado) no se muestran. La raya «—» que separa
+           cada par en el Word no se muestra; la segunda columna va en otro orden para que el ejercicio no quede resuelto. Sin «Acierto:»
+           ni «Error:»: las frases son las del componente. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Tipos de índice y la consulta que resuelven</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en un elemento y después en el que le corresponde. La letra de la izquierda aparecerá en la tarjeta que usted una. Para cambiar una unión, vuelva a hacer clic en uno de los dos elementos.</p>
+      <div class="ova-empar" data-reveal>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="A">B-tree</button>
+          <button class="ova-empar__item" data-ova-match="B">Hash</button>
+          <button class="ova-empar__item" data-ova-match="C">GIN</button>
+          <button class="ova-empar__item" data-ova-match="D">GiST / SP-GiST</button>
+          <button class="ova-empar__item" data-ova-match="E">BRIN</button>
+        </div>
+        <div class="ova-empar__col">
+          <button class="ova-empar__item" data-ova-match="C">Pertenencia dentro de documentos jsonb, arreglos y texto completo.</button>
+          <button class="ova-empar__item" data-ova-match="E">Rangos sobre columnas correlacionadas con el orden físico de la tabla.</button>
+          <button class="ova-empar__item" data-ova-match="A">Igualdad, rangos, ordenamiento y prefijos de índices compuestos.</button>
+          <button class="ova-empar__item" data-ova-match="D">Rangos, geometría, vecindad y restricciones de exclusión.</button>
+          <button class="ova-empar__item" data-ova-match="B">Igualdad exacta sobre valores largos.</button>
+        </div>
+      </div>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/dpa-u01-mep · tema1). No toca el motor ni la piel. */
+
+  /* Slide con imagen debajo (arquitecto, C1, 2026-12-13; candidata a KIT). La pieza pone texto y retrato en dos columnas, con la
+     foto silueteada en un círculo. Aquí cada slide va en una columna: el texto arriba y la imagen completa debajo, en rectángulo
+     de esquinas redondeadas, centrada, hasta su ancho real (800 px), sin círculo y sin recorte. Igual en los tres Slides. */
+  .ova-carrusel--slide .ova-carrusel__slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; align-content: stretch; gap: 20px; }
+  /* La imagen se centra en el espacio que sobra (revisión del diagramador, 2026-12-13): todos los slides toman el alto del más
+     largo; en uno de texto corto la imagen queda con el mismo aire arriba y abajo, no pegada al texto. El alto del carrusel,
+     el título y las flechas no cambian. La caja de la figura detenida (02_fig) se comporta igual. */
+  .ova-carrusel--slide .dpa-slide__imagen { justify-self: center; align-self: center; width: 100%; max-width: 800px; margin: 0; }
+  .ova-carrusel--slide .dpa-slide__imagen img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  /* La «Figura pendiente» de 02_fig (ERRORES-ORIGEN F2) ocupa el sitio y la proporción de la imagen (800 × 500). */
+  .ova-carrusel--slide .ova-pendiente.dpa-slide__imagen { aspect-ratio: 8 / 5; align-content: center; box-sizing: border-box; }
+  @media (max-width: 760px) {
+    /* En celular el texto de la caja no cabe en esa proporción: la caja toma el alto de su texto */
+    .ova-carrusel--slide .ova-pendiente.dpa-slide__imagen { aspect-ratio: auto; padding: 18px 14px; gap: 10px; }
+  }
+  /* Rótulo cuyo valor de «Título:» no va en negrilla en el Word (como pae-u02-eaa y pae-u03-maa) */
+  .ova-rotulo.dpa-rotulo--normal { font-weight: 400; }
+  /* Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23) hasta KIT-022 #9 */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* Tabla 2: las viñetas de celda del Word, sin la sangría del navegador, y el ejemplo en dos líneas como el Word */
+  .ova-apa-tabla td ul { margin: 0; padding-left: 1.1em; }
+  .ova-apa-tabla td ul li + li { margin-top: 4px; }
+  .ova-apa-tabla td code { font-size: .82em; }
+  /* Tabla ancha (revisión del diagramador, 2026-12-13): cinco columnas con código en celda. El código no se parte (solo el salto
+     de línea que trae el Word: 2 líneas), la celda lleva 14 px de relleno y la tabla no baja de 1080 px: se desliza dentro de su
+     caja, con el indicio de desplazamiento de las tablas del kit; la página no desborda. */
+  .dpa-tabla--ancha .ova-tabla table { min-width: 1080px; }
+  .dpa-tabla--ancha .ova-tabla th, .dpa-tabla--ancha .ova-tabla td { padding: 14px; }
+  .dpa-tabla--ancha .ova-tabla td code { white-space: nowrap; }
+  /* «Bloque destacado - simple» en celular. PARCHE hasta que se corrija motor/catalogo/catalogo.css (orden de reglas, líneas
+     464–470): la regla de celular de .ova-destacado (36px + 1fr) va después de la de --sin-icono y le devuelve la columna del
+     icono; el texto cae en la de 36 px. Aquí vuelve a una sola columna. */
+  @media (max-width: 720px) { .ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); } }
+  /* «Póngase a prueba»: la lista dentro del recuadro, separada de su párrafo (C2) */
+  .ova-destacado p + .ova-numerada { margin-top: 12px; }
+</style>

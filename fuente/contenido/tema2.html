@@ -1,0 +1,668 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Título literal del tema (Word y tabla de «Contenido de la unidad»). Sin lead: la tabla del Word no trae propósito;
+             el propósito es el primer párrafo del tema (C1). -->
+        <div class="ova-screen__eyebrow">Tema {{NUM}}</div>
+        <h1 class="ova-screen__title">Bases de datos NoSQL</h1>
+      </header>
+
+      <p data-reveal>El propósito de este segundo tema es que usted pueda <strong>decidir</strong>, con criterios explícitos y verificables, qué modelo de persistencia corresponde a cada carga de trabajo de un sistema complejo, y qué costos asume al incorporar cada motor adicional. Conocer las familias NoSQL es el medio; el fin es la decisión argumentada, que es exactamente lo que evalúa el resultado de aprendizaje de la unidad. Por eso el tema avanza desde la comprensión de cada modelo hacia un procedimiento de selección que usted podrá aplicar en su organización tal como está redactado.</p>
+      <p data-reveal>Vale la pena empezar por una aclaración conceptual que evita la mayor parte de las confusiones. NoSQL designa un conjunto heterogéneo de modelos y motores con distintas estructuras de datos, patrones de acceso, garantías transaccionales y de consistencia, capacidades de distribución y costos operativos. No debe definirse por la ausencia de transacciones o consistencia: motores NoSQL modernos pueden ofrecer garantías ACID en determinados escenarios.</p>
+
+      <!-- Subtema del DI, con su numeral escrito, igual que en el menú (C6). -->
+      <section class="ua-seccion" id="tema{{NUM}}-1" data-reveal>
+        <h2 class="ua-seccion__titulo">2.1 Modelos documentales, clave-valor y grafos</h2>
+      </section>
+
+      <p data-reveal>La noción que articula las tres familias puede explicarse mediante la idea de unidad de modelado y acceso, pero no conviene equiparar automáticamente «agregado» con una fila relacional. Un agregado puede comprender varios objetos tratados como unidad de consistencia. En el modelo relacional una transacción puede abarcar múltiples filas y tablas. La pregunta útil para seleccionar un modelo es qué unidad se lee, escribe, actualiza y valida con mayor frecuencia.</p>
+      <p data-reveal>El diseño documental considera el dominio y los patrones de acceso para decidir qué información embeber o referenciar. El diseño relacional también considera ambos aspectos, preservando dependencias y reglas de integridad. La decisión debe analizar unidad de lectura/escritura, crecimiento y costo de mantener duplicaciones.</p>
+      <!-- «poliglota» sin tilde, literal del Word (Nota de ERRORES-ORIGEN). -->
+      <p data-reveal>En una estrategia de persistencia poliglota, utilizar más de un modelo introduce una obligación adicional: definir qué sistema es fuente de verdad para cada dato, cómo se sincronizan las representaciones y qué ocurre cuando una actualización no puede propagarse de inmediato.</p>
+
+      <!-- Bloque destacado - simple (catálogo) · sin icono. Solo el párrafo que sigue al título entra en el recuadro (C2). -->
+      <div class="ova-destacado ova-destacado--sin-icono" data-reveal>
+        <div>
+          <h4 class="ova-destacado__titulo"><strong>Idea clave</strong></h4>
+          <p>La poliglotía debe reducir una tensión concreta entre estructura, carga, consistencia, disponibilidad o rendimiento; si no puede explicarse ese beneficio, añade complejidad sin una justificación suficiente (Kleppmann, 2017).</p>
+        </div>
+      </div>
+
+      <p data-reveal>Los modelos documentales, clave-valor y de grafos no representan simplemente «bases de datos más flexibles» que el modelo relacional. Cada uno organiza los datos alrededor de una unidad de acceso distinta y, por tanto, desplaza las decisiones hacia agregados, rutas de consulta, duplicación aceptable y consistencia. La selección debe partir de las consultas y de la evolución esperada del dominio, evitando escoger NoSQL únicamente por volumen o por tendencia tecnológica (Kleppmann, 2017).</p>
+      <p data-reveal>El siguiente recurso permite analizar decisiones de escalabilidad de un esquema de datos en un sistema de gran tamaño y relacionarlas con las necesidades de crecimiento, distribución, rendimiento y disponibilidad. El recurso está en inglés; puede apoyarse en el resumen en español que lo acompaña.</p>
+
+      <!-- Video (catálogo) · Wikimedia Commons: el enlace del Word con ?embedplayer=yes, mismo marco que Vimeo (C8).
+           Llamado: «Instrucción:» del Word. «Leyenda:» no se muestra; su valor sí, con su negrilla y su cursiva.
+           Nota de ERRORES-ORIGEN: la leyenda no nombra la licencia (CC BY-SA); va literal.
+           EDITORIAL · el title del iframe sale del título del video en la leyenda. -->
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el video.</p>
+      <figure class="ova-figura ova-figura--plana" data-reveal>
+        <div class="ova-video ova-video--marco">
+          <div class="ova-video__frame" style="position:relative; padding-top:56.25%; border-radius:var(--r-lg); overflow:hidden; background:#000;">
+            <iframe src="https://commons.wikimedia.org/wiki/File:Scaling_the_Wikimedia_database_schema.webm?embedplayer=yes" title="Scaling the Wikimedia database schema" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="position:absolute; inset:0; width:100%; height:100%;"></iframe>
+          </div>
+        </div>
+        <figcaption class="ova-figura__leyenda">
+          <strong>Fuente:</strong> Wikimedia Foundation. (2017, 10 de enero). <em>Scaling the Wikimedia database schema</em> [video]. Wikimedia Commons.
+        </figcaption>
+      </figure>
+
+      <p data-reveal>El siguiente botón presenta un resumen del video en español.</p>
+
+      <!-- Botón de ventana modal (catálogo, KIT-006). «Título del botón:», «Título de la ventana:» y «Texto de la ventana:» no se
+           muestran como etiqueta. La ventana lleva el resumen completo del video: el párrafo etiquetado, «Los participantes
+           plantean…» con sus cinco viñetas, «Una conclusión importante…» y «Aplicación al diseño de datos…» (todos resumen de la
+           sesión; la guía de la pieza admite varios párrafos y viñetas). Cierra antes de «Actividad», que ya es del tema.
+           De corrido, a confirmar: con C2 al pie de la letra solo entraría el primer párrafo. Sin imagen. -->
+      <div class="ova-ventana" data-reveal>
+        <button class="ova-btn ova-btn--outline ova-ventana__boton" data-ova-modal-open="resumen-video-2-1"><iconify-icon icon="mdi:card-text-outline"></iconify-icon> Resumen del video en español</button>
+        <div class="ova-modal" id="resumen-video-2-1"><div class="ova-modal__dialog">
+          <div class="ova-modal__head"><h3>Escalabilidad de un esquema de datos: experiencia de Wikimedia</h3><button class="ova-modal__close" data-ova-modal-close aria-label="Cerrar"><iconify-icon icon="mdi:close"></iconify-icon></button></div>
+          <div class="ova-modal__body">
+            <p>La sesión analiza los desafíos que enfrenta MediaWiki al gestionar volúmenes crecientes de información. Entre los problemas identificados se encuentran las tablas con millones de registros, los campos de gran tamaño, la redundancia de datos, las consultas complejas y las actualizaciones costosas. Estas dificultades afectan especialmente a tablas relacionadas con las revisiones de páginas, las imágenes y la actividad de los usuarios.</p>
+            <p>Los participantes plantean varias estrategias para mejorar el rendimiento y facilitar el crecimiento del sistema:</p>
+            <ul class="ova-vinetas">
+              <li>División de tablas: separar metadatos y contenidos para reducir el tamaño de las tablas y hacer más eficientes determinadas consultas.</li>
+              <li>Reducción de redundancia: evitar almacenar repetidamente cadenas de texto, como títulos o nombres, mediante identificadores compartidos o valores derivados.</li>
+              <li>Particionamiento: organizar los datos según criterios como la fecha, el identificador de página o el tipo de contenido, considerando los patrones reales de acceso.</li>
+              <li>Desnormalización selectiva: crear estructuras resumidas para acelerar consultas frecuentes, evaluando sus costos de mantenimiento y consistencia.</li>
+              <li>Distribución de datos (<em>sharding</em>): dividir los datos entre servidores cuando exista una justificación técnica, teniendo en cuenta la complejidad de las consultas que requieren combinar información de distintas particiones.</li>
+            </ul>
+            <p>Una conclusión importante es que no existe una estrategia única adecuada para todos los casos. Las decisiones deben basarse en mediciones, patrones de consulta, necesidades de escritura y lectura, y pruebas de rendimiento. Optimizar las estructuras existentes puede generar mejoras significativas antes de adoptar una arquitectura distribuida más compleja.</p>
+            <p>Aplicación al diseño de datos: la escalabilidad no consiste únicamente en aumentar la capacidad de almacenamiento. También requiere revisar cómo se organizan los datos, cómo se consultan y actualizan, qué información se repite y qué compromisos implica cada alternativa arquitectónica.</p>
+          </div>
+          <div class="ova-modal__foot"><button class="ova-btn ova-btn--outline" data-ova-modal-close>Cerrar</button></div>
+        </div></div>
+      </div>
+
+      <!-- DISEÑO: «Actividad» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 (C3).
+           «Contexto:» y «Producto esperado:» se quedan en su párrafo con el inicio en negrilla (C4); «Instrucciones:» no trae
+           negrilla en el Word: párrafo normal. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Actividad</strong></h3>
+      <p data-reveal><strong>Contexto:</strong> en las notas de la sesión <em>Scaling the Wikimedia database schema</em>, el equipo de Wikimedia identifica como primera problemática las <strong>tablas con un número muy elevado de filas (<em>tall tables</em>)</strong>, especialmente la tabla revision, que almacena información sobre las revisiones de las páginas. El crecimiento de esta tabla dificulta la optimización de consultas que requieren recorrer rangos de registros y atender diferentes patrones de acceso. Además, se advierte que el volumen de revisiones seguirá aumentando, por lo que se necesita una estrategia que permita consultar los metadatos de manera eficiente.</p>
+      <p data-reveal>Instrucciones:</p>
+
+      <!-- Lista numerada básica (catálogo) · numeración del Word. La URL escrita en el texto va como enlace con su texto literal (C22). -->
+      <ol class="ova-numerada ova-numerada--basica" data-reveal>
+        <li>Consulte el apartado «Problem 1: basic model over the years» y la sección «Problem 1: it's getting worse» de las notas de la sesión (<a href="https://www.mediawiki.org/wiki/Wikimedia_Developer_Summit/2017/Scaling_the_Wikimedia_database_schema" target="_blank" rel="noopener">https://www.mediawiki.org/wiki/Wikimedia_Developer_Summit/2017/Scaling_the_Wikimedia_database_schema</a>) o en el video desde el minuto 5 y hasta el minuto 18.</li>
+        <li>Identifique el problema principal asociado al crecimiento de la tabla revision.</li>
+        <li>Explique por qué el aumento del número de registros puede afectar el rendimiento de las consultas, considerando los patrones de acceso y las necesidades de indexación.</li>
+        <li>Proponga una alternativa técnica desde sus conocimientos de bases de datos, modelado, indexación, particionamiento u optimización de consultas. Justifique por qué podría ayudar y qué limitaciones tendría.</li>
+      </ol>
+
+      <!-- DISEÑO: «Para reflexionar» en negrilla negra y renglón propio, sin rótulo en rojo: subtítulo con viñeta nivel 2 y su
+           párrafo, no la pieza «Para reflexionar» del catálogo (C3, C5). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Para reflexionar</strong></h3>
+      <p data-reveal>Desde sus conocimientos de diseño y gestión de bases de datos, ¿cómo puede contribuir a resolver el problema de escalabilidad de la tabla revision de Wikimedia para mejorar la eficiencia de las consultas a medida que aumenta el volumen de datos, sin comprometer la integridad ni la consistencia de la información?</p>
+      <p data-reveal><strong>Producto esperado:</strong> una respuesta argumentada que describa el problema identificado, proponga una solución técnica y explique sus beneficios y posibles limitaciones. No basta con mencionar una tecnología: debe justificar su pertinencia para el escenario presentado.</p>
+
+      <!-- Slide (catálogo) · misma apariencia que los de tema1 (C16): texto arriba e imagen completa debajo (ova:extras, al final).
+           «Título:» (rótulo a peso 400, C21), «Instrucción:» (va como llamado), «Slide N» y los «Vincular …» no se muestran.
+           Texto alternativo de cada imagen: su fila de Accesibilidad_imagenes.docx, literal (regla 11). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Unidad de modelado y acceso en el modelo relacional y documental</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Modelo relacional</strong></h4>
+              <p>La unidad de modelado es la fila y la tabla. Una transacción puede abarcar múltiples filas y tablas relacionadas.</p>
+            </div>
+            <!-- HUECO · detenida: ERRORES-ORIGEN F1 (Detiene, Bloquea Sí). 07_fig_datosypersistenciaavanzada.png rotula «CUENTA» la
+                 tabla con los campos de un comercio y «COMERCIO» la del rubro: no se pone ni se copia a fuente/ hasta que diseño
+                 gráfico la corrija. En su sitio va «Figura pendiente» (catálogo) como hueco (C18); al llegar la figura, esta caja
+                 se cambia por la figura (dpa-slide__imagen, como las demás) con el texto alternativo de su fila de
+                 Accesibilidad_imagenes.docx. -->
+            <div class="ova-pendiente dpa-slide__imagen" data-ova-hueco="figura 07_fig_datosypersistenciaavanzada.png · detenida: ERRORES-ORIGEN F1">
+              <div class="ova-pendiente__marco"><iconify-icon icon="mdi:image-outline"></iconify-icon></div>
+              <span class="ova-pendiente__tag">Figura pendiente</span>
+              <p class="ova-pendiente__desc">07_fig_datosypersistenciaavanzada.png · pendiente de corrección de diseño gráfico.</p>
+            </div>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Unidad de modelado y acceso</strong></h4>
+              <p>La selección del modelo depende de qué unidad se lee, escribe, actualiza y valida con mayor frecuencia.</p>
+              <p><strong>Pregunta clave:</strong> ¿Qué unidad de datos se lee, escribe, actualiza y valida con mayor frecuencia en la aplicación?</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/08_img_datosypersistenciaavanzada.webp" alt="Persona utilizando un computador portátil con una interfaz de código y datos estructurados, relacionada con el modelado de bases de datos, la organización de información y el diseño de estructuras para su almacenamiento y gestión." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Modelo documental</strong></h4>
+              <p>La unidad de modelado es el documento, que agrupa varios objetos como una unidad de consistencia. Los documentos se almacenan en colecciones y pueden tener estructuras diferentes.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/08_fig_datosypersistenciaavanzada.webp" alt="Colección comercios con un documento JSON que anida el rubro y las últimas liquidaciones del comercio." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <!-- Slide (catálogo) · misma apariencia (C16). «Título:», «Instrucción:», «Slide N» y los «Vincular …» no se muestran.
+           Nota de ERRORES-ORIGEN: llaves del JSON sin cerrar en 10_fig; el texto alternativo de 09_img termina en «bases de dato.»,
+           literal. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Ejemplo: pantalla de detalle de un comercio y sus últimas liquidaciones</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Avance por cada apartado con los botones anterior o siguiente, para conocer el contenido.</p>
+      <div class="ova-carrusel ova-carrusel--slide" data-ova-visibles="1" data-reveal>
+        <div class="ova-carrusel__track-wrap"><div class="ova-carrusel__track">
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Modelo relacional (normalizado)</strong></h4>
+              <p>Para mostrar el detalle se requieren varias tablas.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/09_fig_datosypersistenciaavanzada.webp" alt="Tablas COMERCIO, RUBRO y MOVIMIENTO con la consulta SQL que las une para mostrar el detalle de un comercio." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Modelo documental (MongoDB)</strong></h4>
+              <p>La información se guarda en un solo documento, optimizado para el patrón de acceso de la pantalla de detalle.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/10_fig_datosypersistenciaavanzada.webp" alt="Documento JSON de un comercio con su rubro y tres liquidaciones con fecha, monto y tipo." />
+            </figure>
+          </div>
+          <div class="ova-carrusel__slide">
+            <div class="ova-carrusel__texto">
+              <h4><strong>Ventaja para este patrón</strong></h4>
+              <p>La aplicación puede leer toda la información necesaria en una sola operación, aun cuando esto implique duplicar datos que también existen en otro lugar.</p>
+            </div>
+            <figure class="dpa-slide__imagen">
+              <img src="assets/img/curso/09_img_datosypersistenciaavanzada.webp" alt="Persona trabajando en un computador portátil cuya pantalla contiene un diagrama de relaciones entre datos y estructuras de información, relacionado con un patrón de diseño de bases de dato." />
+            </figure>
+          </div>
+        </div></div>
+        <div class="ova-carrusel__nav"><div class="ova-carrusel__dots"></div><div class="ova-carrusel__arrows"><button class="ova-carrusel__arrow" data-ova-carrusel-prev aria-label="Slide anterior"><iconify-icon icon="mdi:arrow-left"></iconify-icon></button><button class="ova-carrusel__arrow" data-ova-carrusel-next aria-label="Slide siguiente"><iconify-icon icon="mdi:arrow-right"></iconify-icon></button></div></div>
+      </div>
+
+      <p data-reveal>La decisión central en el modelado documental es <strong>embeber o referenciar</strong>, y admite criterios concretos.</p>
+
+      <!-- Comparativo (catálogo), neutro: dos tarjetas iguales. «Título:» (rótulo a peso 400, C21) no se muestra como etiqueta.
+           Sin llamado: no es interactivo. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Embeber o referenciar</h3>
+      <div class="ova-vs" data-reveal>
+        <div class="ova-vs__card">
+          <span class="ova-vs__card-tag"><strong>Conviene embeber</strong></span>
+          <p>Cuando la información subordinada se lee siempre junto con la principal, su cardinalidad es acotada y conocida, cambia poco y debe modificarse de forma atómica con el documento que la contiene.</p>
+        </div>
+        <div class="ova-vs__divider">VS</div>
+        <div class="ova-vs__card ova-vs__card--alt">
+          <span class="ova-vs__card-tag"><strong>Conviene referenciar</strong></span>
+          <p>Cuando la cardinalidad es alta o no acotada ―el histórico de movimientos de un comercio crece sin límite―, cuando la información subordinada se consulta también por sí misma, cuando cambia con frecuencia muy distinta a la del documento principal, o cuando su tamaño amenaza el límite del documento, fijado en 16 MB.</p>
+        </div>
+      </div>
+
+      <p data-reveal>Sobre esta base, la documentación oficial sistematiza patrones que conviene conocer por nombre (MongoDB, s. f.).</p>
+
+      <!-- Tarjetas que giran (catálogo): «Tarjeta N», «Frente:» y «Reverso:» no se muestran; el número lo pone la pieza. Sin
+           «Etiqueta:» ni «Responde a:» (el Word no los trae); frente sin negrilla, como en el Word (peso 400 con dpa-peso-word, ova:extras; de corrido, a confirmar). Llamado: «Instrucción:»
+           del Word. «Toque para girar» es fijo de la pieza. Mismas reglas de dpa-u02-adr (ova:extras, al final). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Patrones de modelado documental</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada una de las tarjetas para conocer su contenido.</p>
+      <div class="ova-giros ova-giros--con-aire dpa-peso-word" data-reveal>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">01</span>
+            <span class="ova-giro__titulo">Referencia extendida</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Duplicar los pocos campos que se leen junto con la referencia.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">02</span>
+            <span class="ova-giro__titulo">Subconjunto</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Embeber solo los N elementos más recientes y referenciar el resto.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">03</span>
+            <span class="ova-giro__titulo">Cubeta</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Agrupar muchas lecturas pequeñas en un documento por periodo, típico en series temporales.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">04</span>
+            <span class="ova-giro__titulo">Campo calculado</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Precalcular agregaciones que se leen mucho más de lo que se escriben.</span>
+          </span>
+        </button>
+        <button type="button" class="ova-giro" aria-pressed="false">
+          <span class="ova-giro__cara ova-giro__frente">
+            <span class="ova-giro__num">05</span>
+            <span class="ova-giro__titulo">Versionado de esquema</span>
+            <span class="ova-giro__pista"><iconify-icon icon="mdi:rotate-3d-variant"></iconify-icon> Toque para girar</span>
+          </span>
+          <span class="ova-giro__cara ova-giro__dorso">
+            <span class="ova-giro__texto">Marcar la versión del documento para permitir evoluciones sin migración total.</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- «Importante.» va en negrilla dentro del párrafo: se queda en su párrafo (C4). -->
+      <p data-reveal><strong>Importante.</strong> La flexibilidad de esquema del modelo documental <strong>no significa ausencia de esquema</strong>: significa que el esquema se traslada desde la base de datos hacia la aplicación. Alguien debe seguir garantizando que un campo exista, que su tipo sea el correcto y que sus valores sean válidos; si no lo hace el motor, lo hará el código ―y lo hará de forma distinta en cada servicio que escriba en la colección―. En sistemas con más de un escritor, declare reglas de validación en la colección y versione explícitamente la forma del documento. Un sistema documental sin validación no es flexible: es un sistema cuyos defectos de datos aparecerán en producción y no en la carga.</p>
+
+      <!-- ERRORES-ORIGEN P1 (Pregunta, no bloquea): aquí «No debe prometerse una latencia fija inferior al milisegundo» y, en la
+           Tabla 5, «latencia submilisegundo»; las dos van literales. -->
+      <p data-reveal>El modelo clave-valor, representado por Redis, ofrece acceso directo por clave y múltiples estructuras de datos. No debe prometerse una latencia fija inferior al milisegundo, porque el tiempo observado depende del comando, la carga, el <em>hardware</em> y la red. La conveniencia de un almacén en memoria depende también de la fuente de verdad, la política de recuperación y la tolerancia a obsolescencia.</p>
+      <p data-reveal>Precisamente esa última condición marca el límite del modelo. Un almacén en memoria con política de expiración y de desalojo puede perder datos por diseño: cuando la memoria se agota, el motor descarta claves según la política configurada. Es una herramienta excelente para datos derivados o efímeros, y una elección peligrosa como fuente de verdad de información que no puede reconstruirse.</p>
+      <p data-reveal>Las estrategias de uso también tienen nombre propio y consecuencias distintas: en <em>cache-aside</em> la aplicación consulta la caché, y si no encuentra el dato lo lee de la base y lo guarda; en <em>write-through</em> cada escritura actualiza ambos almacenes; y la invalidación explícita elimina la clave cuando el dato de origen cambia. La primera es la más común y la que más riesgo de datos obsoletos genera si no se fija un tiempo de vida coherente con la tolerancia del negocio.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo) · «Para tener en cuenta»: amarillo de alerta (el color lo pone el título).
+           EDITORIAL · el icono, por la Nota para el agente del Word («reloj de arena»). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--alerta">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:timer-sand"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Para tener en cuenta</strong></h4>
+            <p>Al introducir una caché, defina desde el diseño tres elementos que suelen quedar implícitos: el <strong>tiempo de vida</strong> de cada familia de claves, justificado por la tolerancia del negocio a un dato desactualizado; el <strong>evento que invalida</strong> la clave, con el responsable de emitirlo; y el <strong>comportamiento ante fallo</strong> de la caché, que debe ser la degradación hacia la fuente de verdad y no el error al usuario. Considere además la avalancha de peticiones que ocurre cuando una clave muy solicitada expira y miles de procesos intentan reconstruirla a la vez: se previene con expiraciones desfasadas o con un bloqueo de reconstrucción. Una caché mal gobernada no acelera el sistema: le agrega una segunda fuente de verdad no declarada.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>El modelo de grafo, con Neo4j como representante conocido, convierte las relaciones en entidades de primer orden. Los motores de esta familia ofrecen estructuras optimizadas para recorridos de adyacencia. No debe afirmarse que cada relación tenga costo O(1) ni que todo recorrido sea independiente del tamaño del grafo: el costo depende del grado, profundidad, filtros, consulta y motor. El valor aparece cuando recorrer relaciones es una operación central y frecuente del dominio.</p>
+      <p data-reveal>Los casos donde el grafo aporta valor real comparten una característica: la <strong>relación es el dato</strong>. Detección de fraude por redes de conexión, recomendación basada en caminos, control de acceso con jerarquías profundas, análisis de dependencias e impacto, y linaje de datos ―un uso que retomará en la unidad 3―. Y los casos donde no aporta también comparten una característica: si las consultas son agregaciones sobre muchas filas o recorridos de un solo nivel, un motor relacional con índices adecuados suele ser más simple, más barato y rápido. La presencia de relaciones en el dominio no justifica un motor de grafo; lo que lo justifica es la necesidad de recorrer relaciones de profundidad variable con frecuencia y con latencia acotada.</p>
+      <p data-reveal>Junto a estas tres familias conviene reconocer, al menos, dos más que aparecen en la arquitectura de sistemas de escala: los motores de <strong>familia de columnas</strong>, como Cassandra, que organizan el almacenamiento por columna y por clave de partición para lograr escritura distribuida masiva, y los motores de <strong>series temporales</strong>, optimizados para escritura secuencial, compresión por bloque y agregaciones sobre ventanas de tiempo. Ambos aparecen con frecuencia en escenarios de telemetría, observabilidad y analítica operativa, y volverán a mencionarse en la unidad 2 cuando se aborden las arquitecturas de datos.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 5, cinco columnas, con Nota y Fuente sin cursiva (C9; ova:extras, al final). En celular
+           se desliza dentro de su caja, con 860 px de ancho mínimo (dpa-tabla--cinco, ova:extras; de corrido, a confirmar). C20 no
+           aplica: no hay código en celda.
+           ERRORES-ORIGEN P1 (Pregunta, no bloquea): fila «Clave-valor», «latencia submilisegundo»; va literal. -->
+      <figure class="ova-apa-tabla dpa-tabla--cinco" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 5</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Familias de persistencia: unidad de agregado, consulta natural y límites</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Familia</strong></th><th><strong>Unidad de agregado</strong></th><th><strong>Consulta que resuelve de forma natural</strong></th><th><strong>Garantías típicas</strong></th><th><strong>Límite principal</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Relacional</td><td>La fila, con relaciones resueltas por unión en tiempo de consulta.</td><td>Filtros, rangos, agregaciones y combinaciones arbitrarias entre entidades.</td><td>Transacciones ACID sobre múltiples tablas; integridad referencial declarativa.</td><td>El escalamiento horizontal de escrituras exige particionado explícito (unidad 2).</td></tr>
+            <tr><td>Documental</td><td>El documento, con estructura anidada.</td><td>Lectura completa de una entidad y sus subordinados en una sola operación.</td><td>Atomicidad garantizada dentro del documento; transacciones multidocumento disponibles pero costosas.</td><td>Duplicación de datos que debe mantenerse; consultas no previstas pueden ser muy costosas.</td></tr>
+            <tr><td>Clave-valor</td><td>El valor asociado a una clave, con estructuras nativas.</td><td>Acceso directo por clave conocida con latencia submilisegundo.</td><td>Atomicidad por operación; persistencia configurable y no garantizada por defecto.</td><td>No consulta por contenido; puede perder datos por política de desalojo.</td></tr>
+            <tr><td>Grafo</td><td>El nodo y la relación, ambos con propiedades.</td><td>Recorridos de profundidad variable y búsqueda de caminos entre entidades.</td><td>Transacciones ACID en los motores nativos más difundidos.</td><td>Agregaciones masivas y cargas analíticas amplias resultan poco eficientes.</td></tr>
+            <tr><td>Vectorial</td><td>El vector con sus metadatos asociados.</td><td>Búsqueda por similitud semántica sobre representaciones densas.</td><td>Resultado aproximado: la garantía se expresa como recall, no como exactitud.</td><td>Sin metadatos ni filtros, el resultado no es auditable ni autorizable (Tema 3).</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> La tabla describe el comportamiento característico de cada familia; los motores concretos ofrecen variantes y configuraciones que pueden modificar estas propiedades.</p>
+        <p class="ova-apa-tabla__fuente"><strong>Fuente:</strong> elaboración propia a partir de Sadalage y Fowler (2013), Robinson et al. (2015), Kleppmann (2017), MongoDB (s. f.) y Redis (s. f.).</p>
+      </figure>
+
+      <p data-reveal>Un último elemento conceptual es indispensable antes de decidir: las garantías de consistencia. El siguiente pódcast explica qué dice realmente el teorema CAP y por qué la elección entre latencia y consistencia es una decisión de negocio.</p>
+
+      <!-- Pódcast · portada por defecto (catálogo). Título, conductor e instrucción literales. Audio:
+           insumos/multimedia/01_pod_datosypersistenciaavanzada.mp3 → assets/audio/ (Plyr en assets/vendor/). Transcripción literal en
+           el desplegable, un párrafo por cada renglón del Word; «Transcripción:» y «Fin del pódcast» no se muestran (C10).
+           ERRORES-ORIGEN F6 (Corregir, no bloquea): la transcripción dice «teorema Cap» (dos veces) y «Klepman» donde va «CAP» y
+           «Kleppmann»; va literal. Nota de ERRORES-ORIGEN: «Conductor: Universidad Andina del Cusco» frente a «Universidad Andina
+           Virtual» en la transcripción; literal. Sin comprobar: el audio contra su transcripción. -->
+      <section class="ova-episodio" data-reveal>
+        <div class="ova-episodio__cabecera">
+          <div class="ova-episodio__portada"><iconify-icon icon="mdi:microphone-outline" aria-hidden="true"></iconify-icon></div>
+          <div><span class="ova-episodio__eyebrow">Pódcast</span><h3 class="ova-episodio__titulo">Garantías de consistencia: más allá de «elegir dos de tres»</h3><p class="ova-episodio__conductor">Con Universidad Andina del Cusco</p></div>
+        </div>
+        <p class="ova-llamado"><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Haga clic en el botón para reproducir el audio.</p>
+        <audio data-ova-plyr preload="metadata"><source src="assets/audio/01_pod_datosypersistenciaavanzada.mp3" type="audio/mpeg"></audio>
+        <details class="ova-episodio__transcripcion"><summary>Leer transcripción del pódcast</summary><div class="ova-episodio__texto">
+          <p>El teorema Cap se cita con frecuencia de manera incorrecta.</p>
+          <p>Como si obligara a elegir dos de tres en todo momento.</p>
+          <p>Bienvenido al pódcast de Posgrados de la Universidad Andina Virtual.</p>
+          <p>Usted va a conocer las garantías de consistencia: el enunciado más acotado del teorema Cap.</p>
+          <p>La elección real entre latencia y consistencia, y la pregunta del límite diario de transferencias.</p>
+          <p>Su enunciado es más acotado.</p>
+          <p>Cuando ocurre una partición de red, un sistema distribuido debe elegir entre permanecer consistente o permanecer disponible.</p>
+          <p>Klepman insiste en que la formulación más útil en el diseño cotidiano es la que incorpora el caso sin partición.</p>
+          <p>Cuando la red funciona, que es la mayor parte del tiempo, la elección real es entre latencia y consistencia.</p>
+          <p>Esta es la pregunta que debe hacerse en el caso del límite diario de transferencias.</p>
+          <p>¿Es aceptable que dos operaciones simultáneas lean un límite ligeramente desactualizado y lo excedan en unos soles?</p>
+          <p>¿O el control debe ser estrictamente serializable aunque cueste latencia?</p>
+          <p>La respuesta no es técnica. Es una decisión de negocio y de riesgo que el arquitecto debe formular y hacer explícita.</p>
+          <p>No resolver por su cuenta.</p>
+          <p>Su reto: elija un sistema que usted conozca. Formule por escrito su elección entre latencia y consistencia, y hágala explícita ante su equipo.</p>
+          <p>Esto fue el pódcast de Posgrados de la Universidad Andina Virtual.</p>
+          <p>Gracias por escucharnos.</p>
+        </div></details>
+      </section>
+
+      <!-- Subtema del DI, con su numeral escrito, igual que en el menú (C6). -->
+      <section class="ua-seccion" id="tema{{NUM}}-2" data-reveal>
+        <h2 class="ua-seccion__titulo">2.2 Criterios de selección de modelos de persistencia según estructura de datos, consultas y cargas de trabajo</h2>
+      </section>
+
+      <p data-reveal>Con el panorama de modelos disponible, el problema deja de ser de conocimiento y pasa a ser de <strong>método</strong>. La experiencia muestra que los equipos rara vez eligen mal por desconocer una tecnología; eligen mal porque deciden en el orden equivocado ―primero el motor, después el problema― o porque no hacen explícitos los criterios, de modo que la decisión termina reflejando la familiaridad del equipo o la última conferencia a la que asistió alguien. El procedimiento que sigue invierte ese orden y deja rastro de cada supuesto.</p>
+      <p data-reveal>La siguiente representación sintetiza la secuencia completa de decisión y sus puntos de verificación, de modo que pueda consultarla como guía mientras desarrolla su propio caso.</p>
+
+      <!-- Listado de pasos con tarjetas (catálogo) · el rótulo viene en negro en el Word (no en rojo), con el nombre exacto del
+           catálogo. Cinco pasos, cada uno con su título en negrilla y sus cinco viñetas (gana el rótulo, C13). «Título:» (rótulo a
+           peso 400, C21) y «Paso N» no se muestran: el número lo pone la pieza. Sin llamado: no es interactivo.
+           EDITORIAL · los iconos, por las Notas para el agente del Word (base de datos, velocímetro, escudo, balanza, documento
+           con marca de verificación). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Proceso de selección del modelo de datos</h3>
+      <div class="ova-escenas" data-reveal>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">01</span><span class="ova-escena__icono"><iconify-icon icon="mdi:database-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Caracterizar los datos</strong></h3>
+            <ul class="ova-vinetas">
+              <li>Estructura y variabilidad.</li>
+              <li>Volumen y crecimiento.</li>
+              <li>Relaciones entre entidades.</li>
+              <li>Sensibilidad (datos personales).</li>
+              <li>Ciclo de vida y retención.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">02</span><span class="ova-escena__icono"><iconify-icon icon="mdi:speedometer"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Caracterizar las cargas</strong></h3>
+            <ul class="ova-vinetas">
+              <li>Patrones de acceso reales.</li>
+              <li>Razón lectura / escritura.</li>
+              <li>Latencia objetivo (p95).</li>
+              <li>Concurrencia y picos.</li>
+              <li>Consultas por similitud.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">03</span><span class="ova-escena__icono"><iconify-icon icon="mdi:shield-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Fijar requisitos no funcionales</strong></h3>
+            <ul class="ova-vinetas">
+              <li>Consistencia exigida.</li>
+              <li>Disponibilidad: RTO y RPO.</li>
+              <li>Durabilidad y respaldo.</li>
+              <li>Trazabilidad de la consulta.</li>
+              <li>Restricciones normativas.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">04</span><span class="ova-escena__icono"><iconify-icon icon="mdi:scale-balance"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Evaluar modelos candidatos</strong></h3>
+            <ul class="ova-vinetas">
+              <li>Relacional (PostgreSQL).</li>
+              <li>Documental (MongoDB).</li>
+              <li>Clave-valor (Redis).</li>
+              <li>Grafo (Neo4j).</li>
+              <li>Vectorial (pgvector / BD vectorial).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ova-escena">
+          <div class="ova-escena__marca"><span class="ova-escena__num">05</span><span class="ova-escena__icono"><iconify-icon icon="mdi:file-document-check-outline"></iconify-icon></span></div>
+          <div><h3 class="ova-escena__titulo"><strong>Decidir y documentar</strong></h3>
+            <ul class="ova-vinetas">
+              <li>Fuente de verdad única.</li>
+              <li>Mecanismo de sincronización.</li>
+              <li>Trade-offs aceptados.</li>
+              <li>Criterios de aceptación.</li>
+              <li>Registro de decisión (ADR).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- DISEÑO: «Verificación continua» cierra el listado sin «Paso N» ni nota de icono: no es un paso. Va fuera de la pieza, como
+           subtítulo con viñeta nivel 2 y su párrafo (C3). De corrido, a confirmar. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Verificación continua</strong></h3>
+      <p data-reveal>Medir con la carga real → comparar contra los criterios de aceptación → revisar la decisión cuando cambien los datos, las consultas o la normativa.</p>
+
+      <p data-reveal>Las siguientes pestañas desarrollan cada paso de la ruta de decisión.</p>
+
+      <!-- Pestañas verticales (catálogo): «Pestaña N» y «Título del contenido:» no se muestran; el valor de «Título del
+           contenido:» es el título de cada panel (sin negrilla en el Word: peso 400 con dpa-peso-word, de corrido, a confirmar), con su «Paso N.» escrito, que es texto del Word.
+           «Título:» (rótulo a peso 400, C21). Llamado: «Instrucción:» del Word. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Los cinco pasos de la ruta de decisión</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs ova-tabs--vertical dpa-peso-word" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Caracterizar los datos</strong></button>
+          <button class="ova-tabs__btn"><strong>Caracterizar las cargas</strong></button>
+          <button class="ova-tabs__btn"><strong>Requisitos no funcionales</strong></button>
+          <button class="ova-tabs__btn"><strong>Evaluar modelos candidatos</strong></button>
+          <button class="ova-tabs__btn"><strong>Decidir y documentar</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active">
+            <h4>Paso 1. Qué se va a almacenar</h4>
+            <p>El <strong>paso 1, caracterizar los datos</strong>, responde a qué se va a almacenar. Interesan cinco dimensiones: la estructura y su variabilidad (¿todos los registros tienen la misma forma, o los atributos cambian por rubro, canal o cliente?); el volumen actual y su tasa de crecimiento (¿millones o miles de millones de filas en tres años?); las relaciones (¿cuántos niveles de profundidad se recorren y con qué frecuencia?); la sensibilidad (¿hay datos personales, datos sensibles o información sujeta a secreto bancario?); y el ciclo de vida (¿cuánto tiempo debe conservarse cada dato y qué ocurre al final de ese periodo?). Esta última dimensión se omite con frecuencia y es la que más cara cuesta corregir después: un modelo que no previó cómo se elimina un dato obliga a operaciones masivas riesgosas cuando llega la obligación de suprimirlo.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Paso 2. Cómo se va a usar lo almacenado</h4>
+            <p>El <strong>paso 2, caracterizar las cargas</strong>, responde a cómo se va a usar lo almacenado. Enumere las consultas reales ―no las hipotéticas― con su frecuencia estimada, su patrón de acceso (por clave, por rango, por contenido, por similitud, por recorrido), su latencia objetivo expresada en percentiles, la razón entre lecturas y escrituras, y el comportamiento en los picos. En el caso de la caja municipal, el pico de fin de mes multiplica por siete la carga ordinaria; dimensionar para el promedio y no para el pico es una de las causas más frecuentes de incidentes en sistemas financieros peruanos, donde los calendarios de pago de haberes y de programas sociales concentran la demanda en pocos días.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Paso 3. Qué debe garantizar el sistema</h4>
+            <p>El <strong>paso 3, fijar los requisitos no funcionales</strong>, hace explícito lo que el sistema debe garantizar: nivel de consistencia exigido por cada operación (no por el sistema completo: el saldo y el catálogo de comercios no requieren lo mismo), objetivos de disponibilidad con sus tiempos de recuperación y de pérdida admisible, durabilidad y política de respaldo, trazabilidad de la consulta para auditoría, y restricciones normativas o contractuales, incluidas las relativas al tratamiento y a la ubicación de los datos personales.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Paso 4. Confrontar cada carga con las familias</h4>
+            <p>El <strong>paso 4, evaluar modelos candidatos</strong>, confronta cada carga con las familias disponibles usando la Tabla 5 como referencia.</p>
+          </div>
+          <div class="ova-tabs__panel">
+            <h4>Paso 5. Cuatro definiciones obligatorias</h4>
+            <p>El <strong>paso 5, decidir y documentar</strong>, cierra con cuatro definiciones obligatorias: cuál es la fuente de verdad, cómo se sincronizan las copias, qué <em>trade-offs</em> se aceptan y bajo qué criterios se verificará que la decisión fue correcta.</p>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Para que el paso 4 no se resuelva por impresión, conviene usar una matriz de decisión ponderada. Los pesos se asignan antes de evaluar las alternativas ―este orden importa, porque asignarlos después permite ajustarlos hasta que gane la opción preferida― y cada celda se califica con una escala breve y definida.</p>
+
+      <!-- Tabla simple (catálogo) · Tabla 6, cinco columnas, con Nota sin cursiva (C9). El Word no trae «Fuente:».
+           ERRORES-ORIGEN F4 (Corregir, no bloquea): la fila «Puntaje ponderado total» dice «3,95 | 3,80 | 3,40» y la Nota,
+           «PostgreSQL obtiene 4,10 y Redis 3,70»; la fila va literal. -->
+      <figure class="ova-apa-tabla" data-reveal>
+        <figcaption>
+          <span class="ova-apa-tabla__num"><strong>Tabla 6</strong></span>
+          <span class="ova-apa-tabla__titulo"><em>Matriz de decisión ponderada aplicada a la carga «consulta de límite diario en cada operación»</em></span>
+        </figcaption>
+        <div class="ova-tabla"><table>
+          <thead>
+            <tr><th><strong>Criterio</strong></th><th><strong>Peso</strong></th><th><strong>Relacional (PostgreSQL)</strong></th><th><strong>Clave-valor (Redis)</strong></th><th><strong>Documental (MongoDB)</strong></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Latencia bajo pico (objetivo p95 &lt; 10 ms)</td><td>0,30</td><td>2</td><td>5</td><td>3</td></tr>
+            <tr><td>Costo operativo adicional (motor ya existente en la organización)</td><td>0,20</td><td>5</td><td>2</td><td>2</td></tr>
+            <tr><td>Consistencia exigida por la operación</td><td>0,25</td><td>5</td><td>3</td><td>4</td></tr>
+            <tr><td>Reconstruibilidad del dato desde la fuente de verdad</td><td>0,15</td><td>5</td><td>5</td><td>5</td></tr>
+            <tr><td>Competencias disponibles en el equipo</td><td>0,10</td><td>5</td><td>3</td><td>3</td></tr>
+            <tr><td>Puntaje ponderado total</td><td>1,00</td><td>3,95</td><td>3,80</td><td>3,40</td></tr>
+          </tbody>
+        </table></div>
+        <p class="ova-apa-tabla__nota"><strong>Nota.</strong> Escala de 1 a 5, donde 5 representa el mejor comportamiento frente al criterio evaluado. Los puntajes son estimaciones comparativas y no sustituyen las mediciones de rendimiento. PostgreSQL obtiene 4,10 y Redis 3,70; la diferencia es de 0,40 puntos. La matriz no demuestra por sí sola el cumplimiento de los requisitos críticos ni permite establecer que la diferencia sea concluyente. Es necesario analizar la sensibilidad de los resultados ante variaciones plausibles de los pesos y las puntuaciones, y contrastar los requisitos críticos mediante una prueba de carga representativa.</p>
+      </figure>
+
+      <p data-reveal>Este resultado debe interpretarse con cautela, porque una matriz ponderada organiza las preferencias y los supuestos utilizados, pero no demuestra por sí misma el comportamiento real de las alternativas. La incertidumbre de las estimaciones debe analizarse mediante pruebas de sensibilidad que permitan identificar si la clasificación cambia al modificar pesos o puntuaciones dentro de rangos plausibles. Además, los requisitos críticos, como el objetivo de latencia p95 inferior a 10 ms, deben comprobarse mediante una prueba de carga representativa que mida los tiempos de respuesta, el comportamiento bajo concurrencia y el costo operativo. La decisión final debe integrar estos resultados con las restricciones de consistencia, reconstrucción de datos y competencias disponibles en el equipo.</p>
+      <p data-reveal>El costo de cada motor adicional es, de hecho, el criterio que los equipos técnicos subestiman con mayor frecuencia. Incorporar un motor implica respaldos y pruebas de restauración propias, monitoreo y alertas específicas, gestión de parches y vulnerabilidades, controles de acceso y auditoría diferenciados, capacidad de diagnóstico en incidentes a las tres de la mañana, y personas que conozcan el motor cuando quien lo introdujo cambie de empleo.</p>
+      <p data-reveal>Ninguno de esos costos aparece en la comparación de rendimiento, y todos se pagan cada mes. De ahí la regla que propongo como criterio profesional:</p>
+
+      <!-- Banner · fondo oscuro (catálogo) · la frase, toda en negrilla en el Word. El párrafo siguiente («Si la mejora es
+           marginal…») queda fuera, como texto corrido (C2; la guía de la pieza pide una sola oración). -->
+      <div class="ova-banner" data-reveal>
+        <p class="ova-banner__frase"><strong>Un motor adicional debe pagar su costo operativo permanente con una mejora medible y sostenida en una carga concreta.</strong></p>
+      </div>
+
+      <p data-reveal>Si la mejora es marginal o solo teórica, la decisión correcta suele ser resolver dentro del motor existente.</p>
+
+      <!-- «Importante.» va en negrilla dentro del párrafo: se queda en su párrafo (C4). -->
+      <p data-reveal><strong>Importante.</strong> Cuando un sistema mantiene el mismo dato en dos motores, la pregunta que decide la calidad del diseño es <strong>cuál es la fuente de verdad y cómo se propaga el cambio</strong>. La respuesta más común en la práctica ―escribir en ambos desde la aplicación, una escritura después de la otra― es un antipatrón conocido como escritura dual: si la segunda escritura falla, el sistema queda en estado divergente sin que nadie se entere, y la divergencia se descubre semanas después en una conciliación. Las alternativas correctas son el patrón <em>outbox</em> ―la aplicación escribe el dato y el evento en la misma transacción de la base relacional, y un proceso aparte publica el evento― y la captura de cambios desde el registro de transacciones del motor. Ambas garantizan que el evento exista si y solo si el dato existe.</p>
+      <p data-reveal>A continuación, se presenta un caso de aplicación mediante el cual se evidencia cómo se aplica el procedimiento completo sobre una carga real y qué forma adopta la decisión resultante.</p>
+
+      <!-- Pestañas - línea (catálogo; el Word escribe el rótulo con raya larga, C12): «Pestaña N» no se muestra. Sin «Vincular
+           imagen» en ninguna pestaña: la pieza pone un icono al lado del texto (como dpa-u02-adr y gov-u03-aca). «Título:» (rótulo
+           a peso 400, C21). Llamado: «Instrucción:» del Word. EDITORIAL · los iconos, decorativos (de corrido, a confirmar). -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Ejemplo contextualizado: una cadena de farmacias</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Seleccione cada pestaña para conocer el contenido.</p>
+      <div class="ova-tabs" data-reveal>
+        <div class="ova-tabs__nav">
+          <button class="ova-tabs__btn is-active"><strong>Las tres cargas</strong></button>
+          <button class="ova-tabs__btn"><strong>Aplicando el procedimiento</strong></button>
+          <button class="ova-tabs__btn"><strong>La decisión registrada</strong></button>
+        </div>
+        <div class="ova-tabs__panels">
+          <div class="ova-tabs__panel is-active"><div class="ova-tabs__media">
+            <div><p>Una cadena de farmacias con 180 locales en Lima, Arequipa y Trujillo opera un sistema de fidelización con 2,4 millones de clientes. El equipo enfrenta tres cargas distintas sobre los mismos datos: 1) la acumulación y el canje de puntos en el punto de venta, que exige exactitud contable y debe ser correcta incluso con dos cajas operando simultáneamente sobre el mismo cliente; 2) la consulta del saldo de puntos desde la aplicación móvil, con 400 consultas por segundo en horario pico y tolerancia de hasta 60 segundos de desfase; y 3) el catálogo de promociones, cuya estructura cambia por campaña e incluye condiciones distintas según el laboratorio que la financia.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:storefront-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>Aplicando el procedimiento: la carga 1 tiene consistencia exigida alta, volumen moderado y relaciones claras, por lo que permanece en PostgreSQL con la transacción como unidad de garantía; la carga 2 es de lectura masiva por clave con tolerancia explícita al desfase, por lo que se resuelve con Redis en modo <em>cache-aside</em>, con tiempo de vida de 60 segundos e invalidación por evento tras cada acumulación; la carga 3 tiene estructura variable y se lee completa por campaña, por lo que se modela como documento en MongoDB con validación de esquema y versión de documento. La fuente de verdad del saldo es, en todos los casos, PostgreSQL; Redis es una copia derivada y descartable, y la aplicación móvil degrada hacia la base relacional si la caché no responde.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:database-cog-outline"></iconify-icon></div>
+          </div></div>
+          <div class="ova-tabs__panel"><div class="ova-tabs__media">
+            <div><p>La decisión se registró en un documento de una página con los criterios, los pesos, la medición de respaldo y los <em>trade-offs</em> aceptados ―entre ellos, que el saldo mostrado en la aplicación puede diferir hasta un minuto del saldo contable, hecho que se comunica al usuario con la marca de tiempo de la consulta.</p></div>
+            <div class="ova-tabs__icono" aria-hidden="true"><iconify-icon icon="mdi:note-text-outline"></iconify-icon></div>
+          </div></div>
+        </div>
+      </div>
+
+      <p data-reveal>Lo que distingue a ese diseño no es la cantidad de motores, sino que cada uno responde a una carga caracterizada, con una fuente de verdad única y un mecanismo de sincronización explícito. Conviene contrastarlo con una situación aparentemente similar que conduce a un resultado muy distinto.</p>
+
+      <!-- DISEÑO: «Contraejemplo» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y sus dos
+           párrafos (C3). -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Contraejemplo</strong></h3>
+      <p data-reveal>Una empresa de transporte interprovincial decidió migrar su sistema de reservas de PostgreSQL a MongoDB con el argumento de que «el esquema es muy rígido y cada convenio corporativo exige campos nuevos». La migración se ejecutó trasladando las tablas a colecciones con la misma estructura normalizada: una colección de reservas, otra de pasajeros, otra de asientos y otra de tarifas.</p>
+      <p data-reveal>El resultado fue previsible para quien conozca el modelo: cada consulta de detalle de reserva requiere combinar cuatro colecciones mediante $lookup, operación que no aprovecha índices del mismo modo que una unión relacional; la validación de disponibilidad de asiento, que antes era una restricción UNIQUE en la base, quedó en el código y produjo asientos duplicados en la venta simultánea; y la flexibilidad buscada ―campos por convenio― se habría resuelto con una columna jsonb sin migrar nada. El error no fue elegir MongoDB: fue no caracterizar la carga y trasladar un modelo relacional a un motor cuyo principio de diseño es el opuesto. Contraste esta situación con el caso de las farmacias: allí cada motor recibió la carga que corresponde a su modelo de agregado; aquí se cambió el motor sin cambiar el modelo, y se perdieron las garantías del anterior sin ganar las ventajas del nuevo.</p>
+      <p data-reveal>Ese contraste deja ver un patrón: los problemas rara vez provienen del motor elegido, sino de mantener el modelo mental del motor anterior. Existe, además, una variante más silenciosa del mismo patrón, que aparece cuando un almacén auxiliar empieza a acumular responsabilidades que nadie decidió asignarle.</p>
+
+      <!-- Bloque destacado - fondo de color (catálogo; rótulo con raya larga en el Word, C12) · «Error frecuente»: rosado (el color
+           lo pone el título). EDITORIAL · el icono, por la Nota para el agente del Word («equis en un círculo»). -->
+      <div class="ova-destacados ova-destacados--color" data-reveal>
+        <div class="ova-destacado ova-destacado--error">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:close-circle-outline"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Error frecuente</strong></h4>
+            <p>Un error habitual y difícil de revertir consiste en <strong>convertir la caché en fuente de verdad de facto</strong>. Ocurre de manera gradual: primero se guarda en Redis un dato derivado; luego, por conveniencia, se escribe allí un dato que no existe en ningún otro lugar ―el estado de una sesión de pago, un contador de intentos con valor legal, una lista de exclusiones―; y cuando el nodo se reinicia o la política de desalojo actúa, el dato desaparece sin rastro. Se detecta preguntando, para cada clave almacenada, cómo se reconstruiría si se perdiera: si no hay respuesta, ese dato no debería estar únicamente allí. Se previene declarando por escrito, en el diseño, qué almacén es fuente de verdad de cada entidad, y revisando esa declaración en cada revisión de arquitectura.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- «poliglota» sin tilde, literal del Word. -->
+      <p data-reveal>Antes de cerrar el procedimiento, conviene incorporar una consideración de implementación que condiciona el resultado de cualquier decisión poliglota.</p>
+
+      <!-- DISEÑO: este «Para tener en cuenta» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y
+           su párrafo (C3). El de 2.1 sí trae rótulo y va en su bloque destacado. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Para tener en cuenta</strong></h3>
+      <p data-reveal>Al introducir un segundo motor, defina desde el diseño el <strong>comportamiento del sistema cuando ese motor no esté disponible</strong>. La pregunta concreta es: ¿la operación degrada hacia la fuente de verdad, se encola para procesarse después, o falla ante el usuario? Las tres respuestas son válidas según el caso ―una consulta de saldo debería degradar; un registro contable no debería encolarse sin control―, pero deben ser decisiones explícitas y probadas, no el resultado accidental del manejo de excepciones. Incluya en el plan de pruebas al menos un ensayo con el almacén secundario apagado: es la forma más económica de descubrir que la degradación prevista no estaba realmente implementada.</p>
+
+      <!-- Bloque destacado - fondo claro (catálogo; rótulo con raya larga en el Word, C12) · «Póngase a prueba». La Lista numerada
+           básica (catálogo) que el Word rotula a continuación va dentro del recuadro, después de los dos puntos; el párrafo que
+           sigue («Registre las alternativas…») queda fuera (C17). Numeración del Word.
+           EDITORIAL · el icono, por la Nota para el agente del Word («destornillador»). -->
+      <div class="ova-destacados" data-reveal>
+        <div class="ova-destacado">
+          <span class="ova-destacado__icono" aria-hidden="true"><iconify-icon icon="mdi:screwdriver"></iconify-icon></span>
+          <div>
+            <h4 class="ova-destacado__titulo"><strong>Póngase a prueba</strong></h4>
+            <p>Para esta actividad utilice la siguiente plantilla de registro de decisión arquitectónica, organizada en seis secciones:</p>
+            <ol class="ova-numerada ova-numerada--basica">
+              <li>Contexto y restricciones de la carga.</li>
+              <li>Alternativas consideradas.</li>
+              <li>Criterios y pesos de evaluación.</li>
+              <li>Decisión adoptada y su justificación.</li>
+              <li>Consecuencias aceptadas, incluidos los costos operativos y las limitaciones.</li>
+              <li>Condiciones o evidencias que harían necesario revisar la decisión.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <p data-reveal>Registre las alternativas evaluadas, la justificación de la elección, sus consecuencias y los criterios de revisión, de manera que otra persona pueda comprender y evaluar el razonamiento sin reconstruirlo desde cero.</p>
+
+      <!-- DISEÑO: «Criterio de aceptación» no trae rótulo de componente y viene en renglón propio: subtítulo con viñeta nivel 2 y su
+           párrafo (C3). «poliglota» sin tilde, literal. -->
+      <h3 class="ova-subtitulo ova-subtitulo--2 ova-subtitulo--vineta" data-reveal><strong>Criterio de aceptación</strong></h3>
+      <p data-reveal>Una estrategia de persistencia poliglota se considera aceptable cuando:</p>
+
+      <!-- Lista de viñetas con cuadro (catálogo) -->
+      <ul class="ova-vinetas ova-vinetas--cuadro" data-reveal>
+        <li>Cada motor incorporado responde a una carga caracterizada con datos, no a una preferencia tecnológica.</li>
+        <li>Existe una única fuente de verdad declarada por entidad, y las copias están identificadas como derivadas.</li>
+        <li>El mecanismo de sincronización entre almacenes está definido y no consiste en escrituras duales desde la aplicación.</li>
+        <li>Están definidos el comportamiento ante fallo de cada almacén secundario y la forma de reconstruir sus datos.</li>
+        <li>Los <em>trade-offs</em> aceptados están enunciados en términos observables por el usuario o por el negocio ―por ejemplo, desfase máximo de un minuto en el saldo mostrado―.</li>
+        <li>La decisión está registrada con criterios, alternativas y condiciones de revisión.</li>
+      </ul>
+
+      <!-- ERRORES-ORIGEN P2 (Pregunta, no bloquea): «una carga del caso inicial», y ninguna sección anterior presenta el caso;
+           va literal. -->
+      <p data-reveal>Queda, sin embargo, una carga del caso inicial que ninguna de estas familias resuelve satisfactoriamente: la búsqueda por significado sobre los documentos normativos internos. Un índice de texto completo encuentra las palabras que el usuario escribió; no encuentra el párrafo que responde a su pregunta cuando está redactado con otras palabras. Resolver esa necesidad exige representar el contenido de otra manera y buscar por proximidad en un espacio de representación, que es el objeto del tercer tema.</p>
+      <p data-reveal>Compruebe lo aprendido en este tema con la siguiente actividad.</p>
+
+      <!-- Ordenar (catálogo). «Título:» (rótulo a peso 400, C21) e «Instrucción:» (va como llamado) no se muestran. El «1.» … «5.»
+           que el Word escribe delante de cada elemento es su orden correcto (data-ova-order) y no se muestra: el número de cada
+           posición lo pone la pieza; el marcado lleva el desorden inicial. «Verificar orden» es fijo de la pieza. -->
+      <h3 class="ova-rotulo dpa-rotulo--normal" data-reveal>Ruta de decisión para seleccionar el modelo de persistencia</h3>
+      <p class="ova-llamado" data-reveal><span class="ova-llamado__mano" aria-hidden="true"><iconify-icon icon="mdi:cursor-pointer"></iconify-icon></span>Ordene los elementos y después seleccione «Verificar orden».</p>
+      <ul class="ova-orden" data-reveal>
+        <li class="ova-orden__item" data-ova-order="3"><span class="ova-orden__num">1</span> Fijar los requisitos no funcionales: hace explícito lo que el sistema debe garantizar.</li>
+        <li class="ova-orden__item" data-ova-order="1"><span class="ova-orden__num">2</span> Caracterizar los datos: responde a qué se va a almacenar.</li>
+        <li class="ova-orden__item" data-ova-order="5"><span class="ova-orden__num">3</span> Decidir y documentar: cierra con cuatro definiciones obligatorias.</li>
+        <li class="ova-orden__item" data-ova-order="2"><span class="ova-orden__num">4</span> Caracterizar las cargas: responde a cómo se va a usar lo almacenado.</li>
+        <li class="ova-orden__item" data-ova-order="4"><span class="ova-orden__num">5</span> Evaluar modelos candidatos: confronta cada carga con las familias disponibles.</li>
+      </ul>
+      <button class="ova-btn ova-btn--primary" data-ova-orden-check data-reveal><iconify-icon icon="mdi:check-bold"></iconify-icon> Verificar orden</button>
+
+<!-- ova:extras -->
+<style>
+  /* Estilo propio de esta pantalla (andina/dpa-u01-mep · tema2). No toca el motor ni la piel. Las reglas comunes son copia de
+     tema1.html (C16, C19, C21, C9). */
+
+  /* Slide con imagen debajo (C16; candidata a KIT): texto arriba e imagen completa debajo, en rectángulo de esquinas
+     redondeadas, centrada en el espacio que sobra, hasta su ancho real (800 px). */
+  .ova-carrusel--slide .ova-carrusel__slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; align-content: stretch; gap: 20px; }
+  .ova-carrusel--slide .dpa-slide__imagen { justify-self: center; align-self: center; width: 100%; max-width: 800px; margin: 0; }
+  .ova-carrusel--slide .dpa-slide__imagen img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+  /* La «Figura pendiente» de 07_fig (ERRORES-ORIGEN F1) ocupa el sitio y la proporción de la imagen (800 × 500). */
+  .ova-carrusel--slide .ova-pendiente.dpa-slide__imagen { aspect-ratio: 8 / 5; align-content: center; box-sizing: border-box; }
+  @media (max-width: 760px) {
+    /* En celular el texto de la caja no cabe en esa proporción: la caja toma el alto de su texto */
+    .ova-carrusel--slide .ova-pendiente.dpa-slide__imagen { aspect-ratio: auto; padding: 18px 14px; gap: 10px; }
+  }
+  /* Rótulo cuyo valor de «Título:» no va en negrilla en el Word (C21) */
+  .ova-rotulo.dpa-rotulo--normal { font-weight: 400; }
+  /* Nota y Fuente de las tablas sin cursiva (pedido del cliente, 2026-11-23) hasta KIT-022 #9 */
+  .ova-apa-tabla__nota, .ova-apa-tabla__fuente { font-style: normal; }
+  /* «Bloque destacado - simple» en celular. PARCHE hasta que se corrija motor/catalogo/catalogo.css (C19). */
+  @media (max-width: 720px) { .ova-destacado--sin-icono { grid-template-columns: minmax(0, 1fr); } }
+  /* «Póngase a prueba»: la lista dentro del recuadro, separada de su párrafo (C17) */
+  .ova-destacado p + .ova-numerada { margin-top: 12px; }
+  /* URL escrita en el texto (C22): el enlace se parte donde haga falta */
+  .ova-numerada--basica li { overflow-wrap: anywhere; }
+  /* Tarjetas que giran: 40 px antes del párrafo siguiente y el reverso centrado en alto. Las mismas reglas de dpa-u02-adr
+     tema2 y gov-u03-aca tema2. De corrido, a confirmar. */
+  .ova-giros--con-aire { margin-bottom: 40px !important; }
+  .ova-giro__dorso { justify-content: center; }
+  /* Listado de pasos con tarjetas: las viñetas de cada paso van en el sitio del texto, sin margen propio */
+  .ova-escena .ova-vinetas { margin: 0; }
+  /* Revisión del diagramador (de corrido, 2026-12-13): la última viñeta no deja su margen dentro de la tarjeta (antes: 34 px
+     arriba y 44 abajo). Para deshacer, se borra la línea. */
+  .ova-escena .ova-vinetas li:last-child { margin-bottom: 0; }
+  /* Revisión del diagramador (de corrido): la «Lista de viñetas con cuadro» separa 40 px del párrafo que sigue, como las demás
+     piezas, y en la ventana modal la lista separa del párrafo siguiente lo mismo que dos párrafos (antes: 10 px en los dos). */
+  .ova-vinetas--cuadro[data-reveal] { margin-bottom: 40px; }
+  .ova-modal__body .ova-vinetas { margin-bottom: 16px; }
+  /* Revisión del diagramador (de corrido, a confirmar): títulos de pieza sin negrilla en el Word (el valor de «Título del
+     contenido:» y el de «Frente:»), mismo criterio de C21. Antes: 700 y 800, los pesos de la pieza (así están en dpa-u02-adr).
+     Para deshacer, se borran las dos líneas y la clase dpa-peso-word. */
+  .ova-tabs--vertical.dpa-peso-word .ova-tabs__panel h4 { font-weight: 400; }
+  .ova-giros.dpa-peso-word .ova-giro__titulo { font-weight: 400; }
+  /* Tabla 5 (cinco columnas de texto, sin código): en celular no baja de 860 px y se desliza dentro de su caja; con los 620 px
+     del kit cada columna quedaba en unos 124 px. De corrido, a confirmar. */
+  @media (max-width: 720px) { .dpa-tabla--cinco .ova-tabla table { min-width: 860px; } }
+</style>

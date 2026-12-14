@@ -1,0 +1,52 @@
+      <header class="ova-screen__head" data-reveal>
+        <!-- Eyebrow: el número de la unidad. Título: el encabezado literal del DI, «Introducción»,
+             sin título editorial (decisión del 2026-10-10, la de Scala; INSTITUCION §2). Sin lead: el
+             Word no distingue el primer párrafo (como gov-u01-irp, gov-u03-aca, pae-u03-maa y
+             dpa-u02-adr; de corrido, a confirmar). -->
+        <div class="ova-screen__eyebrow">Unidad 1</div>
+        <h1 class="ova-screen__title">Introducción</h1>
+      </header>
+
+      <!-- Seis párrafos literales del DI, corridos, con sus negrillas (<strong>) y cursivas (<em>):
+           «sharding», «software» y «trade-offs». El Word no trae rótulo de pieza en esta sección. -->
+      <p data-reveal>Bienvenido a <strong>Datos y Persistencia Avanzada: Diseño, Performance y Gobierno</strong>. Esta asignatura parte de una realidad que usted probablemente ha observado en su ejercicio profesional: los problemas que afectan a los sistemas en producción pueden tener múltiples causas, relacionadas con la infraestructura, la lógica de las aplicaciones, la concurrencia, la configuración o las decisiones sobre los datos. En entornos con altas exigencias de integridad y rendimiento, las decisiones de modelado, indexación y persistencia pueden contribuir a fallas o degradaciones cuando no responden adecuadamente a las cargas de trabajo y a los requisitos del sistema.</p>
+      <p data-reveal>Un esquema diseñado sin considerar los patrones de consulta puede generar operaciones costosas; un índice insuficiente o innecesario puede afectar el rendimiento; una colección documental sin criterios de gobierno puede dificultar la calidad y trazabilidad de la información; y un índice vectorial puede recuperar resultados poco pertinentes si su configuración no se ajusta al problema. A lo largo de esta unidad aprenderá a identificar y evaluar estos escenarios mediante evidencia, contrastando las decisiones de diseño con las cargas de trabajo, los requisitos y las restricciones del entorno, antes de proponer mejoras en la arquitectura de datos.</p>
+      <p data-reveal>La asignatura aborda el diseño, la optimización y el gobierno de los sistemas de datos en entornos de alta concurrencia y escala. Recorre el modelado relacional avanzado, los modelos NoSQL, la persistencia vectorial, las arquitecturas de datos modernas, las estrategias de particionado, <em>sharding</em> y replicación, y los principios de gobierno, calidad, seguridad y cumplimiento normativo, incluida la <strong>Ley N.º 29733, Ley de Protección de Datos Personales</strong>, y su Reglamento aprobado mediante el <strong>Decreto Supremo N.º 016-2024-JUS</strong>. Tecnologías como PostgreSQL, MongoDB, Redis, Apache Kafka o Apache Spark aparecerán a lo largo del curso, pero conviene dejar clara una regla desde el inicio: en este nivel de formación, estas herramientas son <strong>medios de aplicación</strong>, no el contenido central. Lo que se evalúa no es que usted conozca cinco productos, sino que pueda afirmar, con argumentos verificables, “para este escenario selecciono este motor por estas razones, y estos son los costos que acepto al hacerlo”.</p>
+      <!-- «poliglota» sin tilde: así viene en el Word (Nota de ERRORES-ORIGEN-2026-12-13.md). Va literal. -->
+      <p data-reveal>El curso se organiza en tres unidades que se corresponden con los tres resultados de aprendizaje del sílabo y con tres retos aplicados. En esta <strong>Unidad I</strong> trabajará el modelado y las estrategias de persistencia poliglota; en la Unidad II, la evaluación y optimización de arquitecturas de datos; y en la Unidad III, el gobierno, la calidad y la protección de los datos. Los tres productos se integran al cierre en un portafolio que evidencia la coherencia técnica del proceso completo, desde los requisitos del sistema hasta los controles de gobierno.</p>
+      <p data-reveal>El resultado de aprendizaje de esta unidad es que usted <strong>diseñe una estrategia de persistencia políglota para un sistema de <em>software</em> complejo</strong>, combinando modelos relacionales, NoSQL y vectoriales según las características de los datos, las cargas de trabajo y los requisitos de consistencia, disponibilidad y rendimiento. La evidencia será un diseño argumentado: un modelo de datos, los mecanismos de acceso previstos, los criterios de consistencia y disponibilidad adoptados y, sobre todo, la justificación explícita de los <em>trade-offs</em>. Un diseño sin justificación no se considera completo en este curso, aunque técnicamente funcione.</p>
+      <p data-reveal>Para aprovechar la unidad conviene que tenga a la mano un entorno con PostgreSQL (versión 16 o superior) y, si le es posible, la extensión pgvector; que reserve tiempo para ejecutar y leer planes de consulta, no solo para leer sobre ellos; y que traiga a la discusión un sistema real de su organización. La mayor parte del aprendizaje de esta asignatura ocurre cuando usted contrasta lo que lee con las decisiones que ya están tomadas —bien o mal— en el sistema con el que trabaja todos los días. Los espacios sincrónicos y los foros están pensados precisamente para ese contraste; se espera participación argumentada y, cuando corresponda, desacuerdo fundamentado.</p>
+
+      <section class="ua-seccion" id="que-va-a-lograr" data-reveal>
+        <h2 class="ua-seccion__titulo">¿Qué va a lograr <span class="ua-suave">en esta</span> <span class="ua-remate">unidad</span>?</h2>
+        <!-- DISEÑO: Bloque destacado - sin fondo (catálogo): los cuatro campos del DI, rótulo y párrafo
+             literales, misma pieza para todos; como gov-u01-irp, gov-u03-aca, pae-u03-maa y dpa-u02-adr.
+             Iconos decorativos. En el Word los cuatro rótulos van sin negrilla: son el título de la pieza.
+             Cursivas: las del Word («software» en «Resultado de aprendizaje» y en «¿Qué va a aprender?»,
+             y «trade-offs»); «Software» de «Público objetivo» viene sin cursiva y va así (de corrido, a
+             confirmar). «poliglota» sin tilde, como en el Word. -->
+        <div class="ova-campos">
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:target" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Resultado de aprendizaje</h4>
+            <p>Diseña una estrategia de persistencia poliglota para un sistema de <em>software</em> complejo, combinando modelos relacionales, NoSQL y vectoriales según las características de los datos, las cargas de trabajo y los requisitos de consistencia, disponibilidad y rendimiento.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:account-group-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Público objetivo</h4>
+            <p>Profesionales participantes de la Maestría en Ingeniería de Sistemas con mención en Ingeniería de Software de la Escuela de Posgrado, en el contexto peruano.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:school-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">¿Qué va a aprender?</h4>
+            <p>Diseñar soluciones de <em>software</em> complejas, escalables y seguras aplicando patrones de arquitectura, ingeniería de requisitos y principios de calidad, para desarrollar sistemas que respondan a las necesidades del ecosistema tecnológico regional e industrial.</p>
+          </div>
+          <div class="ova-campo">
+            <iconify-icon class="ova-campo__icono" icon="mdi:file-check-outline" aria-hidden="true"></iconify-icon>
+            <h4 class="ova-campo__titulo">Evidencia de la unidad</h4>
+            <p>Diseño argumentado de un esquema de datos híbrido (relacional, NoSQL y vectorial) para un caso empresarial, con modelo de datos, mecanismos de acceso, criterios de consistencia y disponibilidad, y justificación de los <em>trade-offs</em> adoptados.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- «Desarrollo de contenidos»: separador estructural del Word antes de los temas; no se maqueta. -->
